@@ -464,3 +464,16 @@ def test_daily_limit_stops_paid_calls(monkeypatch, tmp_path):
     monkeypatch.setattr(crustdata, "_post", no_network)
     r = asyncio.run(crustdata.fetch_company_data("acme.dev"))
     assert r.fetched is False and "daily limit" in r.error
+
+
+def test_candidates_page_drops_the_speedrun_proposal():
+    client = TestClient(main.app)
+    r = client.get("/candidates")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "Where this goes on speedrun" not in r.text
+    assert "SR007" not in r.text
+    assert 'href="/candidates"' in r.text
+    assert "Before you join a startup" in r.text
+    # /speedrun keeps the proposal
+    assert "Where this goes on speedrun" in client.get("/speedrun").text

@@ -6,18 +6,20 @@ One API call, parallel source fetching, structured JSON output.
 """
 
 import asyncio
+import re
 import os
 import time
 import logging
 import sys
 from pathlib import Path
 from contextlib import asynccontextmanager
+from functools import lru_cache
 
 from pydantic import BaseModel, Field
 from typing import Optional
 from fastapi import FastAPI, Depends, HTTPException, Security, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
@@ -145,6 +147,24 @@ async def serve_frontend():
 async def serve_speedrun():
     """Candidate mode page."""
     return FileResponse(str(STATIC_DIR / "speedrun.html"))
+
+
+_SPEEDRUN_ONLY_RE = re.compile(r"\s*<!-- speedrun-only -->.*?<!-- /speedrun-only -->", re.S)
+
+
+@lru_cache(maxsize=1)
+def _candidates_html() -> str:
+    """The candidate page without the speedrun proposal, for sharing outside speedrun."""
+    html = (STATIC_DIR / "speedrun.html").read_text(encoding="utf-8")
+    html = _SPEEDRUN_ONLY_RE.sub("", html)
+    html = html.replace('class="wordmark" href="/speedrun"', 'class="wordmark" href="/candidates"')
+    return html.replace("Speedrun SR007 companies, checked in advance.", "Example startups, checked in advance.")
+
+
+@app.get("/candidates")
+async def serve_candidates():
+    """Candidate mode page, without the speedrun proposal."""
+    return HTMLResponse(_candidates_html())
 
 
 @app.get("/crustdata")
