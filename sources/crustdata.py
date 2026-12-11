@@ -146,6 +146,27 @@ CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "crustdata_cache"
 CACHE_TTL_SECONDS = 7 * 24 * 3600   # firmographics move slowly; 2 credits per enrich
 MIN_MATCH_CONFIDENCE = 0.8
 
+# Live traffic guard: at most this many paid enrich calls per day (cache hits are free).
+# 2 credits each, so the default caps live spend at 80 credits a day.
+_DAILY_USED: dict[str, int] = {}
+
+
+def _daily_limit() -> int:
+    try:
+        return int(os.getenv("CRUSTDATA_DAILY_LIMIT", "40"))
+    except ValueError:
+        return 40
+
+
+def _take_daily_budget() -> bool:
+    today = date.today().isoformat()
+    for day in [d for d in _DAILY_USED if d != today]:
+        del _DAILY_USED[day]
+    if _DAILY_USED.get(today, 0) >= _daily_limit():
+        return False
+    _DAILY_USED[today] = _DAILY_USED.get(today, 0) + 1
+    return True
+
 
 def configured() -> bool:
     """True when the source should run. CRUSTDATA_DISABLED=1 turns it off (used for
@@ -207,6 +228,8 @@ def usd(n) -> str:
 
 
 _NOT_NEW_MONEY = {"secondary_market", "debt_financing"}
+# Rounds with no stated type say nothing about stage; they stay in the round list.
+_NO_STAGE = _NOT_NEW_MONEY | {"series_unknown", ""}
 
 
 def headcount_consistency(h: dict) -> dict:
@@ -256,7 +279,7 @@ def company_facts(company_data: dict) -> dict:
     roles = h.get("by_role_absolute") or {}
     series = [p for p in (h.get("timeseries") or []) if p.get("employee_count") is not None]
     consistency = headcount_consistency(h)
-    primary = [m for m in (f.get("milestones") or []) if (m.get("round_type") or "") not in _NOT_NEW_MONEY]
+    primary = [m for m in (f.get("milestones") or []) if (m.get("round_type") or "") not in _NO_STAGE]
     facts.update({
         **consistency,
         "latest_primary_round": {
@@ -329,7 +352,7 @@ def format_company_record(domain: str, facts: dict) -> str:
         )
         lp = facts.get("latest_primary_round")
         if lp:
-            lines.append(f"Latest round of new equity (not debt or a secondary sale): {lp['type']}, {usd(lp.get('amount_usd'))}, {lp['date']}.")
+            lines.append(f"Latest round of new equity with a stated type (not debt, a secondary sale or an undisclosed round): {lp['type']}, {usd(lp.get('amount_usd'))}, {lp['date']}.")
         for r in facts.get("rounds") or []:
             parts = []
             if r.get("lead_investors"):
@@ -357,6 +380,9 @@ async def fetch_company_data(domain: str) -> SourceResult:
         return miss("Crustdata not configured")
     cached = _cache_get(domain)
     if cached is None:
+        if not _take_daily_budget():
+            logger.warning(f"Crustdata daily limit reached, skipping {domain}")
+            return miss("Crustdata daily limit reached")
         try:
             async with httpx.AsyncClient(timeout=20.0) as client:
                 data, credits = await _post(client, "/company/enrich", {"domains": [domain], "fields": ENRICH_FIELDS})

@@ -391,7 +391,7 @@ def test_company_record_gap_only_when_configured():
     out = gates(base_parsed(), sources_checked=dict(ALL_SOURCES))
     assert not any("Crustdata" in g for g in out["evidence_gaps"])
     out = gates(base_parsed(), sources_checked={**ALL_SOURCES, "company_data": False})
-    assert any("Crustdata" in g for g in out["evidence_gaps"])
+    assert any("Crustdata company record" in g for g in out["evidence_gaps"])
 
 
 def test_company_record_text_carries_citation_and_rounds():
@@ -451,3 +451,16 @@ def test_small_company_board_is_kept():
     out = gates(base_parsed(), company_facts={"openings_count": 1}, board_listing_count=1,
                 sources_checked={**ALL_SOURCES, "company_data": True})
     assert "jobs" not in out["unrelated_sources"]
+
+
+def test_daily_limit_stops_paid_calls(monkeypatch, tmp_path):
+    monkeypatch.delenv("CRUSTDATA_DISABLED", raising=False)
+    monkeypatch.setenv("CRUSTDATA_API_KEY", "test")
+    monkeypatch.setenv("CRUSTDATA_DAILY_LIMIT", "0")
+    monkeypatch.setattr(crustdata, "CACHE_DIR", tmp_path)
+
+    async def no_network(*a, **k):
+        raise AssertionError("enrich must not be called over the daily limit")
+    monkeypatch.setattr(crustdata, "_post", no_network)
+    r = asyncio.run(crustdata.fetch_company_data("acme.dev"))
+    assert r.fetched is False and "daily limit" in r.error

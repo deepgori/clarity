@@ -521,7 +521,7 @@
             if (!domain) return;
             Array.prototype.forEach.call(picker.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", "false"); });
             go.disabled = true; memoEl.style.display = "none";
-            var started = Date.now(), msg = "Reading the site, news, GitHub, job boards, Hacker News and reviews";
+            var started = Date.now(), msg = "Reading the site, news, GitHub, job boards, Hacker News, reviews and company data";
             setStatus(msg + "...");
             var timer = setInterval(function () { setStatus(msg + "... " + Math.round((Date.now() - started) / 1000) + "s"); }, 1000);
             fetch("/api/candidate", {

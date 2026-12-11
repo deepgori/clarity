@@ -608,7 +608,7 @@ def apply_candidate_gates(
         "jobs": "No listings found on Greenhouse, Lever or Ashby",
         "community": "No Hacker News discussions found",
         "reviews": "No customer reviews found on G2, Capterra, Gartner or Reddit",
-        "company_data": "No Crustdata company record matched this domain",
+        "company_data": "No Crustdata company record was available for this domain",
     }
     # company_data is only in sources_checked when Crustdata is configured
     source_gaps = [msg for key, msg in gap_text.items() if key in sources_checked and not sources_checked[key]]
