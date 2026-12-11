@@ -330,8 +330,9 @@ def format_company_record(domain: str, facts: dict) -> str:
             f"Largest country: {facts.get('largest_headcount_country') or 'not listed'}."
         )
         lines.append(
+            # No 1-month change: it swings wildly on profile churn (Linear -31%, Ramp +95%)
             "Headcount change: "
-            f"{_pct(facts.get('headcount_growth_mom'))} over 1 month, {_pct(facts.get('headcount_growth_qoq'))} over 3 months, "
+            f"{_pct(facts.get('headcount_growth_qoq'))} over 3 months, "
             f"{_pct(facts.get('headcount_growth_6m'))} over 6 months, {_pct(facts.get('headcount_growth_yoy'))} over 12 months, "
             f"{_pct(facts.get('headcount_growth_2y'))} over 2 years."
         )

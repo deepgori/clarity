@@ -248,3 +248,13 @@ def test_board_with_listings_never_says_hiring_data_unavailable(monkeypatch):
         jobs_result=jobs,
     ))
     assert intel.hiring_signals == ["25 open roles on the Ashby job board"]
+
+
+def test_record_text_leaves_out_the_noisy_one_month_change():
+    from sources import crustdata
+    text = crustdata.format_company_record("acme.dev", {
+        "headcount_total": 120, "headcount_growth_mom": -31.0, "headcount_growth_qoq": 4.0,
+        "headcount_growth_6m": 8.0, "headcount_growth_yoy": 20.0, "headcount_growth_2y": 50.0,
+    })
+    assert "1 month" not in text and "-31" not in text
+    assert "over 3 months" in text and "over 12 months" in text
