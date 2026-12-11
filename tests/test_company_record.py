@@ -317,3 +317,37 @@ def test_board_without_ai_roles_keeps_the_contradiction(monkeypatch):
         jobs_result=jobs,
     ))
     assert len(intel.contradictions) == 1
+
+
+def test_github_top_repos_come_from_search_not_the_ignored_sort(monkeypatch):
+    from sources import github
+
+    class Resp:
+        def __init__(self, data, status=200):
+            self._data, self.status_code = data, status
+        def json(self):
+            return self._data
+
+    listing = [{"id": i, "name": n, "stargazers_count": s, "fork": f}
+               for i, (n, s, f) in enumerate([("throwaway-poc", 0, False), ("example", 36, False),
+                                              ("forked-lib", 900, True), ("main-sdk", 995, False)])]
+    calls = []
+
+    async def fake_get(url, client, **kw):
+        calls.append(url)
+        if url.endswith("/search/repositories"):
+            return Resp({"items": [{"id": 99, "name": "react-email", "stargazers_count": 20056}]})
+        return Resp(listing)
+
+    monkeypatch.setattr(github, "_github_get", fake_get)
+    repos = asyncio.run(github._get_top_repos("acme", None))
+    names = [r["name"] for r in repos]
+    assert names[0] == "react-email"
+    assert "forked-lib" not in names
+
+    async def search_down(url, client, **kw):
+        return Resp({}, 403) if url.endswith("/search/repositories") else Resp(listing)
+
+    monkeypatch.setattr(github, "_github_get", search_down)
+    names = [r["name"] for r in asyncio.run(github._get_top_repos("acme", None))]
+    assert names[:2] == ["main-sdk", "example"]

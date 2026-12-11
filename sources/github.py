@@ -140,39 +140,32 @@ async def _get_top_repos(org: str, client: httpx.AsyncClient) -> list[dict]:
     Fetching only by stars causes the model to see famous-but-abandoned repos
     and miss active development. We fetch both and deduplicate.
     """
-    starred = []
-    recent = []
-
-    # Top by stars (the famous repos)
-    response = await _github_get(
-        f"{GITHUB_API_BASE}/orgs/{org}/repos", client,
-        params={"sort": "stars", "direction": "desc", "per_page": 5, "type": "public"},
-    )
-    if response.status_code == 200:
-        starred = response.json()
-    else:
-        # Try as user repos if org endpoint fails
+    # One listing, most recently pushed first. The repos endpoint ignores
+    # sort=stars (it silently falls back to newest-created), so stars come
+    # from search below, or from sorting this listing locally.
+    listing: list[dict] = []
+    for owner_type in ("orgs", "users"):
         response = await _github_get(
-            f"{GITHUB_API_BASE}/users/{org}/repos", client,
-            params={"sort": "stars", "direction": "desc", "per_page": 5, "type": "public"},
+            f"{GITHUB_API_BASE}/{owner_type}/{org}/repos", client,
+            params={"sort": "pushed", "direction": "desc", "per_page": 100, "type": "public"},
         )
         if response.status_code == 200:
-            starred = response.json()
+            listing = [r for r in response.json() if not r.get("fork")]
+            break
+    recent = listing[:5]
 
-    # Recently pushed (the active repos)
-    response = await _github_get(
-        f"{GITHUB_API_BASE}/orgs/{org}/repos", client,
-        params={"sort": "pushed", "direction": "desc", "per_page": 5, "type": "public"},
-    )
-    if response.status_code == 200:
-        recent = response.json()
-    else:
+    # Top by stars (the famous repos): search sorts by stars correctly
+    starred: list[dict] = []
+    for qualifier in ("org", "user"):
         response = await _github_get(
-            f"{GITHUB_API_BASE}/users/{org}/repos", client,
-            params={"sort": "pushed", "direction": "desc", "per_page": 5, "type": "public"},
+            f"{GITHUB_API_BASE}/search/repositories", client,
+            params={"q": f"{qualifier}:{org} fork:false", "sort": "stars", "order": "desc", "per_page": 5},
         )
-        if response.status_code == 200:
-            recent = response.json()
+        if response.status_code == 200 and response.json().get("items"):
+            starred = response.json()["items"]
+            break
+    if not starred:
+        starred = sorted(listing, key=lambda r: r.get("stargazers_count") or 0, reverse=True)[:5]
 
     # Deduplicate: starred first, then any recent repos not already included
     seen_ids = {r.get("id") for r in starred}
