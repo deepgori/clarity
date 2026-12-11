@@ -301,7 +301,10 @@
 
     <script>
     (function () {
-        var SOURCE_LABELS = { website: "Website", news: "News", github: "GitHub", jobs: "Job boards", community: "Hacker News", reviews: "Reviews" };
+        var SOURCE_LABELS = { website: "Website", news: "News", github: "GitHub", jobs: "Job boards", community: "Hacker News", reviews: "Reviews", company_data: "Company data (Crustdata)" };
+        // Company data only counts when the server had Crustdata configured for that memo
+        function sourceKeys(checked) { return Object.keys(SOURCE_LABELS).filter(function (k) { return k !== "company_data" || k in checked; }); }
+        var RECORD_RE = /^crustdata:\/\/company\/(.+)$/;
         var VERDICTS = {
             verified: ["✓", "Verified"], partly: ["◐", "Partly"],
             contradicted: ["✕", "Contradicted"], unverified: ["?", "Can't verify"]
@@ -346,7 +349,7 @@
             // Footnotes: one number per distinct source URL, in reading order
             var cites = [];
             function fn(url) {
-                if (!url || !/^https?:\/\//i.test(url)) return null;
+                if (!url || !(/^https?:\/\//i.test(url) || RECORD_RE.test(url))) return null;
                 var i = cites.indexOf(url);
                 if (i === -1) { cites.push(url); i = cites.length - 1; }
                 return el("sup", { class: "fn" }, [el("a", { href: "#src-" + (i + 1), title: url, text: String(i + 1) })]);
@@ -355,10 +358,11 @@
             // Header
             var checked = data.sources_checked || {};
             var unrelated = intel.unrelated_sources || [];
-            var usable = Object.keys(SOURCE_LABELS).filter(function (k) { return checked[k] && unrelated.indexOf(k) === -1; }).length;
+            var keys = sourceKeys(checked);
+            var usable = keys.filter(function (k) { return checked[k] && unrelated.indexOf(k) === -1; }).length;
             var facts = el("dl", { class: "facts" });
             [["Sells to", intel.who_they_sell_to], ["Stage", intel.stage],
-             ["Evidence", evidenceWord(intel.overall_confidence || 0) + ", " + usable + " of 6 sources usable"],
+             ["Evidence", evidenceWord(intel.overall_confidence || 0) + ", " + usable + " of " + keys.length + " sources usable"],
              ["As of", (intel.data_freshness || "").replace(/^Data is current as of /, "")]].forEach(function (f) {
                 facts.appendChild(el("dt", { text: f[0] })); facts.appendChild(el("dd", { text: f[1] || "Not found" }));
             });
@@ -459,12 +463,20 @@
             // Sources
             var srcList = el("ol");
             cites.forEach(function (u, i) {
+                var rec = u.match(RECORD_RE);
+                if (rec) {
+                    srcList.appendChild(el("li", { id: "src-" + (i + 1) }, [
+                        el("a", { href: "https://crustdata.com", target: "_blank", rel: "noopener", text: "Crustdata company record" }),
+                        " for " + rec[1] + " (headcount, funding rounds, tracked roles)"
+                    ]));
+                    return;
+                }
                 var shown = u.replace(/^https?:\/\/(www\.)?/, "");
                 if (shown.length > 72) shown = shown.slice(0, 70) + "…";
                 srcList.appendChild(el("li", { id: "src-" + (i + 1) }, [el("a", { href: u, target: "_blank", rel: "noopener nofollow", text: shown })]));
             });
             var cov = el("div", { class: "coverage" }, ["Checked: "]);
-            Object.keys(SOURCE_LABELS).forEach(function (k) {
+            keys.forEach(function (k) {
                 var ok = checked[k], off = ok && unrelated.indexOf(k) !== -1;
                 cov.appendChild(el("span", {
                     class: off ? "off" : ok ? "ok" : "no",

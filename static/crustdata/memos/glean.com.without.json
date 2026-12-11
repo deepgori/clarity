@@ -1,0 +1,166 @@
+{
+  "success": true,
+  "intelligence": {
+    "company_name": "Glean",
+    "domain": "glean.com",
+    "what_they_do": "Glean provides enterprise search, AI assistant, and agent tools that connect to company systems and use permissions-aware company context.",
+    "who_they_sell_to": "Enterprises using workplace systems such as Slack, Google Drive, Jira, Confluence, SharePoint, GitHub, and Salesforce.",
+    "industry": "Enterprise AI / workplace search",
+    "stage": "$150M raised at $7.2B valuation, Jun 2025",
+    "bottom_line": "Glean has strong evidence of scale: a reported $300M-plus top line, a $150M raise at a $7.2B valuation in June 2025, active public API repos, and recent launches around agents, governance, and partners. The biggest unknown for a candidate is the actual role and team need, since the checked careers and ATS sources showed 0 open roles.",
+    "claims_checked": [
+      {
+        "claim": "Glean provides enterprise AI across agents, assistant, and search.",
+        "claim_url": "https://www.glean.com/",
+        "verdict": "verified",
+        "evidence": "Recent news separately describes Glean's enterprise AI platform, headless agent building for Claude Code, Cursor, and Codex, and AI agent governance.",
+        "evidence_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5"
+      },
+      {
+        "claim": "Glean offers more than 275 connectors.",
+        "claim_url": "https://www.glean.com/about",
+        "verdict": "unverified",
+        "evidence": "The provided independent sources do not enumerate Glean's connector catalog; a public connector directory or customer documentation would settle it.",
+        "evidence_url": ""
+      },
+      {
+        "claim": "Glean has APIs for building generative AI experiences.",
+        "claim_url": "https://www.glean.com/about",
+        "verdict": "verified",
+        "evidence": "The gleanwork GitHub org includes active public repos for open-api, api-client-go, and api-client-typescript, with commits on 2026-12-10 and 2026-12-01.",
+        "evidence_url": "https://github.com/gleanwork"
+      },
+      {
+        "claim": "The homepage shows a 4.7 rating with 336 G2 reviews.",
+        "claim_url": "https://www.glean.com/",
+        "verdict": "unverified",
+        "evidence": "The evidence for this couldn't be traced to a fetched source.",
+        "evidence_url": ""
+      },
+      {
+        "claim": "The world's leading enterprises put AI to work with Glean, with logos including Pinterest, Rubrik, Rivian, Samsung, and Vanta.",
+        "claim_url": "https://www.glean.com/",
+        "verdict": "partly",
+        "evidence": "Recent news supports enterprise traction, including a reported $300M-plus top line, but the provided independent sources do not verify those specific customer logos.",
+        "evidence_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5"
+      }
+    ],
+    "signals": [
+      {
+        "signal": "TechCrunch reported on 2026-05-28 that Glean's top line crossed $300M and that AI budget cutting had become a major selling point.",
+        "why_it_matters": "This suggests the company is operating at meaningful revenue scale, but candidates should ask how much of the work is cost-optimization versus new AI product buildout.",
+        "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5",
+        "confidence": 0.86
+      },
+      {
+        "signal": "Unite.AI reported on 2026-10-21 that Glean added headless agent building for Claude Code, Cursor, and Codex.",
+        "why_it_matters": "The product is moving toward developer workflows and agent tooling, so engineering roles may involve integrations with coding agents rather than only workplace search.",
+        "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5",
+        "confidence": 0.82
+      },
+      {
+        "signal": "Business Wire reported on 2026-08-25 that Glean launched a Global Partner Network to scale its enterprise AI ecosystem.",
+        "why_it_matters": "A partner-led motion can create more implementation, platform, and enablement work, and may change priorities away from only direct enterprise sales.",
+        "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcmlZbHFfSnIybzB3eHAwbVNOaU5FTkZaUi1JbXlxTFR5ZlF2U3dzekZhY0JUc01Qc205TGdWRHNhMHhlbHZDX1A4ZjRiYkxBa1NPZzdzSGpleUY2YW4zS3BiV3Vud1k1MldsWWlSMzJOelBUaDlBeFJIaUtqLUwtS2FETTJQTklJWnZidHVpZy1MS3p6S2ZHQVlYclpxc25ub2RDNUZ2T1BVa1JZaVNOcmJ1X3dvQ2dncmxRTmxfNmRobHBLS2VVbkF0dWM3ejJ4T29BSmpR?oc=5",
+        "confidence": 0.78
+      },
+      {
+        "signal": "SiliconANGLE reported on 2026-11-13 that Onyx Security brought AI agent governance to Glean's enterprise AI platform.",
+        "why_it_matters": "Governance is becoming part of the agent platform, which matters for candidates interested in enterprise security, compliance, and admin controls.",
+        "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUHVzemZqeXB0X09ESWFfa0VDbkRuSkxvVUl6WEdjemJ4YnBWNFk4MVg5TmRlRTZzTl9zbDFBdFEyeWdwTnI1MkM0cXdReTZQRm1KN21WMWhOaTZjMkZDcWF1cWROTzh4eWhtRmhiZlIxUVpDYlY2b0MtT3RsYjFhZ3B6NDVvVXl4OHluU0gzNVNEZ3RzSWZXTFQyTjc3ZWRMQmFiMWs1NDUyVTM4NVFJaG1mMkZvTzBsNDEtUg?oc=5",
+        "confidence": 0.78
+      },
+      {
+        "signal": "Glean's GitHub org had 5 of 8 checked public repos with commits in the last 30 days, including open-api on 2026-12-10 and api-client-go and api-client-typescript on 2026-12-01.",
+        "why_it_matters": "The public developer surface is actively maintained, especially API specs and official client libraries.",
+        "source_url": "https://github.com/gleanwork",
+        "confidence": 0.9
+      },
+      {
+        "signal": "Structured careers data showed 0 open roles, and Greenhouse, Lever, and Ashby checks also found 0 listings for slugs including glean, gleanhq, glean-hq, and gleaninc.",
+        "why_it_matters": "If you are taking a call, ask directly whether the role is opportunistic, recruiter-led, or listed through a different system.",
+        "source_url": "https://www.glean.com/careers",
+        "confidence": 0.72
+      }
+    ],
+    "contradictions": [],
+    "questions_for_founder": [
+      {
+        "question": "TechCrunch reported on 2026-05-28 that Glean crossed $300M in top line and is selling AI budget cutting. Which 2027 product priorities are most tied to cost reduction versus new agent capabilities?",
+        "based_on": "TechCrunch headline says Glean's top line crossed $300M and AI budget cutting became a major selling point.",
+        "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5"
+      },
+      {
+        "question": "Unite.AI reported on 2026-10-21 that Glean added headless agent building for Claude Code, Cursor, and Codex. Is that mostly a developer platform effort, or is it meant to become a core enterprise admin workflow?",
+        "based_on": "Recent news says Glean added headless agent building for Claude Code, Cursor, and Codex.",
+        "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5"
+      },
+      {
+        "question": "Your public GitHub activity is concentrated in open-api, api-client-go, api-client-typescript, codex-plugins, and glean-cookbook, with 5 of 8 repos active in the last 30 days. How much of the platform roadmap is exposed through public SDKs versus private customer-specific integrations?",
+        "based_on": "GitHub org activity summary shows 5 of 8 checked repos active within 30 days, including OpenAPI specs and Go and TypeScript clients.",
+        "source_url": "https://github.com/gleanwork"
+      },
+      {
+        "question": "The site says Glean offers more than 275 connectors, while the homepage highlights Slack, Google Drive, Jira, Confluence, SharePoint, GitHub, and Salesforce. Which connectors are hardest to maintain as customers move from search to agent actions?",
+        "based_on": "Glean's site says it offers 275+ connectors and highlights major enterprise apps on the homepage.",
+        "source_url": "https://www.glean.com/platform/connectors"
+      },
+      {
+        "question": "Careers data and Greenhouse, Lever, and Ashby checks show 0 open roles for Glean slugs on 2026-12-10. Is the team hiring through another ATS or recruiter-led process, and what role scope are you actually trying to fill?",
+        "based_on": "Structured careers data showed 0 open roles and external ATS checks found 0 listings across Greenhouse, Lever, and Ashby.",
+        "source_url": "https://www.glean.com/careers"
+      }
+    ],
+    "evidence_gaps": [
+      "No listings found on Greenhouse, Lever or Ashby",
+      "Current team size",
+      "Runway after the June 2025 raise",
+      "Compensation bands",
+      "Remote or office policy",
+      "Customer retention and gross margin"
+    ],
+    "unrelated_sources": [],
+    "tech_stack": [
+      "Go",
+      "TypeScript",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Python",
+      "Go Template",
+      "Shell",
+      "Handlebars",
+      "Makefile"
+    ],
+    "hiring_signals": [
+      "0 open roles shown in structured careers data on 2026-12-10.",
+      "0 job listings found across checked ATS platforms: Greenhouse, Lever, and Ashby.",
+      "ATS slugs checked included glean, gleanhq, glean-hq, and gleaninc."
+    ],
+    "sources_used": [
+      "https://www.glean.com/",
+      "https://www.glean.com/about",
+      "https://www.glean.com/careers",
+      "https://www.glean.com/blog",
+      "https://github.com/gleanwork",
+      "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5",
+      "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5",
+      "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcmlZbHFfSnIybzB3eHAwbVNOaU5FTkZaUi1JbXlxTFR5ZlF2U3dzekZhY0JUc01Qc205TGdWRHNhMHhlbHZDX1A4ZjRiYkxBa1NPZzdzSGpleUY2YW4zS3BiV3Vud1k1MldsWWlSMzJOelBUaDlBeFJIaUtqLUwtS2FETTJQTklJWnZidHVpZy1MS3p6S2ZHQVlYclpxc25ub2RDNUZ2T1BVa1JZaVNOcmJ1X3dvQ2dncmxRTmxfNmRobHBLS2VVbkF0dWM3ejJ4T29BSmpR?oc=5",
+      "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUHVzemZqeXB0X09ESWFfa0VDbkRuSkxvVUl6WEdjemJ4YnBWNFk4MVg5TmRlRTZzTl9zbDFBdFEyeWdwTnI1MkM0cXdReTZQRm1KN21WMWhOaTZjMkZDcWF1cWROTzh4eWhtRmhiZlIxUVpDYlY2b0MtT3RsYjFhZ3B6NDVvVXl4OHluU0gzNVNEZ3RzSWZXTFQyTjc3ZWRMQmFiMWs1NDUyVTM4NVFJaG1mMkZvTzBsNDEtUg?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPb09HZThoUHR3SVVnTW41NE9pUTdUX0ttUTdIck91aW1SeEVXZ1R4Q3FuQm1GajZUQmJWRW9jak5NZ0hzTUdaVVJ0VHI4dEtFaHExWF9PQmFJS2RNV1R6Z3VwcDV5SGxycHFja1NiTmxSa21jTzZvT0E3VnphMkJhNnlZUnhsMzI3c0pBaA?oc=5"
+    ],
+    "overall_confidence": 0.83,
+    "data_freshness": "Data is current as of 2026-12-10"
+  },
+  "intro_note": "$300M in top line as of 2026-05-28, plus the AI budget-cutting angle, suggests Glean is being pulled into CFO-level decisions rather than only search and productivity evaluations.\n\n[one line on what you have built]\n\nIs the 2027 roadmap more tied to cost reduction, or to new agent capabilities like the headless agent building for Claude Code, Cursor, and Codex? Happy to do a 20-minute call if useful.",
+  "sources_checked": {
+    "website": true,
+    "news": true,
+    "github": true,
+    "jobs": false,
+    "community": true,
+    "reviews": true
+  },
+  "error": null,
+  "processing_time_ms": 41289
+}

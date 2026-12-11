@@ -1,0 +1,168 @@
+{
+  "success": true,
+  "intelligence": {
+    "company_name": "Ramp",
+    "domain": "ramp.com",
+    "what_they_do": "Ramp provides corporate cards, expense management, accounts payable, procurement, travel, banking, and accounts receivable software for business finance teams.",
+    "who_they_sell_to": "Startups, smaller teams, global enterprises, nonprofits, and finance teams at companies using cards, AP, expense, procurement, travel, banking, and AR workflows.",
+    "industry": "Fintech, spend management",
+    "stage": "Series G, $1.85B in Oct 2026; $60B valuation",
+    "bottom_line": "Ramp is a late-stage fintech with a fresh $1.85B Series G, reported $60B valuation, product launches in AR and nonprofits, and broad customer review coverage. The biggest unknown is the operating reality inside the company, because headcount data is inconsistent and customer sentiment is split across review sites.",
+    "claims_checked": [
+      {
+        "claim": "Join 85,000 of the world’s most ambitious companies.",
+        "claim_url": "https://ramp.com/",
+        "verdict": "unverified",
+        "evidence": "The supplied independent sources show review volume and recent customer partnership headlines, but none independently confirms the 85,000-company count; a customer-count disclosure in financial reporting or a third-party profile would settle it.",
+        "evidence_url": ""
+      },
+      {
+        "claim": "85,000+ finance teams have saved millions of hours with Ramp.",
+        "claim_url": "https://ramp.com/pricing",
+        "verdict": "unverified",
+        "evidence": "No independent source in the data confirms the 85,000+ finance-team count or the millions-of-hours savings figure; audited usage metrics or a third-party customer-count source would settle it.",
+        "evidence_url": ""
+      },
+      {
+        "claim": "Ramp offers Accounts Receivable features, including invoice creation, accepting payments, automated follow-up, and cash application.",
+        "claim_url": "https://ramp.com/pricing",
+        "verdict": "verified",
+        "evidence": "PR Newswire reported on Sept. 22, 2026 that Ramp launched Ramp Accounts Receivable to help businesses get paid faster.",
+        "evidence_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5"
+      },
+      {
+        "claim": "Enterprise supports local currency card issuing in 30+ countries.",
+        "claim_url": "https://ramp.com/pricing",
+        "verdict": "partly",
+        "evidence": "Recent news shows Ramp expanding into specific segments and partnerships in 2026, but the provided independent sources do not verify the exact 30+ country card-issuing coverage.",
+        "evidence_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSjZEUl9kRUVQUTU5alJRaXJ6Tks2R2VxT1h3aE5ZdWhRX3JKazVrdEw1RlR3QlJMcnExV3dTYlRBTmI5UUhYNmxiUmRkamdQT1g5MDl2Mm9WdDBCckxrdXBSR1djdTRXOVRIMGg0LXJsdlVLZFZZcDVLaXJMd0dVaXNzX25hWE4wSXNBaTlzUXVkVXVWLTBuRGhHQWtMWDFXbVBSMUFNRUJmbUNqckVYNkJHUHpYY1Q1eFdrNnJQZzkyZ1lwWnJERzZSekwzUXRiYTRvVF8taw?oc=5"
+      },
+      {
+        "claim": "Ramp is designed for startups, global enterprises, and teams somewhere in between.",
+        "claim_url": "https://ramp.com/pricing",
+        "verdict": "verified",
+        "evidence": "2026 headlines include Stanford Athletics, CrossFit, the San Francisco 49ers, and Ramp for Nonprofits, supporting a customer base broader than only startups or small businesses.",
+        "evidence_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRUppbWVwMExvVEJ1OHVidUp4RVRVa1lDdDF0NTFOcmc5Z21xenpLbG9tdXFDZmN3dHB4M1p5bVBVVzNmVUVfMEJUYVZ5ZFU5TkRCYmlFd25ZeE9IbzRfa29hb01PQ0VPZlg4eG9hLTdtVkZDTTBQMFFqUndfOWJUazU0NE51NFNmT1k1TVdmaTJoY0pXNHc?oc=5"
+      }
+    ],
+    "signals": [
+      {
+        "signal": "Ramp raised a Series G of $1.85B on 2026-10-09, with Avenir, Dragoneer Investment Group, Founders Fund, Sands Capital Ventures, and Thrive Capital listed as lead investors.",
+        "why_it_matters": "This suggests very large private-company resources, but candidates should still ask how the round changes team priorities and runway discipline.",
+        "source_url": "crustdata://company/ramp.com",
+        "confidence": 0.95
+      },
+      {
+        "signal": "An Oct. 15, 2026 PR Newswire headline says Ramp reached a $60B valuation and topped $2B in annualized revenue.",
+        "why_it_matters": "The company appears to be operating at late-stage scale, so the work may look more like scaling a large fintech platform than joining an early startup.",
+        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQVY0MXNZVkRfMC0xLTdIZzJ6QzkwSDFaVG1CSnd2WmZjdi1mRXdPUGhaLUh1ZU8tVTZuemd3Wi16enJjZ0VBd1dLczM3VFJtUW9OaGl5Tjg4R2VsOXFhSm95MWp4Nl9VX1pqcVFKZHM2RDRnRHFDcTM1Y2hMZmZxYUdwdldnWWZnME80aEs3b1pZdVJ6N3dvcG1XZmpueDNqdFVvSzFpQ3BoWWpvMXd4enBKNTJWWWJhWXhpWjY1SEpHTnBW?oc=5",
+        "confidence": 0.9
+      },
+      {
+        "signal": "Ramp launched Ramp Accounts Receivable on Sept. 22, 2026, according to PR Newswire.",
+        "why_it_matters": "The product surface is expanding from spend and payables into getting paid, which could create new product, payments, risk, and accounting workflow work.",
+        "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5",
+        "confidence": 0.9
+      },
+      {
+        "signal": "Ramp launched Ramp for Nonprofits on Oct. 21, 2026.",
+        "why_it_matters": "Ramp is segmenting the product by customer type, which can mean more vertical-specific product, compliance, support, and go-to-market work.",
+        "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSjZEUl9kRUVQUTU5alJRaXJ6Tks2R2VxT1h3aE5ZdWhRX3JKazVrdEw1RlR3QlJMcnExV3dTYlRBTmI5UUhYNmxiUmRkamdQT1g5MDl2Mm9WdDBCckxrdXBSR1djdTRXOVRIMGg0LXJsdlVLZFZZcDVLaXJMd0dVaXNzX25hWE4wSXNBaTlzUXVkVXVWLTBuRGhHQWtMWDFXbVBSMUFNRUJmbUNqckVYNkJHUHpYY1Q1eFdrNnJQZzkyZ1lwWnJERzZSekwzUXRiYTRvVF8taw?oc=5",
+        "confidence": 0.85
+      },
+      {
+        "signal": "Ramp acquired Billhop, reported March 13, 2026.",
+        "why_it_matters": "An acquisition can create integration work and product consolidation risk, so candidates should ask what parts of Billhop are being folded into Ramp.",
+        "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oWE0zNnQ5NHR4OGhpbUxOZ1F1REs2NzJjVzltM2FjQy1mc1NVQUdjckZGRUtDSWJha3RkalhJU3JPeFduWlB3MDZHOTRzemZwMVdrRk9weFB5SWpYSk9Hb29LdlJuTHJLOXhmeQ?oc=5",
+        "confidence": 0.8
+      },
+      {
+        "signal": "Ramp announced 2026 partnerships with Stanford Athletics on May 26, CrossFit on June 19, and the San Francisco 49ers on Oct. 8.",
+        "why_it_matters": "The customer motion includes visible sports and organization partnerships, which may require enterprise onboarding, support, and controls beyond self-serve finance teams.",
+        "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWW1NcUprZVA0R05xbU1xMm4xSTZRdnN6WTh4d3NRNTFjZ1Nab1FWSkhyVkhYNHFPWHNIdE5hZVpKTk1WQTB0MmRDSW1TNTZqOGFlQTV4UDdVaXAyLXhFSFRSMHk1T3dYS25aQmZ4QWNibkprNHJTaEFTdHRsSEg2X2h2b3lsSlpmSDdZQ0ZVOGE3NXU0S3FhcjhnclVIRFpPSEpnN0s2bzA2M3NuRGhWNW55ZEQ3b1lxRkx3MmVCSkp1MWNFZHVNS2Fn?oc=5",
+        "confidence": 0.75
+      },
+      {
+        "signal": "Customer review data is strong on G2 at 4.8/5 from 2,594 reviews and Gartner Peer Insights at 4.6/5 from 179 reviews, but weaker on Trustpilot at 2.5/5 from 237 reviews.",
+        "why_it_matters": "There is evidence of broad customer usage, but the Trustpilot gap is worth probing if the role touches support, implementation, or customer operations.",
+        "source_url": "https://www.google.com/search?q=ramp+reviews",
+        "confidence": 0.8
+      }
+    ],
+    "contradictions": [],
+    "questions_for_founder": [
+      {
+        "question": "The Oct. 15, 2026 PR Newswire headline says Ramp is at a $60B valuation and more than $2B in annualized revenue. What are the top two operating constraints now: product complexity, compliance, enterprise sales, or support quality?",
+        "based_on": "Ramp Reaches $60 Billion Valuation as Annualized Revenue Tops $2 Billion.",
+        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQVY0MXNZVkRfMC0xLTdIZzJ6QzkwSDFaVG1CSnd2WmZjdi1mRXdPUGhaLUh1ZU8tVTZuemd3Wi16enJjZ0VBd1dLczM3VFJtUW9OaGl5Tjg4R2VsOXFhSm95MWp4Nl9VX1pqcVFKZHM2RDRnRHFDcTM1Y2hMZmZxYUdwdldnWWZnME80aEs3b1pZdVJ6N3dvcG1XZmpueDNqdFVvSzFpQ3BoWWpvMXd4enBKNTJWWWJhWXhpWjY1SEpHTnBW?oc=5"
+      },
+      {
+        "question": "Ramp launched Accounts Receivable on Sept. 22, 2026. Is AR expected to become a core platform pillar like cards, expenses, and AP, or is it mainly an attach product for existing customers?",
+        "based_on": "PR Newswire headline: Ramp launches Ramp Accounts Receivable to help businesses get paid faster.",
+        "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5"
+      },
+      {
+        "question": "Crustdata tracks 69 open roles with titles including Software Engineer, Security, Privacy, Software Engineer, Backend, AI Ventures, Account Executive, Federal, and Solutions Consultant. Which of those areas is most under-resourced for the next six months?",
+        "based_on": "Crustdata tracked roles include 69 open roles and recent titles across engineering, sales, federal, security, AI Ventures, and solutions consulting.",
+        "source_url": "crustdata://company/ramp.com"
+      },
+      {
+        "question": "Ramp acquired Billhop in March 2026. What specific Billhop capabilities or teams are being integrated, and what work remains unfinished?",
+        "based_on": "citybiz headline: Ramp Acquires Billhop.",
+        "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oWE0zNnQ5NHR4OGhpbUxOZ1F1REs2NzJjVzltM2FjQy1mc1NVQUdjckZGRUtDSWJha3RkalhJU3JPeFduWlB3MDZHOTRzemZwMVdrRk9weFB5SWpYSk9Hb29LdlJuTHJLOXhmeQ?oc=5"
+      },
+      {
+        "question": "Ramp’s pricing page lists Enterprise features like local currency card issuing in 30+ countries, locally funded reimbursements, and Oracle Fusion Cloud integrations. What is the current split between US-market work and global expansion work?",
+        "based_on": "Pricing page lists Enterprise global coverage and ERP integration features.",
+        "source_url": "https://ramp.com/pricing"
+      }
+    ],
+    "evidence_gaps": [
+      "Hacker News results were about something else with the same name, so they were ignored",
+      "The job board found doesn't look like this company's live board (wrong company or out of date), so it was ignored",
+      "Current runway after the Series G",
+      "Reliable current team size",
+      "Compensation bands by role",
+      "Remote policy and office expectations",
+      "Customer concentration by segment",
+      "How Trustpilot complaints are handled"
+    ],
+    "unrelated_sources": [
+      "community",
+      "jobs"
+    ],
+    "tech_stack": [
+      "Go"
+    ],
+    "hiring_signals": [
+      "Hiring, not on a job board: no roles on the Greenhouse, Lever or Ashby boards Clarity found, but Crustdata tracks 69 open roles (Solutions Consultant, Post Sales, Enterprise, Software Engineer, Security, Privacy, Software Engineer, ...).",
+      "The company's own structured careers scrape listed 0 open roles, but Crustdata tracks 69 roles; treat the role count as directional because job-board coverage can lag or miss roles."
+    ],
+    "sources_used": [
+      "https://ramp.com/",
+      "https://ramp.com/pricing",
+      "https://ramp.com/careers",
+      "https://ramp.com/products",
+      "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQVY0MXNZVkRfMC0xLTdIZzJ6QzkwSDFaVG1CSnd2WmZjdi1mRXdPUGhaLUh1ZU8tVTZuemd3Wi16enJjZ0VBd1dLczM3VFJtUW9OaGl5Tjg4R2VsOXFhSm95MWp4Nl9VX1pqcVFKZHM2RDRnRHFDcTM1Y2hMZmZxYUdwdldnWWZnME80aEs3b1pZdVJ6N3dvcG1XZmpueDNqdFVvSzFpQ3BoWWpvMXd4enBKNTJWWWJhWXhpWjY1SEpHTnBW?oc=5",
+      "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5",
+      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSjZEUl9kRUVQUTU5alJRaXJ6Tks2R2VxT1h3aE5ZdWhRX3JKazVrdEw1RlR3QlJMcnExV3dTYlRBTmI5UUhYNmxiUmRkamdQT1g5MDl2Mm9WdDBCckxrdXBSR1djdTRXOVRIMGg0LXJsdlVLZFZZcDVLaXJMd0dVaXNzX25hWE4wSXNBaTlzUXVkVXVWLTBuRGhHQWtMWDFXbVBSMUFNRUJmbUNqckVYNkJHUHpYY1Q1eFdrNnJQZzkyZ1lwWnJERzZSekwzUXRiYTRvVF8taw?oc=5",
+      "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oWE0zNnQ5NHR4OGhpbUxOZ1F1REs2NzJjVzltM2FjQy1mc1NVQUdjckZGRUtDSWJha3RkalhJU3JPeFduWlB3MDZHOTRzemZwMVdrRk9weFB5SWpYSk9Hb29LdlJuTHJLOXhmeQ?oc=5",
+      "crustdata://company/ramp.com",
+      "Customer Reviews for Ramp (via Google Search)"
+    ],
+    "overall_confidence": 0.82,
+    "data_freshness": "Data is current as of 2026-12-10"
+  },
+  "intro_note": "Ramp hit a $60B valuation and topped $2B in annualized revenue on Oct. 15, 2026, shortly after launching Accounts Receivable on Sept. 22. That suggests the hard part is now operating a broader finance platform without letting complexity slow teams down.\n\n[one line on what you have built]\n\nIs AR expected to become a core platform pillar like cards, expenses, and AP, or mainly an attach product for existing customers? Happy to do a 20-minute call if useful.",
+  "sources_checked": {
+    "website": true,
+    "news": true,
+    "github": true,
+    "jobs": true,
+    "community": true,
+    "reviews": true,
+    "company_data": true
+  },
+  "error": null,
+  "processing_time_ms": 54108
+}

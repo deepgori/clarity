@@ -33,6 +33,7 @@ from sources.careers import extract_careers_data, format_careers_for_synthesis
 from sources.jobs import fetch_jobs
 from sources.community import fetch_community
 from sources.reviews import fetch_reviews
+from sources.crustdata import fetch_company_data
 from synthesis.engine import synthesize_intelligence
 from synthesis.candidate import (
     synthesize_candidate_intelligence, generate_intro_note, sources_checked_map,
@@ -146,6 +147,12 @@ async def serve_speedrun():
     return FileResponse(str(STATIC_DIR / "speedrun.html"))
 
 
+@app.get("/crustdata")
+async def serve_crustdata():
+    """Crustdata API demo page."""
+    return FileResponse(str(STATIC_DIR / "crustdata.html"))
+
+
 @app.get("/health")
 async def health_check():
     """Basic health check endpoint."""
@@ -207,6 +214,7 @@ class FetchedSources:
         self.jobs = kw.get("jobs")
         self.community = kw.get("community")
         self.reviews = kw.get("reviews")
+        self.company_data = kw.get("company_data")
         self.careers_formatted = kw.get("careers_formatted")
         self.seller_content = kw.get("seller_content")
 
@@ -266,6 +274,7 @@ async def _fetch_sources(domain: str, seller_domain_str: str | None = None) -> F
         fetch_jobs(domain),
         fetch_community(domain),
         fetch_reviews(domain),
+        fetch_company_data(domain),  # not fetched (no cost) when Crustdata isn't configured
     ]
 
     if seller_domain_str:
@@ -288,11 +297,12 @@ async def _fetch_sources(domain: str, seller_domain_str: str | None = None) -> F
     jobs_result = results[3]
     community_result = results[4]
     reviews_result = results[5]
+    company_data_result = results[6]
 
     # Extract seller content if fetched
     seller_content = None
-    if seller_domain_str and len(results) > 6:
-        seller_result = results[6]
+    if seller_domain_str and len(results) > 7:
+        seller_result = results[7]
         if not isinstance(seller_result, Exception) and seller_result.fetched:
             seller_content = seller_result.content
             logger.info(f"Seller website fetched ({len(seller_content)} chars)")
@@ -307,7 +317,8 @@ async def _fetch_sources(domain: str, seller_domain_str: str | None = None) -> F
         f"GitHub: {'ok' if _source_ok(github_result) else 'miss'} | "
         f"Jobs: {'ok' if _source_ok(jobs_result) else 'miss'} | "
         f"Community: {'ok' if _source_ok(community_result) else 'miss'} | "
-        f"Reviews: {'ok' if _source_ok(reviews_result) else 'miss'}"
+        f"Reviews: {'ok' if _source_ok(reviews_result) else 'miss'} | "
+        f"Company data: {'ok' if _source_ok(company_data_result) else 'miss'}"
     )
     logger.info(f"Source results: {sources_status}")
 
@@ -368,6 +379,7 @@ async def _fetch_sources(domain: str, seller_domain_str: str | None = None) -> F
         jobs=_safe(jobs_result),
         community=_safe(community_result),
         reviews=_safe(reviews_result),
+        company_data=_safe(company_data_result),
         careers_formatted=careers_formatted,
         seller_content=seller_content,
     )
@@ -514,7 +526,8 @@ async def run_candidate_pipeline(domain: str, candidate_profile: str | None) -> 
     if fetched.error:
         return CandidateResponse(success=False, error=fetched.error, processing_time_ms=elapsed())
 
-    checked = sources_checked_map(fetched.news, fetched.github, fetched.jobs, fetched.community, fetched.reviews)
+    checked = sources_checked_map(fetched.news, fetched.github, fetched.jobs, fetched.community, fetched.reviews,
+                                  fetched.company_data)
 
     try:
         intelligence = await asyncio.wait_for(
@@ -527,6 +540,7 @@ async def run_candidate_pipeline(domain: str, candidate_profile: str | None) -> 
                 community_result=fetched.community,
                 reviews_result=fetched.reviews,
                 careers_data=fetched.careers_formatted,
+                company_data_result=fetched.company_data,
             ),
             timeout=float(os.getenv("CANDIDATE_SYNTH_TIMEOUT", "30")),
         )

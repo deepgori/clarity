@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarity × Crustdata · a memo with a company record</title>
+    <meta name="description" content="Clarity's candidate memo with Crustdata as a source: claims checked against a company record, plus three checks in code.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f6f4ee;
+            --paper-2: #efece3;
+            --ink: #1b1a17;
+            --ink-2: #4b4943;
+            --ink-3: #85837a;
+            --rule: #dcd8cc;
+            --rule-strong: #1b1a17;
+            --accent: #1f5c45;
+            --verified: #1f6b3f;
+            --partly: #94660a;
+            --contradicted: #a33a2b;
+            --unverified: #75736b;
+            --serif: "Newsreader", Georgia, "Times New Roman", serif;
+            --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #151513;
+                --paper-2: #1c1c19;
+                --ink: #ebe9e2;
+                --ink-2: #b7b4ab;
+                --ink-3: #7f7d74;
+                --rule: #2f2e2a;
+                --rule-strong: #ebe9e2;
+                --accent: #84c6a6;
+                --verified: #7fc89c;
+                --partly: #e2b456;
+                --contradicted: #e88b7b;
+                --unverified: #9c9a91;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 18px;
+            line-height: 1.55;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+        a:hover { text-decoration-color: var(--ink); }
+        ::selection { background: var(--accent); color: var(--paper); }
+
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+        /* Masthead */
+        .masthead {
+            display: flex; align-items: baseline; justify-content: space-between;
+            padding: 22px 0 18px; border-bottom: 1px solid var(--rule-strong);
+            font-family: var(--sans); font-size: 13px;
+        }
+        .wordmark { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.3px; text-decoration: none; }
+        .wordmark span { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 8px; letter-spacing: 0; }
+        .masthead nav { display: flex; gap: 20px; }
+        .masthead nav a { text-decoration: none; color: var(--ink-2); }
+        .masthead nav a:hover { color: var(--ink); }
+
+        /* Layout: label rail + column */
+        .sec { display: grid; grid-template-columns: 190px minmax(0, 660px); gap: 0 40px; padding: 36px 0; border-bottom: 1px solid var(--rule); }
+        .sec:last-child { border-bottom: none; }
+        .rail { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding-top: 6px; }
+        .rail small { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; margin-top: 4px; font-size: 12.5px; line-height: 1.45; }
+
+        /* Hero */
+        .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--rule); }
+        .hero .kicker { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-bottom: 20px; letter-spacing: 0.02em; }
+        .hero h1 { font-weight: 500; font-size: 64px; line-height: 1.02; letter-spacing: -1.6px; max-width: 820px; }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 34px; max-width: 900px; }
+        .hero p { font-size: 18.5px; color: var(--ink-2); }
+        .hero p b { color: var(--ink); font-weight: 600; }
+        .legend { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 30px; font-family: var(--sans); font-size: 13.5px; color: var(--ink-2); }
+        .legend span b { font-weight: 600; margin-right: 6px; }
+
+        /* Verdict marks */
+        .mark { font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+        .mark i { font-style: normal; display: inline-block; width: 1.1em; }
+        .mark.verified { color: var(--verified); }
+        .mark.partly { color: var(--partly); }
+        .mark.contradicted { color: var(--contradicted); }
+        .mark.unverified { color: var(--unverified); }
+
+        /* Picker + form */
+        .picker { font-family: var(--sans); font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+        .picker button {
+            font: inherit; background: none; border: none; cursor: pointer; color: var(--ink-2); padding: 2px 0;
+            border-bottom: 1.5px solid transparent;
+        }
+        .picker button:hover { color: var(--ink); border-bottom-color: var(--rule); }
+        .picker button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+        .check { margin-top: 26px; font-family: var(--sans); }
+        .check label { display: block; font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
+        .check .row { display: flex; gap: 12px; align-items: flex-end; }
+        .check input, .check textarea {
+            width: 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: transparent;
+            border: none; border-bottom: 1.5px solid var(--ink-3); padding: 8px 0; outline: none; border-radius: 0;
+        }
+        .check input:focus, .check textarea:focus { border-bottom-color: var(--accent); }
+        .check input::placeholder, .check textarea::placeholder { color: var(--ink-3); }
+        .check textarea { resize: vertical; min-height: 44px; font-size: 15px; }
+        .check button[type="submit"] {
+            font: inherit; font-size: 14px; font-weight: 600; color: var(--paper); background: var(--ink);
+            border: none; padding: 10px 20px; cursor: pointer; border-radius: 2px; white-space: nowrap;
+        }
+        .check button[type="submit"]:hover { background: var(--accent); }
+        .check button:disabled { opacity: 0.5; cursor: wait; }
+        .check details { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
+        .check summary { cursor: pointer; }
+        .check details textarea { margin-top: 8px; }
+        .fine { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin-top: 12px; }
+        .status { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 18px; min-height: 18px; }
+        .status.error { color: var(--contradicted); }
+
+        /* Memo */
+        #memo { display: none; }
+        .memo-top { padding: 44px 0 8px; }
+        .memo-top .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--ink-3); text-transform: uppercase; }
+        .memo-top h2 { font-size: 46px; font-weight: 500; letter-spacing: -1px; line-height: 1.05; margin-top: 8px; }
+        .memo-top .what { font-size: 20px; color: var(--ink-2); margin-top: 10px; max-width: 760px; }
+        .facts { display: grid; grid-template-columns: 110px 1fr; gap: 6px 18px; margin-top: 24px; max-width: 760px; font-size: 15.5px; }
+        .facts dt { font-family: var(--mono); font-size: 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+        .facts dd { color: var(--ink); }
+
+        .bottom-line { font-size: 23px; line-height: 1.42; border-left: 3px solid var(--accent); padding-left: 22px; }
+
+        .claims { list-style: none; }
+        .claims li { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--rule); }
+        .claims li:first-child { border-top: none; padding-top: 4px; }
+        .claims .says { font-size: 18px; }
+        .claims .says q { quotes: "\201C" "\201D"; }
+        .claims .ev { font-family: var(--sans); font-size: 14.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; }
+
+        .moves { list-style: none; counter-reset: m; }
+        .moves li { position: relative; padding: 0 0 18px 0; }
+        .moves li:last-child { padding-bottom: 0; }
+        .moves .why { font-family: var(--sans); font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
+
+        sup.fn { font-family: var(--mono); font-size: 10.5px; margin-left: 2px; vertical-align: super; line-height: 0; }
+        sup.fn a { text-decoration: none; color: var(--accent); }
+        sup.fn a:hover { text-decoration: underline; }
+
+        .two { display: grid; grid-template-columns: 1fr 1.35fr; gap: 36px; }
+        .two h4 { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+        .gaps { list-style: none; font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
+        .gaps li { padding: 6px 0; border-top: 1px solid var(--rule); }
+        .gaps li:first-child { border-top: none; padding-top: 0; }
+        .asks { padding-left: 22px; }
+        .asks li { padding-left: 4px; margin-bottom: 14px; font-size: 17.5px; }
+        .asks li::marker { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+        .asks .why { display: block; font-family: var(--sans); font-size: 13.5px; color: var(--ink-3); margin-top: 2px; }
+
+        .letter { background: var(--paper-2); border: 1px solid var(--rule); padding: 22px 24px; position: relative; }
+        .letter .note { white-space: pre-wrap; font-size: 17.5px; }
+        .letter .fill { font-style: italic; color: var(--accent); border-bottom: 1.5px dashed var(--accent); padding: 0 2px; }
+        .letter .fill::before { content: "Your line: "; font-style: normal; font-family: var(--sans); font-size: 12px; color: var(--ink-3); }
+        .hero .legend-note { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin-top: 12px; }
+        .letter button {
+            position: absolute; top: 12px; right: 12px; font-family: var(--sans); font-size: 12.5px; color: var(--ink-2);
+            background: var(--paper); border: 1px solid var(--rule); padding: 4px 10px; cursor: pointer; border-radius: 2px;
+        }
+        .letter button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+        details.more { font-family: var(--sans); font-size: 14.5px; color: var(--ink-2); }
+        details.more summary { cursor: pointer; color: var(--ink); }
+        details.more ul { list-style: none; margin-top: 10px; }
+        details.more li { padding: 3px 0; }
+        details.more .stack { margin-top: 12px; font-family: var(--mono); font-size: 13px; }
+
+        .sources ol { padding-left: 26px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+        .sources li { padding: 2px 0; overflow-wrap: anywhere; word-break: break-all; }
+        .sources li::marker { color: var(--accent); }
+        .coverage { font-family: var(--sans); font-size: 13.5px; color: var(--ink-2); margin-top: 16px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+        .coverage span { white-space: nowrap; }
+        .coverage .ok { color: var(--ink); }
+        .coverage .no { color: var(--ink-3); text-decoration: line-through; }
+        .coverage .off { color: var(--partly); }
+
+        /* Proposal */
+        .proposal-tag { font-family: var(--mono); font-size: 11.5px; color: var(--partly); border: 1px solid currentColor; padding: 1px 6px; border-radius: 2px; margin-left: 10px; vertical-align: 4px; letter-spacing: 0.04em; }
+        .next h3 { font-size: 30px; font-weight: 500; letter-spacing: -0.5px; line-height: 1.15; }
+        .next > div > p { font-size: 18px; color: var(--ink-2); margin-top: 12px; }
+        .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items: center; margin: 24px 0; font-family: var(--sans); font-size: 14px; }
+        .flow div { border: 1px solid var(--rule); padding: 12px 14px; color: var(--ink-2); background: var(--paper-2); }
+        .flow div b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+        .flow .arrow { font-family: var(--mono); color: var(--ink-3); border: none; background: none; padding: 0; }
+        .next ul { list-style: none; margin-top: 8px; }
+        .next li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 17px; color: var(--ink-2); }
+        .next li b { color: var(--ink); font-weight: 600; }
+        .next code { font-family: var(--mono); font-size: 13.5px; color: var(--ink); }
+
+        footer { border-top: 1px solid var(--rule-strong); padding: 22px 0 48px; font-family: var(--sans); font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+        @media (max-width: 860px) {
+            .wrap { padding: 0 16px; }
+            .sec { grid-template-columns: minmax(0, 1fr); padding: 28px 0; }
+            .rail { margin-bottom: 12px; padding-top: 0; }
+            .hero { padding: 40px 0 32px; }
+            .hero h1 { font-size: 40px; letter-spacing: -0.9px; }
+            .hero .cols { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+            .memo-top h2 { font-size: 34px; }
+            .bottom-line { font-size: 20px; padding-left: 16px; }
+            .claims li { grid-template-columns: 1fr; gap: 4px; }
+            .two { grid-template-columns: 1fr; gap: 26px; }
+            .flow { grid-template-columns: 1fr; }
+            .flow .arrow { transform: rotate(90deg); justify-self: center; }
+            .facts { grid-template-columns: 88px 1fr; }
+            .check .row { flex-direction: column; align-items: stretch; }
+        }
+
+        /* Crustdata page additions */
+        .toggle { margin-top: 14px; font-size: 13.5px; }
+        .cdtag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+                 border: 1px solid var(--accent); border-radius: 2px; padding: 0 5px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+        .changes { display: grid; grid-template-columns: 150px 1fr; gap: 0 20px; font-size: 16.5px; }
+        .changes dt { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding: 14px 0; border-top: 1px solid var(--rule); }
+        .changes dd { padding: 12px 0; border-top: 1px solid var(--rule); }
+        .changes dt:first-of-type, .changes dd:first-of-type { border-top: none; padding-top: 4px; }
+        .changes .lbl { display: inline-block; width: 66px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+        .changes .before { color: var(--ink-3); }
+        .changes .after { color: var(--ink); margin-top: 3px; }
+        .changes .note2 { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin-top: 4px; padding-left: 66px; }
+        ul.hiring { list-style: none; font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
+        ul.hiring li { padding: 6px 0; border-top: 1px solid var(--rule); }
+        ul.hiring li:first-child { border-top: none; padding-top: 0; color: var(--ink); }
+        .codes h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; margin: 26px 0 6px; }
+        .codes h3:first-child { margin-top: 0; }
+        .codes p { color: var(--ink-2); font-size: 17px; }
+        pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; background: var(--paper-2); padding: 14px 18px; overflow-x: auto; border-left: 2px solid var(--accent); margin-top: 12px; }
+        code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); padding: 1px 5px; border-radius: 2px; }
+        ol.notes { list-style: none; counter-reset: n; }
+        ol.notes li { counter-increment: n; position: relative; padding-left: 34px; color: var(--ink-2); font-size: 17px; }
+        ol.notes li + li { margin-top: 16px; }
+        ol.notes li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 3px; font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+        ol.notes li b { color: var(--ink); }
+        ol.notes.good li::before { content: "+"; }
+        p.label { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; margin: 28px 0 14px; }
+        @media (max-width: 760px) { .changes { grid-template-columns: 1fr; } .changes dd { border-top: none; padding-top: 0; } .changes .note2 { padding-left: 0; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="masthead">
+            <a class="wordmark" href="/">Clarity<span>× Crustdata</span></a>
+            <nav><a href="#memo-sec">Memo</a><a href="#code">In code</a><a href="#notes">Developer notes</a></nav>
+        </header>
+
+        <section class="hero">
+            <div class="kicker">Clarity × Crustdata · <span id="asof"></span></div>
+            <h1>A Clarity memo, <em>with a company record</em>.</h1>
+            <div class="cols">
+                <p><a href="/">Clarity</a> is my company research API for AI agents. Its memo reads a startup the way a careful candidate would: it checks <b>what the company says about itself</b> against independent sources, shows <b>what's moving</b>, lists <b>what isn't public</b>, and turns all of it into <b>questions for the founder</b>.</p>
+                <p>Most of its sources are either the company's own words or searches by name, and name searches pick up the wrong company. Crustdata adds the first source matched on the domain: <b>headcount over time, funding rounds, and the roles it tracks</b>. Same sources, same model, one memo with the record and one without.</p>
+            </div>
+        </section>
+
+        <section class="sec">
+            <div class="rail">Company<small>Pre-run on <span id="asof2"></span>.</small></div>
+            <div>
+                <div class="picker" id="picker"></div>
+                <div class="picker toggle" id="toggle">
+                    <button type="button" data-side="with" aria-pressed="true">With Crustdata</button>
+                    <button type="button" data-side="without" aria-pressed="false">Without</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec diff" id="diff-sec">
+            <div class="rail">What the record changed<small>Compared with the memo built from the same sources without it.</small></div>
+            <div id="diff"></div>
+        </section>
+
+        <div id="memo-sec"><div id="memo"></div></div>
+        <div class="status" id="status"></div>
+
+        <section class="sec" id="code">
+            <div class="rail">Decided in code<small>The model writes the memo. These three checks run after it, so no prompt can override them.</small></div>
+            <div class="codes">
+                <h3>1. Is the record consistent with itself?</h3>
+                <p>Before any growth number reaches the memo, role-level headcounts are summed and compared with the total, and the 12-month change they imply is compared with the stated one. If they disagree, the model is told the figures are unreliable and the hiring rule ignores them.</p>
+<pre>if total and role_sum &gt; 1.15 * total:
+    problems.append(f"role-level headcounts add up to {role_sum:,}, more than the total of {total:,}")
+if (implied &gt; 0) != (yoy &gt; 0) and abs(implied - yoy) &gt; 20:
+    problems.append(f"the 12-month total change is {yoy:+.0f}% but role-level changes imply {implied:+.0f}%")</pre>
+                <h3>2. Is this job board the right company?</h3>
+                <p>Clarity finds job boards by guessing a slug from the name. The record is matched on the domain. A board with one or two listings, for a company the record says has many open roles, can't be its live board, so it is dropped.</p>
+<pre>def board_wrong_company(listings, facts):
+    tracked = (facts or {}).get("openings_count") or 0
+    return listings is not None and listings &lt;= 2 and tracked &gt;= 10</pre>
+                <h3>3. Is the company hiring?</h3>
+                <p>Clarity used to read an empty job board as "not hiring". Prompt rules didn't hold, so this is code. A board with listings answers it. Without one, roles Crustdata tracks come next, then headcount change, and only if check 1 passed.</p>
+<pre>if tracked &gt;= 3:
+    return f"Hiring, not on a job board: ... Crustdata tracks {tracked} open roles"
+if not reliable:
+    return "Unclear: ... the record's headcount figures disagree with each other"
+if y &gt;= 15 or q &gt;= 5:
+    return f"Hiring, not on a job board: ... {growth} (Crustdata)"
+if y &lt;= -10:
+    return f"Probably not hiring much: ... headcount fell {abs(y):.0f}% over 12 months"</pre>
+            </div>
+        </section>
+
+        <section class="sec" id="notes">
+            <div class="rail">Developer notes<small>What I ran into building this as a new Crustdata user.</small></div>
+            <div>
+                <ol class="notes">
+                    <li><b>Ramp's record disagrees with itself.</b> Role-level headcounts add up to 8,110 against a total of 5,663. Total headcount reads 7,511 in November 2025 and 5,800 now, a 26% drop, while role-level growth implies +406% and the one-month change is +95%. The largest country is listed as Brazil for a company based in New York. It looks like profiles from another company named Ramp mixed into this one, though I can't confirm that from outside. Check 1 above catches it. The other four records I pulled passed.</li>
+                    <li><b><code>hiring.openings_count</code> doesn't say what it counts.</b> It ran well below the live boards: Ramp 69 vs 189 on Ashby, Glean 5 vs 109 on Greenhouse, Decagon 5 vs 89. Is it one channel, a time window, or a lag? Clarity uses it as a floor ("tracks at least this many"), never as a total.</li>
+                    <li><b>Job search has no "open right now" filter.</b> <code>total_count</code> covers every listing ever indexed (Ramp: 2,012). Filtering <code>metadata.date_updated</code> to 30 days gave 412 for Ramp, above its live board of 189, and 3 for Merge, below its 18. An <code>is_open</code> or <code>date_closed</code> field would answer "is this company hiring" from Crustdata alone.</li>
+                    <li><b>The most useful fields aren't in the enrich reference:</b> <code>funding.milestones</code> with lead investors, <code>headcount.by_role_growth_yoy_pct</code>, <code>hiring.recent_titles_csv</code>. And the job search reference redirects to a login, so I read it after signing in.</li>
+                </ol>
+                <p class="label">What worked well</p>
+                <ol class="notes good">
+                    <li><b>Domain matching was exact.</b> All five domains matched with confidence 1.0, including ramp.com, where Clarity's own name-based slug guess found a stale board with one listing instead of Ramp's live one.</li>
+                    <li><b>Dated rounds with lead investors made claims checkable.</b> The Crustdata memo could check four of the five investors the site names.</li>
+                    <li><b>Cheap to run.</b> One enrich call is 2 credits per company, cached for a week. Batching five domains in one call fit the Starter tier's 5 requests per minute, and job search counts via <code>group_by</code> with <code>limit: 0</code> cost nothing.</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>
+            <span>Built by <a href="https://github.com/deepgori" target="_blank" rel="noopener">Deep Gori</a> on Clarity, a company-research engine I built. <a href="/speedrun">Try a memo on any company</a>.</span>
+            <span>Memos are generated from public sources and may be incomplete.</span>
+        </footer>
+    </div>
+    <script>
+    (function () {
+        var SOURCE_LABELS = { website: "Website", news: "News", github: "GitHub", jobs: "Job boards", community: "Hacker News", reviews: "Reviews", company_data: "Company data (Crustdata)" };
+        var VERDICTS = { verified: ["✓", "Verified"], partly: ["◐", "Partly"], contradicted: ["✕", "Contradicted"], unverified: ["?", "Can't verify"] };
+        var ORDER = { contradicted: 0, partly: 1, verified: 2, unverified: 3 };
+        var RECORD_RE = /^crustdata:\/\/company\/(.+)$/;
+        // Questions cite a URL less reliably, so also match wording about the record.
+        // Not the bare word "Crustdata": that's also a company name in this demo.
+        var FROM_RECORD_RE = /company record|crustdata (estimates|records|tracks|shows|lists)|according to crustdata/i;
+        var GAP_RE = /team size|headcount|employee count|how many people|funding history|funding and runway/i;
+        var memoEl = document.getElementById("memo"), diffEl = document.getElementById("diff"), statusEl = document.getElementById("status");
+        var pairs = {}, current = null, side = "with";
+
+        function el(tag, attrs, children) {
+            var n = document.createElement(tag);
+            if (attrs) Object.keys(attrs).forEach(function (k) {
+                if (k === "text") n.textContent = attrs[k];
+                else if (k === "class") n.className = attrs[k];
+                else n.setAttribute(k, attrs[k]);
+            });
+            (children || []).forEach(function (c) {
+                if (c === null || c === undefined || c === "") return;
+                n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+            });
+            return n;
+        }
+        function isRecord(u) { return RECORD_RE.test(u || ""); }
+        function tag(on) { return on ? el("span", { class: "cdtag", text: "Crustdata" }) : null; }
+        function mark(v) { var m = VERDICTS[v] || ["", v]; return el("span", { class: "mark " + v }, [el("i", { text: m[0] }), m[1]]); }
+        function sec(label, sub, body) {
+            return el("section", { class: "sec" }, [el("div", { class: "rail" }, [label, sub ? el("small", { text: sub }) : null]), el("div", {}, [body])]);
+        }
+        function evidenceWord(c) { return c >= 0.75 ? "Strong" : c >= 0.5 ? "Moderate" : "Thin"; }
+        function sourceKeys(checked) { return Object.keys(SOURCE_LABELS).filter(function (k) { return k !== "company_data" || k in checked; }); }
+
+        // --- What changed -----------------------------------------------------------
+        function renderDiff(pair) {
+            diffEl.textContent = "";
+            var a = pair.without.intelligence, b = pair["with"].intelligence;
+            var rows = el("dl", { class: "changes" });
+            function row(label, before, after, note) {
+                rows.appendChild(el("dt", { text: label }));
+                rows.appendChild(el("dd", {}, [
+                    before !== null ? el("div", { class: "before" }, [el("span", { class: "lbl", text: "Without" }), before || "Not found"]) : null,
+                    el("div", { class: "after" }, [el("span", { class: "lbl", text: "With" }), after || "Not found"]),
+                    note ? el("div", { class: "note2", text: note }) : null
+                ]));
+            }
+            if (a.stage !== b.stage) row("Stage", a.stage, b.stage);
+            var ha = (a.hiring_signals || [])[0] || "", hb = (b.hiring_signals || [])[0] || "";
+            if (ha !== hb) row("Hiring", ha, hb, "Written by code, not the model.");
+
+            var dropped = (b.unrelated_sources || []).filter(function (k) { return (a.unrelated_sources || []).indexOf(k) === -1; });
+            if (dropped.indexOf("jobs") !== -1) {
+                row("Job board", null, "Dropped: a board this small can't be the company's live job board.",
+                    "Clarity finds boards by guessing a slug from the name. The record, matched on the domain, tracks far more open roles than this board lists.");
+            }
+            var answered = (a.evidence_gaps || []).filter(function (g) { return GAP_RE.test(g); })
+                .filter(function () { return !(b.evidence_gaps || []).some(function (x) { return GAP_RE.test(x); }); });
+            if (answered.length) row("No longer a gap", null, answered.join("; "));
+
+            var claims = (b.claims_checked || []).filter(function (c) { return isRecord(c.evidence_url); });
+            var sigs = (b.signals || []).filter(function (s) { return isRecord(s.source_url); });
+            var qs = (b.questions_for_founder || []).filter(function (q) { return isRecord(q.source_url) || FROM_RECORD_RE.test(q.based_on + " " + q.question); });
+            var counts = [];
+            if (claims.length) counts.push(claims.length + " claim" + (claims.length > 1 ? "s" : "") + " checked against it");
+            if (sigs.length) counts.push(sigs.length + " signal" + (sigs.length > 1 ? "s" : ""));
+            if (qs.length) counts.push(qs.length + " founder question" + (qs.length > 1 ? "s" : ""));
+            if (counts.length) row("Cited from the record", null, counts.join(", ") + ". Marked Crustdata in the memo below.");
+            diffEl.appendChild(rows);
+        }
+
+        // --- Memo (same layout as /speedrun) -------------------------------------------
+        function renderMemo(data) {
+            memoEl.textContent = "";
+            var intel = data.intelligence;
+            var cites = [];
+            function fn(url) {
+                if (!url || !(/^https?:\/\//i.test(url) || isRecord(url))) return null;
+                var i = cites.indexOf(url);
+                if (i === -1) { cites.push(url); i = cites.length - 1; }
+                return el("sup", { class: "fn" }, [el("a", { href: "#src-" + (i + 1), title: isRecord(url) ? "Crustdata company record" : url, text: String(i + 1) })]);
+            }
+            var checked = data.sources_checked || {}, unrelated = intel.unrelated_sources || [];
+            var keys = sourceKeys(checked);
+            var usable = keys.filter(function (k) { return checked[k] && unrelated.indexOf(k) === -1; }).length;
+            var facts = el("dl", { class: "facts" });
+            [["Sells to", intel.who_they_sell_to], ["Stage", intel.stage],
+             ["Evidence", evidenceWord(intel.overall_confidence || 0) + ", " + usable + " of " + keys.length + " sources usable"],
+             ["As of", (intel.data_freshness || "").replace(/^Data is current as of /, "")]].forEach(function (f) {
+                facts.appendChild(el("dt", { text: f[0] })); facts.appendChild(el("dd", { text: f[1] || "Not found" }));
+            });
+            memoEl.appendChild(el("div", { class: "memo-top" }, [
+                el("div", { class: "kicker", text: "Candidate memo · " + intel.domain + " · " + (side === "with" ? "with Crustdata" : "without Crustdata") }),
+                el("h2", { text: intel.company_name }), el("p", { class: "what", text: intel.what_they_do }), facts
+            ]));
+            if (intel.bottom_line) memoEl.appendChild(sec("Bottom line", null, el("p", { class: "bottom-line", text: intel.bottom_line })));
+
+            var claims = (intel.claims_checked || []).slice().sort(function (x, y) { return (ORDER[x.verdict] || 9) - (ORDER[y.verdict] || 9); });
+            if (claims.length) {
+                var ul = el("ul", { class: "claims" });
+                claims.forEach(function (c) {
+                    var cd = isRecord(c.evidence_url);
+                    ul.appendChild(el("li", { class: cd ? "cd" : "" }, [mark(c.verdict), el("div", {}, [
+                        el("div", { class: "says" }, [el("q", { text: c.claim }), fn(c.claim_url)]),
+                        el("div", { class: "ev" }, [c.evidence, fn(c.evidence_url), tag(cd)])
+                    ])]));
+                });
+                memoEl.appendChild(sec("What they say vs. what's true", "Their own claims, checked against independent sources.", ul));
+            }
+            var signals = intel.signals || [];
+            if (signals.length) {
+                var ol = el("ul", { class: "moves" });
+                signals.forEach(function (s) {
+                    var cd = isRecord(s.source_url);
+                    ol.appendChild(el("li", { class: cd ? "cd" : "" }, [el("div", {}, [s.signal, fn(s.source_url), tag(cd)]), el("div", { class: "why", text: s.why_it_matters })]));
+                });
+                memoEl.appendChild(sec("What's moving", "Recent changes, and what they mean if you join.", ol));
+            }
+            var gaps = intel.evidence_gaps || [];
+            var qs = intel.questions_for_founder || [];
+            if (gaps.length || qs.length) {
+                var two = el("div", { class: "two" });
+                if (gaps.length) {
+                    var g = el("ul", { class: "gaps" });
+                    gaps.forEach(function (x) { g.appendChild(el("li", { text: x })); });
+                    two.appendChild(el("div", {}, [el("h4", { text: "Not public" }), g]));
+                }
+                if (qs.length) {
+                    var a = el("ol", { class: "asks" });
+                    qs.forEach(function (q) {
+                        var cd = isRecord(q.source_url) || FROM_RECORD_RE.test(q.based_on + " " + q.question);
+                        a.appendChild(el("li", { class: cd ? "cd" : "" }, [q.question, tag(cd), q.based_on ? el("span", { class: "why", text: "Because: " + q.based_on }) : null]));
+                    });
+                    two.appendChild(el("div", {}, [el("h4", { text: "So ask the founder" }), a]));
+                }
+                memoEl.appendChild(sec("Before the call", null, two));
+            }
+            var hiring = intel.hiring_signals || [];
+            if (hiring.length) {
+                var hl = el("ul", { class: "hiring" });
+                hiring.forEach(function (h, i) { hl.appendChild(el("li", { class: i === 0 && /\(Crustdata\)|Crustdata tracks/.test(h) ? "cd" : "" }, [h, tag(i === 0 && /\(Crustdata\)|Crustdata tracks/.test(h))])); });
+                memoEl.appendChild(sec("Hiring", "The first line is written by code.", hl));
+            }
+            var srcList = el("ol");
+            cites.forEach(function (u, i) {
+                var rec = u.match(RECORD_RE);
+                if (rec) {
+                    srcList.appendChild(el("li", { id: "src-" + (i + 1) }, [el("a", { href: "https://crustdata.com", target: "_blank", rel: "noopener", text: "Crustdata company record" }), " for " + rec[1] + " (headcount, funding rounds, tracked roles)"]));
+                    return;
+                }
+                var shown = u.replace(/^https?:\/\/(www\.)?/, "");
+                if (shown.length > 72) shown = shown.slice(0, 70) + "…";
+                srcList.appendChild(el("li", { id: "src-" + (i + 1) }, [el("a", { href: u, target: "_blank", rel: "noopener nofollow", text: shown })]));
+            });
+            var cov = el("div", { class: "coverage" }, ["Checked: "]);
+            keys.forEach(function (k) {
+                var ok = checked[k], off = ok && unrelated.indexOf(k) !== -1;
+                cov.appendChild(el("span", { class: off ? "off" : ok ? "ok" : "no", text: SOURCE_LABELS[k] + (off ? " (other company)" : "") }));
+            });
+            memoEl.appendChild(el("section", { class: "sec sources" }, [el("div", { class: "rail", text: "Sources" }), el("div", {}, [cites.length ? srcList : null, cov])]));
+            memoEl.style.display = "block";
+        }
+
+        function show() {
+            var pair = pairs[current];
+            if (!pair) return;
+            renderDiff(pair);
+            renderMemo(pair[side]);
+            Array.prototype.forEach.call(document.querySelectorAll("#toggle button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.side === side)); });
+        }
+        function load(domain) {
+            current = domain;
+            Array.prototype.forEach.call(document.querySelectorAll("#picker button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.domain === domain)); });
+            if (pairs[domain]) return show();
+            Promise.all(["without", "with"].map(function (s) {
+                return fetch("/static/crustdata/memos/" + encodeURIComponent(domain) + "." + s + ".json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
+            })).then(function (res) { pairs[domain] = { without: res[0], "with": res[1] }; if (current === domain) show(); })
+              .catch(function () { statusEl.textContent = "Could not load that memo."; statusEl.className = "status error"; });
+        }
+        document.getElementById("toggle").addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b) return; side = b.dataset.side; show();
+        });
+        fetch("/static/crustdata/memos/index.json").then(function (r) { return r.json(); }).then(function (list) {
+            var picker = document.getElementById("picker");
+            list.forEach(function (ex, i) {
+                var b = el("button", { type: "button", "data-domain": ex.domain, "aria-pressed": "false", text: ex.company_name.replace(/\s*\(.*\)$/, "") });
+                b.addEventListener("click", function () { load(ex.domain); });
+                picker.appendChild(b);
+            });
+            var want = new URLSearchParams(location.search).get("c");
+            var first = list.filter(function (ex) { return ex.domain === want; })[0] || list[0];
+            if (first) load(first.domain);
+            if (list[0]) fetch("/static/crustdata/memos/" + encodeURIComponent(list[0].domain) + ".with.json").then(function (r) { return r.json(); }).then(function (d) {
+                var t = (d.intelligence.data_freshness || "").replace(/^Data is current as of /, "");
+                document.getElementById("asof").textContent = t; document.getElementById("asof2").textContent = t;
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -31,6 +31,7 @@ from synthesis.engine import (
     _usable,
 )
 from costs import cost_tracker
+from sources.crustdata import hiring_status_line, configured as crustdata_configured
 
 logger = logging.getLogger(__name__)
 
@@ -94,6 +95,23 @@ claims_checked: 3 to 5 of the company's OWN claims about itself (from its websit
     trivial lines (setup takes "one line of code", a count of open roles, nav labels).
   - Skip pricing and plan terms, and the mere existence of a link, signup or docs page:
     the company controls those, so checking them tells a candidate nothing.
+
+COMPANY RECORD (Crustdata): a record matched on the company's domain, not by name, with
+headcount and its change over time, headcount by role, dated funding rounds with amounts and
+investors, and the open roles Crustdata tracks. It does not come from the company's own site,
+so it counts as independent evidence:
+  - stage: build it from the record's "latest round of new equity" line (type, amount, month
+    and year), plus the total if useful, plus a valuation only if news states one. Never use a
+    secondary sale or debt as the stage. Example: "Seed, $6M in Oct 2025; $12.5M raised in total".
+  - If the record has a WARNING line, follow it.
+  - claims_checked: test the company's claims about team size, growth, funding, investors and
+    backers against it, with the record's citation URL as evidence_url. It says nothing about
+    the product, customers, revenue or profitability: never cite it for those claims.
+  - signals: a change over a stated period (headcount, which roles grew, a recent round).
+    A static count is a fact, not a signal.
+  - evidence_gaps: team size and funding are not gaps when the record has them.
+  - Its headcount is an estimate. Write "about 42 people" and name the period of any change.
+  - Do not say from it that the company is or isn't hiring. Code writes the hiring status.
 
 READ THE SOURCES SKEPTICALLY:
   - NAME COLLISIONS: search-based sources (Hacker News, reviews, news) often return
@@ -236,6 +254,9 @@ COMPANY DOMAIN: {domain}
 
 --- CUSTOMER REVIEWS (G2, Capterra, Gartner, Reddit) ---
 {reviews_content}
+
+--- COMPANY RECORD (Crustdata: headcount, funding, tracked roles) ---
+{company_data_content}
 
 === END SOURCE DATA ===
 
@@ -419,7 +440,7 @@ def _resolve_source_url(cited: str, known_urls: set[str], label_map: dict[str, s
 _COLLISION_TEXT = {
     "news": "News results were about something else with the same name, so they were ignored",
     "github": "The GitHub organization found looks unrelated, so it was ignored",
-    "jobs": "Job board listings appear to belong to a different company with a similar name, so they were ignored",
+    "jobs": "The job board found doesn't look like this company's live board (wrong company or out of date), so it was ignored",
     "community": "Hacker News results were about something else with the same name, so they were ignored",
     "reviews": "Review results were about something else with the same name, so they were ignored",
 }
@@ -435,6 +456,22 @@ _SOURCE_HOSTS = {
 }
 
 
+_TOTAL_RE = re.compile(r"Total open positions: (\d+)")
+
+
+def board_listing_count(jobs_result) -> int | None:
+    """Listings on the job board Clarity found, or None when it found none."""
+    if not _usable(jobs_result):
+        return None
+    m = _TOTAL_RE.search(jobs_result.content or "")
+    return int(m.group(1)) if m else None
+
+
+def board_wrong_company(listings: int | None, facts: dict | None) -> bool:
+    tracked = (facts or {}).get("openings_count") or 0
+    return listings is not None and listings <= 2 and tracked >= 10
+
+
 def apply_candidate_gates(
     parsed: dict,
     *,
@@ -444,11 +481,21 @@ def apply_candidate_gates(
     careers_available: bool,
     jobs_fetched: bool,
     sources_checked: dict[str, bool],
+    company_facts: dict | None = None,
+    board_listing_count: int | None = None,
 ) -> dict:
     """Code-level honesty gates. Runs after the model, so prompts can't override it."""
     # 0. Sources the model judged to be about a different company (name collisions)
+    flagged = list(parsed.get("unrelated_sources") or [])
+    # 0a. Job boards are found by guessing a slug from the name, the company record by
+    #     domain. A board with a listing or two, for a company the record says has many
+    #     open roles, is almost always another company's board.
+    if board_wrong_company(board_listing_count, company_facts) and "jobs" not in flagged:
+        logger.info(f"Candidate gate: job board looks like another company's "
+                    f"({board_listing_count} listings vs {company_facts.get('openings_count')} tracked)")
+        flagged.append("jobs")
     unrelated = [
-        k for k in dict.fromkeys(parsed.get("unrelated_sources") or [])
+        k for k in dict.fromkeys(flagged)
         if k in _COLLISION_TEXT and sources_checked.get(k, False)
     ]
     parsed["unrelated_sources"] = unrelated
@@ -488,6 +535,16 @@ def apply_candidate_gates(
         # Only overwrite hiring signals when the ATS data really was empty
         _fix_enterprise_hiring_inference(parsed)
 
+    # 2b. With a company record, an empty board gets a hiring status decided here,
+    #     from headcount change, instead of "unavailable" or a model guess.
+    board_has_listings = jobs_fetched and sources_checked.get("jobs", False)
+    status = hiring_status_line(company_facts, board_has_listings=board_has_listings)
+    if status:
+        existing = [h for h in parsed.get("hiring_signals", []) if h != HIRING_UNAVAILABLE
+                    and "enterprise ats" not in h.lower() and "company record" not in h.lower()
+                    and not h.lower().startswith("crustdata")]
+        parsed["hiring_signals"] = [status] + (existing if careers_available else [])
+
     # 3. Source attribution: every signal must point to something we fetched
     known = {_norm_url(u) for u in _URL_RE.findall(corpus)}
     known |= {_norm_url(u) for u in source_urls.values() if u}
@@ -500,6 +557,7 @@ def apply_candidate_gates(
         "careers": source_urls.get("website", ""),
         "review": source_urls.get("reviews", ""),
         "website": source_urls.get("website", ""),
+        "company record": source_urls.get("company_data", ""),
     }
     label_map = {k: v for k, v in label_map.items() if v}
 
@@ -550,8 +608,10 @@ def apply_candidate_gates(
         "jobs": "No listings found on Greenhouse, Lever or Ashby",
         "community": "No Hacker News discussions found",
         "reviews": "No customer reviews found on G2, Capterra, Gartner or Reddit",
+        "company_data": "No Crustdata company record matched this domain",
     }
-    source_gaps = [msg for key, msg in gap_text.items() if not sources_checked.get(key, False)]
+    # company_data is only in sources_checked when Crustdata is configured
+    source_gaps = [msg for key, msg in gap_text.items() if key in sources_checked and not sources_checked[key]]
     source_gaps += [_COLLISION_TEXT[k] for k in unrelated]
     model_gaps = [g for g in parsed.get("evidence_gaps", []) if g and g.strip()]
     parsed["evidence_gaps"] = source_gaps + model_gaps
@@ -588,6 +648,7 @@ async def synthesize_candidate_intelligence(
     community_result: SourceResult | None = None,
     reviews_result: SourceResult | None = None,
     careers_data: str | None = None,
+    company_data_result: SourceResult | None = None,
 ) -> CandidateIntelligence:
     """Synthesize fetched sources into candidate-facing intelligence."""
     client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -598,6 +659,7 @@ async def synthesize_candidate_intelligence(
         news_result or _missing(),
         github_result or _missing(),
         jobs_result, community_result, reviews_result, careers_data,
+        company_data_result=company_data_result,
     )
     fetch_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     user_prompt = CANDIDATE_USER_PROMPT.format(domain=domain, fetch_date=fetch_date, **sections)
@@ -627,10 +689,14 @@ async def synthesize_candidate_intelligence(
         parsed,
         domain=domain,
         corpus=user_prompt,
-        source_urls=source_url_map(website_result, news_result, github_result, jobs_result, community_result, reviews_result),
+        source_urls=source_url_map(website_result, news_result, github_result, jobs_result, community_result, reviews_result,
+                                   company_data_result),
         careers_available=bool(careers_data) or careers_in_site,
         jobs_fetched=_usable(jobs_result),
-        sources_checked=sources_checked_map(news_result, github_result, jobs_result, community_result, reviews_result),
+        sources_checked=sources_checked_map(news_result, github_result, jobs_result, community_result, reviews_result,
+                                            company_data_result),
+        company_facts=company_data_result.data if _usable(company_data_result) else None,
+        board_listing_count=board_listing_count(jobs_result),
     )
     parsed["domain"] = domain
 
@@ -647,14 +713,14 @@ def _missing() -> SourceResult:
     return SourceResult(source_type=SourceType.WEBSITE, url="", content="", fetched=False)
 
 
-def source_url_map(website, news, github, jobs, community, reviews) -> dict[str, str]:
+def source_url_map(website, news, github, jobs, community, reviews, company_data=None) -> dict[str, str]:
     pairs = {"website": website, "news": news, "github": github, "jobs": jobs,
-             "community": community, "reviews": reviews}
+             "community": community, "reviews": reviews, "company_data": company_data}
     return {k: v.url for k, v in pairs.items() if _usable(v) and v.url}
 
 
-def sources_checked_map(news, github, jobs, community, reviews) -> dict[str, bool]:
-    return {
+def sources_checked_map(news, github, jobs, community, reviews, company_data=None) -> dict[str, bool]:
+    checked = {
         "website": True,  # required; the pipeline stops earlier without it
         "news": _usable(news),
         "github": _usable(github),
@@ -664,6 +730,9 @@ def sources_checked_map(news, github, jobs, community, reviews) -> dict[str, boo
         "community": _usable(community),
         "reviews": _usable(reviews),
     }
+    if crustdata_configured():
+        checked["company_data"] = _usable(company_data)
+    return checked
 
 
 # --- Intro note ------------------------------------------------------------------

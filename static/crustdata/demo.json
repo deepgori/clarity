@@ -1,0 +1,260 @@
+{
+ "generated_at": "2026-12-10 17:31 UTC",
+ "as_of": "2026-12-10",
+ "jobs_30d_since": "2026-11-10",
+ "companies": [
+  {
+   "domain": "crustdata.com",
+   "name": "Crustdata (YC F24)",
+   "live_board": {
+    "platform": "Ashby",
+    "slug": "crustdata",
+    "count": 0
+   },
+   "clarity_detected": {
+    "platform": null,
+    "slug": null,
+    "count": 0,
+    "sample_titles": []
+   },
+   "clarity_alone": {
+    "label": "No listings found",
+    "note": "Before the fix, GPT-4o read this as \"not hiring\"."
+   },
+   "crustdata": {
+    "crustdata_company_id": 6036032,
+    "name": "Crustdata (YC F24)",
+    "primary_domain": "crustdata.com",
+    "year_founded": 2024,
+    "employee_count_range": "11-50",
+    "headcount_total": 42,
+    "headcount_growth_qoq": 0.0,
+    "headcount_growth_yoy": 75.0,
+    "engineering_headcount": 21,
+    "openings_count": 1,
+    "openings_growth_qoq": 0.0,
+    "recent_titles": "Software Engineer, Entity Resolution",
+    "total_investment_usd": 12500000.0,
+    "last_round_type": "seed",
+    "last_fundraise_date": "2025-10-22",
+    "matched": true,
+    "confidence_score": 1.0,
+    "match_type": "domain"
+   },
+   "crustdata_job_search": {
+    "all_indexed": 25,
+    "updated_last_30d": 1
+   },
+   "verdict": {
+    "status": "hiring_elsewhere",
+    "label": "Hiring, not on a public board",
+    "reason": "no public listings, but headcount grew 75% in a year"
+   },
+   "brief": "Crustdata (YC F24) is currently hiring, with a headcount of 42 and a growth of 75% over the last year. They have raised a total of $12,500,000 across all rounds and have recent job openings for positions such as Software Engineer and Entity Resolution [Ashby board][headcount.total][headcount.growth_percent.yoy][funding.total_investment_usd][hiring.recent_titles_csv]."
+  },
+  {
+   "domain": "ramp.com",
+   "name": "Ramp",
+   "live_board": {
+    "platform": "Ashby",
+    "slug": "ramp",
+    "count": 189
+   },
+   "clarity_detected": {
+    "platform": "Greenhouse",
+    "slug": "ramp",
+    "count": 1,
+    "sample_titles": [
+     "Copy of Chief Legal Officer"
+    ]
+   },
+   "clarity_alone": {
+    "label": "1 listing on the wrong board",
+    "note": "Matched Greenhouse board \"ramp\", which lists: Copy of Chief Legal Officer."
+   },
+   "crustdata": {
+    "crustdata_company_id": 689494,
+    "name": "Ramp",
+    "primary_domain": "ramp.com",
+    "year_founded": 2019,
+    "employee_count_range": "1001-5000",
+    "headcount_total": 5663,
+    "headcount_growth_qoq": 5.201560468140442,
+    "headcount_growth_yoy": -26.022207707380794,
+    "engineering_headcount": 1748,
+    "openings_count": 69,
+    "openings_growth_qoq": -0.25806451612903225,
+    "recent_titles": "Solutions Consultant, Post Sales, Enterprise, Software Engineer, Security, Privacy, Software Engineer, Backend, AI Ventures, Account Executive, Federal, Solutions Consultant, Post Sales, Commercial, Software Engineer, Android, Solutions Consultant, Post Sales, Enterprise, Solutions Consultant, Post Sales, Commercial, Legal & Privacy Operations Associate, Customer Success Manager, Enterprise, Senior Software Engineer, Product Foundations, Creative Lead, Product Launches, Risk Operations Specialist, Onboarding, Solutions Consultant, Post Sales, Commercial, Solutions Consultant, Post Sales, Mid-Market, Solutions Consultant, Post Sales, Mid-Market, Senior Design Systems Engineer, Solutions Consultant, Post Sales, Commercial, Solutions Lead, Risk Strategy Intern, Solutions Consultant, Post Sales, Commercial, AI Account Executive, Glass, Technical Consultant, Strategic, Solutions Consultant, Post Sales, Enterprise, Senior Design Systems Engineer, Technical Consultant, Strategic, Customer Marketing Lead, Strategic Programs, Customer Success Manager, Strategic, Customer Success Manager, Mid-Market, Senior Engineer, Backend, Bill Pay, Customer Activation Manager, Public Sector, Technical Consultant, Strategic, Risk Operations Specialist, Onboarding, Software Engineer, Fullstack, Spend Controls, Solutions Consultant, Post Sales, Mid-Market, Senior Engineer, Backend, Procurement, AI Account Executive, Glass, Senior Engineer, Backend, Vendor Management, Risk Operations Specialist, Onboarding, Recruiting Coordinator (Fixed Term), Technical Consultant, Mid-Market, Customer Success Manager, Mid-Market, Account Executive, Federal, Product Manager | Bill Pay, Technical Consultant, Strategic, Solutions Consultant, Post Sales, Commercial, AI Account Executive, Glass, Research Engineer, Agentic Systems, Solutions Consultant, Post Sales, Enterprise, Solutions Consultant, Post Sales, Mid-Market, Software Engineer, Backend, AI Spend Management, Software Engineer, Backend, Accounts Receivable, Customer Success Manager, Strategic, Solutions Consultant, Post Sales, Enterprise, Customer Activation Manager, Public Sector, Solutions Consultant, Post Sales, Mid-Market, Legal & Privacy Operations Associate, Customer Success Manager, Enterprise, Account Executive, Federal, Software Engineer, Backend, Comms Platform, Solutions Consultant, Post Sales, Mid-Market, Technical Consultant, Strategic, Customer Marketing Lead, Strategic Programs, Recruiting Coordinator (Fixed Term), Senior Design Systems Engineer, Customer Success Manager, Strategic, Solutions Consultant, Post Sales, Enterprise, Customer Marketing Lead, Strategic Programs, Product Manager | Bill Pay",
+    "total_investment_usd": 5567000000.0,
+    "last_round_type": "series_g",
+    "last_fundraise_date": "2026-10-09",
+    "matched": true,
+    "confidence_score": 1.0,
+    "match_type": "domain"
+   },
+   "crustdata_job_search": {
+    "all_indexed": 2012,
+    "updated_last_30d": 412
+   },
+   "verdict": {
+    "status": "hiring",
+    "label": "Hiring",
+    "reason": "189 open roles on its job board"
+   },
+   "brief": "Ramp has 189 open roles on its job board [Ashby board]. The company has raised a total of $5,567,000,000 across all funding rounds [funding.total_investment_usd]."
+  },
+  {
+   "domain": "glean.com",
+   "name": "Glean",
+   "live_board": {
+    "platform": "Greenhouse",
+    "slug": "gleanwork",
+    "count": 109
+   },
+   "clarity_detected": {
+    "platform": null,
+    "slug": null,
+    "count": 0,
+    "sample_titles": []
+   },
+   "clarity_alone": {
+    "label": "No listings found",
+    "note": "Before the fix, GPT-4o read this as \"not hiring\"."
+   },
+   "crustdata": {
+    "crustdata_company_id": 6036619,
+    "name": "Glean",
+    "primary_domain": "glean.com",
+    "year_founded": 2019,
+    "employee_count_range": "501-1000",
+    "headcount_total": 1780,
+    "headcount_growth_qoq": 1.0789324247586598,
+    "headcount_growth_yoy": 30.690161527165934,
+    "engineering_headcount": 567,
+    "openings_count": 5,
+    "openings_growth_qoq": -0.8611111111111112,
+    "recent_titles": "Enterprise Account Executive, UKI, Enterprise Solutions Engineer, West, Designated Technical Support Engineer - West, Field Marketing Manager, Central, Designated Technical Support Engineer - Central/East",
+    "total_investment_usd": 768200000.0,
+    "last_round_type": "secondary_market",
+    "last_fundraise_date": "2025-10-22",
+    "matched": true,
+    "confidence_score": 1.0,
+    "match_type": "domain"
+   },
+   "crustdata_job_search": {
+    "all_indexed": 881,
+    "updated_last_30d": 53
+   },
+   "verdict": {
+    "status": "hiring",
+    "label": "Hiring",
+    "reason": "109 open roles on its job board"
+   },
+   "brief": "Glean currently has 109 open roles on its job board [Greenhouse board]. The company has raised a total of $768,200,000 across all funding rounds [funding.total_investment_usd]."
+  },
+  {
+   "domain": "decagon.ai",
+   "name": "Decagon",
+   "live_board": {
+    "platform": "Ashby",
+    "slug": "decagon",
+    "count": 89
+   },
+   "clarity_detected": {
+    "platform": "Ashby",
+    "slug": "decagon",
+    "count": 25,
+    "sample_titles": [
+     "Enterprise Account Executive ",
+     "Director of Sales, Enterprise"
+    ]
+   },
+   "clarity_alone": {
+    "label": "25+ listings",
+    "note": "Found on Ashby."
+   },
+   "crustdata": {
+    "crustdata_company_id": 1206641,
+    "name": "Decagon",
+    "primary_domain": "decagon.ai",
+    "year_founded": 2023,
+    "employee_count_range": "501-1000",
+    "headcount_total": 710,
+    "headcount_growth_qoq": 21.993127147766323,
+    "headcount_growth_yoy": 156.31768953068593,
+    "engineering_headcount": 147,
+    "openings_count": 5,
+    "openings_growth_qoq": -0.9038461538461539,
+    "recent_titles": "Sales Development Representative (SDR), Sales Development Representative (SDR), Agent Strategy Manager - Spanish Speaking, Agent Deployment Engineer - Spanish Speaking, Payroll Manager",
+    "total_investment_usd": 481000000.0,
+    "last_round_type": "secondary_market",
+    "last_fundraise_date": "2026-03-04",
+    "matched": true,
+    "confidence_score": 1.0,
+    "match_type": "domain"
+   },
+   "crustdata_job_search": {
+    "all_indexed": 499,
+    "updated_last_30d": 96
+   },
+   "verdict": {
+    "status": "hiring",
+    "label": "Hiring",
+    "reason": "89 open roles on its job board"
+   },
+   "brief": "Decagon has 89 open roles on its job board [Ashby board]. The company has raised a total of $481,000,000 across all funding rounds and currently has a headcount of 710, with a growth rate of 156.3% over the last 12 months [funding.total_investment_usd][headcount.total][headcount.growth_percent.yoy]."
+  },
+  {
+   "domain": "merge.dev",
+   "name": "Merge",
+   "live_board": {
+    "platform": "Ashby",
+    "slug": "merge",
+    "count": 18
+   },
+   "clarity_detected": {
+    "platform": "Ashby",
+    "slug": "merge",
+    "count": 18,
+    "sample_titles": [
+     "Technical Program Manager",
+     "Senior Software Engineer "
+    ]
+   },
+   "clarity_alone": {
+    "label": "18 listings",
+    "note": "Found on Ashby."
+   },
+   "crustdata": {
+    "crustdata_company_id": 633198,
+    "name": "Merge",
+    "primary_domain": "merge.dev",
+    "year_founded": 2020,
+    "employee_count_range": "51-200",
+    "headcount_total": 164,
+    "headcount_growth_qoq": -2.9585798816568047,
+    "headcount_growth_yoy": 25.190839694656486,
+    "engineering_headcount": 63,
+    "openings_count": 3,
+    "openings_growth_qoq": 0.0,
+    "recent_titles": "Product Marketing Manager, Solutions Engineer, Analytics Engineer",
+    "total_investment_usd": 74500000.0,
+    "last_round_type": "series_unknown",
+    "last_fundraise_date": "2024-05-29",
+    "matched": true,
+    "confidence_score": 1.0,
+    "match_type": "domain"
+   },
+   "crustdata_job_search": {
+    "all_indexed": 159,
+    "updated_last_30d": 3
+   },
+   "verdict": {
+    "status": "hiring",
+    "label": "Hiring",
+    "reason": "18 open roles on its job board"
+   },
+   "brief": "Merge has 18 open roles on its job board [Ashby board]. The company has raised a total of $74,500,000 across all rounds [funding.total_investment_usd]."
+  }
+ ]
+}

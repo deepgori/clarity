@@ -19,6 +19,7 @@ class SourceType(str, Enum):
     JOBS = "jobs"
     COMMUNITY = "community"
     REVIEWS = "reviews"
+    COMPANY_DATA = "company_data"
 
 
 class SourceResult(BaseModel):
@@ -28,6 +29,7 @@ class SourceResult(BaseModel):
     content: str
     fetched: bool = True
     error: Optional[str] = None
+    data: Optional[dict] = Field(default=None, description="Structured facts, for sources that have them")
 
 
 # --- Intelligence Output Models ---

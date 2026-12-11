@@ -15,6 +15,13 @@ from synthesis.candidate import (
 )
 from synthesis.engine import format_source_sections
 from sources.candidate_profile import extract_github_username
+from sources import crustdata
+
+
+@pytest.fixture(autouse=True)
+def _no_crustdata(monkeypatch):
+    """Tests never call Crustdata; the ones that need the source turn it on."""
+    monkeypatch.setenv("CRUSTDATA_DISABLED", "1")
 
 
 def src(kind, url, content="data", fetched=True):
@@ -283,7 +290,7 @@ def test_unrelated_job_board_counts_as_no_hiring_data():
     out = gates(parsed)  # jobs fetched, but judged to be a different company
     assert out["hiring_signals"] == [HIRING_UNAVAILABLE]
     assert [s["signal"] for s in out["signals"]] == ["Shipped v2 CLI"]
-    assert any("different company" in g for g in out["evidence_gaps"])
+    assert any("live board" in g for g in out["evidence_gaps"])
 
 
 def test_signals_citing_unrelated_news_are_dropped():
@@ -325,3 +332,122 @@ def test_zero_job_listings_show_as_not_found():
     real = src(SourceType.JOBS, "https://jobs.ashbyhq.com/acme", "Source: Ashby job board\nTotal open positions: 4")
     assert sources_checked_map(None, None, zero, None, None)["jobs"] is False
     assert sources_checked_map(None, None, real, None, None)["jobs"] is True
+
+
+# --- Crustdata company record ------------------------------------------------------
+
+CD_URL = "crustdata://company/acme.dev"
+GROWING = {"headcount_growth_yoy": 75.0, "headcount_growth_qoq": 0.0, "openings_count": 1,
+           "recent_titles": "Software Engineer, Entity Resolution"}
+SHRINKING = {"headcount_growth_yoy": -26.0, "headcount_growth_qoq": -3.0, "openings_count": 0}
+
+
+def test_fetch_company_data_is_free_when_not_configured():
+    r = asyncio.run(crustdata.fetch_company_data("acme.dev"))
+    assert r.fetched is False and r.source_type == SourceType.COMPANY_DATA
+
+
+def test_hiring_status_needs_an_empty_board():
+    assert crustdata.hiring_status_line(GROWING, board_has_listings=True) is None
+    assert crustdata.hiring_status_line(None, board_has_listings=False) is None
+
+
+def test_hiring_status_from_headcount_change():
+    up = crustdata.hiring_status_line(GROWING, board_has_listings=False)
+    assert up.startswith("Hiring, not on a job board") and "75%" in up and "Entity Resolution" in up
+    down = crustdata.hiring_status_line(SHRINKING, board_has_listings=False)
+    assert down.startswith("Probably not hiring much") and "26%" in down
+    flat = crustdata.hiring_status_line({"headcount_growth_yoy": 3.0}, board_has_listings=False)
+    assert flat.startswith("Unclear")
+
+
+def test_empty_board_with_record_gets_code_written_hiring_status():
+    parsed = base_parsed(hiring_signals=["Not hiring: no listings found"])
+    checked = {**ALL_SOURCES, "jobs": False, "company_data": True}
+    out = gates(parsed, jobs_fetched=True, sources_checked=checked, company_facts=GROWING,
+                source_urls={**URLS, "company_data": CD_URL})
+    assert out["hiring_signals"][0].startswith("Hiring, not on a job board")
+    assert not any("Not hiring" in h for h in out["hiring_signals"])
+
+
+def test_board_with_listings_keeps_model_hiring_signals():
+    parsed = base_parsed(hiring_signals=["12 roles on Ashby"])
+    out = gates(parsed, company_facts=GROWING, sources_checked={**ALL_SOURCES, "company_data": True})
+    assert out["hiring_signals"] == ["12 roles on Ashby"]
+
+
+def test_claim_backed_by_company_record_stays_verified():
+    parsed = base_parsed(claims_checked=[{
+        "claim": "A team of 40", "claim_url": "https://acme.dev", "verdict": "verified",
+        "evidence": "Crustdata estimates about 42 people.", "evidence_url": CD_URL,
+    }])
+    out = gates(parsed, source_urls={**URLS, "company_data": CD_URL},
+                sources_checked={**ALL_SOURCES, "company_data": True})
+    assert out["claims_checked"][0]["verdict"] == "verified"
+    assert out["claims_checked"][0]["evidence_url"] == CD_URL
+
+
+def test_company_record_gap_only_when_configured():
+    out = gates(base_parsed(), sources_checked=dict(ALL_SOURCES))
+    assert not any("Crustdata" in g for g in out["evidence_gaps"])
+    out = gates(base_parsed(), sources_checked={**ALL_SOURCES, "company_data": False})
+    assert any("Crustdata" in g for g in out["evidence_gaps"])
+
+
+def test_company_record_text_carries_citation_and_rounds():
+    facts = {"name": "Acme", "confidence_score": 1.0, "headcount_total": 42, "headcount_as_of": "2026-11-30",
+             "headcount_growth_yoy": 75.0, "total_investment_usd": 12_500_000, "num_funding_rounds": 2,
+             "rounds": [{"date": "2025-10-22", "type": "Seed", "amount_usd": 6_000_000,
+                         "lead_investors": None, "investors": "Y Combinator"}]}
+    text = crustdata.format_company_record("acme.dev", facts)
+    assert CD_URL in text and "about 42" in text and "$12.5M" in text
+    assert "2025-10-22: Seed, $6M, investors include Y Combinator" in text
+    facts["rounds"][0]["lead_investors"] = "Y Combinator"
+    assert "led by Y Combinator; investors include Y Combinator" in crustdata.format_company_record("acme.dev", facts)
+
+
+RAMP_LIKE = {"total": 5663, "growth_percent": {"yoy": -26.0},
+             "by_role_absolute": {"Engineering": 1748, "Sales": 3000, "Operations": 3362},
+             "by_role_growth_yoy_pct": {"Engineering": 361.0, "Sales": 300.0, "Operations": 500.0}}
+
+
+def test_inconsistent_headcount_is_flagged():
+    c = crustdata.headcount_consistency(RAMP_LIKE)
+    assert c["headcount_consistent"] is False and len(c["headcount_problems"]) == 2
+    ok = crustdata.headcount_consistency({"total": 42, "growth_percent": {"yoy": 75.0},
+                                          "by_role_absolute": {"Engineering": 21}, "by_role_growth_yoy_pct": {"Engineering": 133.0}})
+    assert ok["headcount_consistent"] is True
+
+
+def test_unreliable_growth_never_decides_hiring():
+    facts = {"headcount_growth_yoy": 80.0, "headcount_consistent": False, "openings_count": 0}
+    assert crustdata.hiring_status_line(facts, board_has_listings=False).startswith("Unclear")
+
+
+def test_tracked_roles_decide_hiring_before_growth():
+    facts = {"headcount_growth_yoy": -26.0, "headcount_growth_qoq": 5.2, "headcount_consistent": False,
+             "openings_count": 69, "recent_titles": "Software Engineer, Backend, " * 40}
+    line = crustdata.hiring_status_line(facts, board_has_listings=False)
+    assert line.startswith("Hiring, not on a job board") and "69 open roles" in line
+    assert "-26" not in line and len(line) < 300
+
+
+def test_growth_text_names_the_period_that_triggered_it():
+    line = crustdata.hiring_status_line({"headcount_growth_yoy": 2.0, "headcount_growth_qoq": 6.0}, False)
+    assert "grew 6% over 3 months" in line
+
+
+def test_tiny_board_for_a_company_with_many_tracked_roles_is_dropped():
+    parsed = base_parsed(hiring_signals=["1 open role: Copy of Chief Legal Officer"])
+    facts = {"openings_count": 69, "headcount_growth_yoy": 10.0}
+    out = gates(parsed, company_facts=facts, board_listing_count=1,
+                sources_checked={**ALL_SOURCES, "company_data": True})
+    assert "jobs" in out["unrelated_sources"]
+    assert out["hiring_signals"][0].startswith("Hiring, not on a job board") and "69 open roles" in out["hiring_signals"][0]
+    assert not any("Chief Legal" in h for h in out["hiring_signals"])
+
+
+def test_small_company_board_is_kept():
+    out = gates(base_parsed(), company_facts={"openings_count": 1}, board_listing_count=1,
+                sources_checked={**ALL_SOURCES, "company_data": True})
+    assert "jobs" not in out["unrelated_sources"]

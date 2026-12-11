@@ -447,6 +447,7 @@ def format_source_sections(
     community_result: SourceResult | None = None,
     reviews_result: SourceResult | None = None,
     careers_data: str | None = None,
+    company_data_result: SourceResult | None = None,
 ) -> dict[str, str]:
     """Render each source as prompt text, with an explicit note when it's missing.
 
@@ -468,6 +469,10 @@ def format_source_sections(
         "reviews_content": (
             reviews_result.content if _usable(reviews_result)
             else "No customer review data available."
+        ),
+        "company_data_content": (
+            company_data_result.content if _usable(company_data_result)
+            else "No company record available."
         ),
     }
 
