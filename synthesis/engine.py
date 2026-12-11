@@ -633,6 +633,10 @@ async def synthesize_intelligence(
     if not _usable(github_result) or github_result is website_result:
         drop_github_claims(parsed)
 
+    # DETERMINISTIC: a board that shows AI roles can't support "they aren't hiring for AI"
+    if board_has_listings and _BOARD_HAS_AI_RE.search(jobs_result.content or ""):
+        drop_limited_ai_hiring_claims(parsed)
+
     # Post-process: scrub banned phrases from text fields
     _scrub_synthesis_output(parsed)
 
@@ -797,6 +801,35 @@ def apply_company_record_gates(
 
 
 _GITHUB_RE = re.compile(r"github|open[- ]source|public repo|repositor", re.I)
+
+
+_BOARD_HAS_AI_RE = re.compile(r"AI-related roles or teams: [1-9]|Active AI/ML hiring")
+_AI_RE = re.compile(r"\b(?:ai|ml|machine learning|llms?)\b", re.I)
+_JOBS_RE = re.compile(r"job|role|posting|listing|hiring|position", re.I)
+_LIMITED_RE = re.compile(r"\bonly\b|\bjust\b|\bfew\b|limited|minimal|lack|little|zero|\bno\b|\bnone\b", re.I)
+
+
+def _limited_ai_hiring(text: str) -> bool:
+    return bool(_AI_RE.search(text) and _JOBS_RE.search(text) and _LIMITED_RE.search(text))
+
+
+def drop_limited_ai_hiring_claims(parsed: dict) -> None:
+    """Some AI roles out of many is not evidence against an AI claim. Drop
+    contradictions, signals and strategy sentences that say it is."""
+    before = (len(parsed.get("signals", [])), len(parsed.get("contradictions", [])))
+    parsed["contradictions"] = [c for c in parsed.get("contradictions", [])
+                                if not _limited_ai_hiring(f"{c.get('claim_b', '')} {c.get('source_b', '')}")]
+    parsed["signals"] = [s for s in parsed.get("signals", [])
+                         if not _limited_ai_hiring(f"{s.get('signal', '')} {s.get('implication', '')}")]
+    strat = parsed.get("sales_strategy") or {}
+    for field in ("relevance_reasoning", "recommended_angle", "conversation_starter", "timing_assessment"):
+        text = strat.get(field)
+        if isinstance(text, str) and _limited_ai_hiring(text):
+            kept = [x for x in re.split(r"(?<=[.!?])\s+", text) if not _limited_ai_hiring(x)]
+            strat[field] = " ".join(kept) if kept else text
+    after = (len(parsed["signals"]), len(parsed["contradictions"]))
+    if after != before:
+        logger.info(f"AI-hiring gate: board shows AI roles, dropped 'limited AI hiring' claims {before} -> {after}")
 
 
 def drop_github_claims(parsed: dict) -> None:

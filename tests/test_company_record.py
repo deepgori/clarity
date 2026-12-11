@@ -277,3 +277,43 @@ def test_failed_github_lookup_is_not_evidence(monkeypatch):
     assert "GitHub data unavailable" in comp.prompts[0]
     assert [s.signal for s in intel.signals] == ["Raised a Series E"]
     assert intel.contradictions == []
+
+
+def test_some_ai_roles_are_not_a_contradiction(monkeypatch):
+    _fake_client(monkeypatch, parsed(
+        contradictions=[{"claim_a": "AI-powered error monitoring", "source_a": "https://acme.dev",
+                         "claim_b": "Only 3 out of 25 external job postings mention AI-related roles",
+                         "source_b": "External Job Postings (Ashby)", "resolution": "x", "sales_implication": "y"}],
+        sales_strategy={**parsed()["sales_strategy"],
+                        "recommended_angle": "Lead with speed. Their limited AI hiring suggests a gap."},
+    ))
+    jobs = src(SourceType.JOBS, "https://jobs.ashbyhq.com/acme",
+               "Source: Ashby job board\nTotal open positions: 25\nNotable patterns:\n"
+               "  - AI-related roles or teams: 3 of 25 (e.g. ML Engineer)")
+    intel = asyncio.run(engine.synthesize_intelligence(
+        domain="acme.dev",
+        website_result=src(SourceType.WEBSITE, "https://acme.dev", "Acme."),
+        news_result=src(SourceType.NEWS, "", fetched=False),
+        github_result=src(SourceType.GITHUB, "https://github.com/acme", "repos", fetched=True),
+        jobs_result=jobs,
+    ))
+    assert intel.contradictions == []
+    assert intel.sales_strategy.recommended_angle == "Lead with speed."
+
+
+def test_board_without_ai_roles_keeps_the_contradiction(monkeypatch):
+    c = {"claim_a": "AI-first", "source_a": "https://acme.dev",
+         "claim_b": "None of 25 job descriptions mention AI or ML", "source_b": "External Job Postings (Greenhouse)",
+         "resolution": "x", "sales_implication": "y"}
+    _fake_client(monkeypatch, parsed(contradictions=[c]))
+    jobs = src(SourceType.JOBS, "https://boards.greenhouse.io/acme",
+               "Source: Greenhouse job board\nTotal open positions: 25\nNotable patterns:\n"
+               "  - No AI/ML technologies mentioned across any job descriptions")
+    intel = asyncio.run(engine.synthesize_intelligence(
+        domain="acme.dev",
+        website_result=src(SourceType.WEBSITE, "https://acme.dev", "Acme."),
+        news_result=src(SourceType.NEWS, "", fetched=False),
+        github_result=src(SourceType.GITHUB, "https://github.com/acme", "repos", fetched=True),
+        jobs_result=jobs,
+    ))
+    assert len(intel.contradictions) == 1
