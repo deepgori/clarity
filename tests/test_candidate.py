@@ -261,7 +261,7 @@ def test_format_source_sections_missing_messages_unchanged():
     miss = src(SourceType.NEWS, "", "", fetched=False)
     s = format_source_sections(w, miss, miss)
     assert s["news_content"] == "No recent news found."
-    assert s["github_content"] == "No GitHub presence found."
+    assert s["github_content"].startswith("GitHub data unavailable")
     assert s["jobs_content"].startswith("No external job board data found")
     assert s["careers_content"] == "No structured careers data available."
 

@@ -258,3 +258,22 @@ def test_record_text_leaves_out_the_noisy_one_month_change():
     })
     assert "1 month" not in text and "-31" not in text
     assert "over 3 months" in text and "over 12 months" in text
+
+
+def test_failed_github_lookup_is_not_evidence(monkeypatch):
+    comp = _fake_client(monkeypatch, parsed(
+        signals=[{"signal": "No public GitHub repositories", "implication": "x", "source_url": "GitHub", "confidence": 0.5},
+                 {"signal": "Raised a Series E", "implication": "Budget.", "source_url": RECORD, "confidence": 0.9}],
+        contradictions=[{"claim_a": "Open source analytics", "source_a": "https://acme.dev",
+                         "claim_b": "There is no GitHub presence to support it", "source_b": "GitHub",
+                         "resolution": "x", "sales_implication": "y"}],
+    ))
+    intel = asyncio.run(engine.synthesize_intelligence(
+        domain="acme.dev",
+        website_result=src(SourceType.WEBSITE, "https://acme.dev", "Acme."),
+        news_result=src(SourceType.NEWS, "", fetched=False),
+        github_result=src(SourceType.GITHUB, "https://github.com/acme", "", fetched=False),
+    ))
+    assert "GitHub data unavailable" in comp.prompts[0]
+    assert [s.signal for s in intel.signals] == ["Raised a Series E"]
+    assert intel.contradictions == []

@@ -461,6 +461,12 @@ INTELLIGENCE_SCHEMA = {
 }
 
 
+GITHUB_UNAVAILABLE = (
+    "GitHub data unavailable: Clarity found no GitHub organization for this domain, or the lookup "
+    "failed. This is not evidence of anything. Do not mention GitHub, open source or public repos."
+)
+
+
 def _usable(result) -> bool:
     return bool(result) and not isinstance(result, Exception) and result.fetched
 
@@ -482,7 +488,7 @@ def format_source_sections(
     return {
         "website_content": website_result.content if website_result.fetched else "No website data available.",
         "news_content": news_result.content if news_result.fetched else "No recent news found.",
-        "github_content": github_result.content if github_result.fetched else "No GitHub presence found.",
+        "github_content": github_result.content if github_result.fetched else GITHUB_UNAVAILABLE,
         "careers_content": careers_data or "No structured careers data available.",
         "jobs_content": (
             jobs_result.content if _usable(jobs_result)
@@ -621,6 +627,11 @@ async def synthesize_intelligence(
 
     # DETERMINISTIC: drop contradictions copied from the prompts' own examples
     _drop_prompt_example_contradictions(parsed)
+
+    # DETERMINISTIC: no GitHub data means no GitHub claims (a failed lookup reads as
+    # "no presence" to the model, e.g. "PostHog has no GitHub presence")
+    if not _usable(github_result) or github_result is website_result:
+        drop_github_claims(parsed)
 
     # Post-process: scrub banned phrases from text fields
     _scrub_synthesis_output(parsed)
@@ -783,6 +794,29 @@ def apply_company_record_gates(
     if (cited or status) and record_url not in used:
         used.append(record_url)
     return parsed
+
+
+_GITHUB_RE = re.compile(r"github|open[- ]source|public repo|repositor", re.I)
+
+
+def drop_github_claims(parsed: dict) -> None:
+    """Remove signals, contradictions and strategy sentences that reason about GitHub."""
+    before = (len(parsed.get("signals", [])), len(parsed.get("contradictions", [])))
+    parsed["signals"] = [s for s in parsed.get("signals", [])
+                         if not _GITHUB_RE.search(f"{s.get('signal', '')} {s.get('source_url', '')}")]
+    parsed["contradictions"] = [c for c in parsed.get("contradictions", [])
+                                if not _GITHUB_RE.search(f"{c.get('claim_b', '')} {c.get('source_b', '')}")]
+    strat = parsed.get("sales_strategy") or {}
+    for field in ("relevance_reasoning", "recommended_angle", "conversation_starter", "timing_assessment"):
+        text = strat.get(field)
+        if isinstance(text, str) and _GITHUB_RE.search(text):
+            kept = [x for x in re.split(r"(?<=[.!?])\s+", text) if not _GITHUB_RE.search(x)]
+            strat[field] = " ".join(kept) if kept else text
+    if "avoid_topics" in strat:
+        strat["avoid_topics"] = [t for t in strat["avoid_topics"] if not _GITHUB_RE.search(t)]
+    after = (len(parsed["signals"]), len(parsed["contradictions"]))
+    if after != before:
+        logger.info(f"GitHub gate: no GitHub data, dropped GitHub claims {before} -> {after}")
 
 
 def _drop_prompt_example_contradictions(parsed: dict) -> None:
