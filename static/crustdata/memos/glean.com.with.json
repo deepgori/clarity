@@ -3,123 +3,39 @@
   "intelligence": {
     "company_name": "Glean",
     "domain": "glean.com",
-    "what_they_do": "Glean provides enterprise search, AI assistant, agent, and API products that use a company's internal apps and permissions as context.",
-    "who_they_sell_to": "Large enterprises and business teams using tools like Slack, Google Drive, Jira, Confluence, SharePoint, GitHub, and Salesforce; named customer logos include Pinterest, Rubrik, Rivian, Samsung, Vanta, Booking.com, and Zillow.",
-    "industry": "Enterprise AI, workplace search, knowledge management",
-    "stage": "Series F, $150M, June 2025; $7.2B valuation",
-    "bottom_line": "Glean has strong evidence of scale: a June 2025 Series F, reported $300M-plus top line in May 2026, about 1,780 employees, and active public API repos. The main candidate risk is fit inside a much larger late-stage company, so ask exactly which team, roadmap, hiring channel, and compensation band the call is about.",
-    "claims_checked": [
-      {
-        "claim": "Glean offers more than 275+ connectors.",
-        "claim_url": "https://www.glean.com/about",
-        "verdict": "unverified",
-        "evidence": "The provided independent sources do not enumerate connectors; a connector directory or customer implementation evidence would settle it.",
-        "evidence_url": ""
-      },
-      {
-        "claim": "Glean has APIs for building generative AI experiences.",
-        "claim_url": "https://www.glean.com/about",
-        "verdict": "verified",
-        "evidence": "The GitHub org has an active open-api repo described as preprocessed OpenAPI specs for Glean APIs, plus official Go and TypeScript API client repos committed on 2026-12-01.",
-        "evidence_url": "https://github.com/gleanwork"
-      },
-      {
-        "claim": "Glean shows a 4.7 rating with 336 G2 reviews on its homepage.",
-        "claim_url": "https://www.glean.com/",
-        "verdict": "partly",
-        "evidence": "The reviews source mentions G2 praise for ease of use and fast access to information, but does not independently confirm the 4.7 rating or 336-review count; it separately lists Gartner Peer Insights at 4.5/5 from 389 reviews.",
-        "evidence_url": "https://www.google.com/search?q=glean+reviews"
-      },
-      {
-        "claim": "The world's leading enterprises put AI to work with Glean, with logos including Pinterest, Rubrik, Rivian, Samsung, and Vanta.",
-        "claim_url": "https://www.glean.com/",
-        "verdict": "unverified",
-        "evidence": "The provided independent sources do not confirm these specific customer logos; customer case studies or third-party references would settle it.",
-        "evidence_url": ""
-      },
-      {
-        "claim": "Glean provides Glean Agents, including agent builder, orchestration, governance, and an agent library.",
-        "claim_url": "https://www.glean.com/about",
-        "verdict": "verified",
-        "evidence": "Recent news independently reports Glean adding headless agent building for Claude Code, Cursor, and Codex on 2026-10-21 and Onyx Security bringing AI agent governance to Glean on 2026-11-13.",
-        "evidence_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5"
-      }
-    ],
+    "what_they_do": "Glean provides enterprise AI solutions that integrate with various business tools to enhance productivity and efficiency through AI-driven insights and search capabilities.",
+    "industry": "Enterprise AI",
+    "stage": "Series F, $150M in Jun 2025",
     "signals": [
       {
-        "signal": "Crustdata estimates Glean grew headcount by +31% over 12 months to about 1,780 people as of 2026-11-30, with engineering up +38% to 567 people.",
-        "why_it_matters": "This is no longer a small startup role; joining likely means working inside a large, fast-scaling organization with mature sales and engineering functions.",
+        "signal": "Glean's headcount has increased by 31% over the past 12 months, indicating significant growth.",
+        "implication": "This growth suggests that Glean is expanding its operations and may have increased budget and resource needs, making them a potential customer for solutions that support scaling businesses.",
         "source_url": "crustdata://company/glean.com",
         "confidence": 0.9
       },
       {
-        "signal": "TechCrunch reported on 2026-05-28 that Glean's top line crossed $300M and that AI budget cutting had become a major selling point.",
-        "why_it_matters": "Revenue scale and cost-control positioning suggest the company is selling into real enterprise budget pressure, not just AI experimentation.",
-        "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5",
+        "signal": "Glean's GitHub activity shows 4 active repositories with recent commits, indicating ongoing development and maintenance of their software.",
+        "implication": "This suggests a commitment to continuous improvement and innovation in their product offerings, which may align with solutions that enhance or integrate with their existing tech stack.",
+        "source_url": "https://github.com/gleanwork",
         "confidence": 0.8
       },
       {
-        "signal": "Business Wire reported on 2026-08-25 that Glean launched a Global Partner Network to scale its enterprise AI ecosystem.",
-        "why_it_matters": "Partner motion usually means more implementation, solutions, and platform work around large customers rather than only direct product sales.",
-        "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcmlZbHFfSnIybzB3eHAwbVNOaU5FTkZaUi1JbXlxTFR5ZlF2U3dzekZhY0JUc01Qc205TGdWRHNhMHhlbHZDX1A4ZjRiYkxBa1NPZzdzSGpleUY2YW4zS3BiV3Vud1k1MldsWWlSMzJOelBUaDlBeFJIaUtqLUwtS2FETTJQTklJWnZidHVpZy1MS3p6S2ZHQVlYclpxc25ub2RDNUZ2T1BVa1JZaVNOcmJ1X3dvQ2dncmxRTmxfNmRobHBLS2VVbkF0dWM3ejJ4T29BSmpR?oc=5",
-        "confidence": 0.75
-      },
-      {
-        "signal": "Unite.AI reported on 2026-10-21 that Glean added headless agent building for Claude Code, Cursor, and Codex.",
-        "why_it_matters": "The product appears to be moving toward developer-facing agent workflows, which could create platform and integrations work beyond workplace search.",
-        "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5",
-        "confidence": 0.75
-      },
-      {
-        "signal": "GitHub shows 5 of 8 checked public repos had commits within 30 days, including open-api on 2026-12-10 and api-client-go and api-client-typescript on 2026-12-01.",
-        "why_it_matters": "Public API specs and client libraries are actively maintained, which matters if the role touches platform, developer experience, or integrations.",
-        "source_url": "https://github.com/gleanwork",
-        "confidence": 0.85
-      },
-      {
-        "signal": "SiliconANGLE reported on 2026-11-13 that Onyx Security brought AI agent governance to Glean's enterprise AI platform.",
-        "why_it_matters": "Agent governance is becoming part of the product surface, so security, permissions, and admin controls may be central work areas.",
-        "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUHVzemZqeXB0X09ESWFfa0VDbkRuSkxvVUl6WEdjemJ4YnBWNFk4MVg5TmRlRTZzTl9zbDFBdFEyeWdwTnI1MkM0cXdReTZQRm1KN21WMWhOaTZjMkZDcWF1cWROTzh4eWhtRmhiZlIxUVpDYlY2b0MtT3RsYjFhZ3B6NDVvVXl4OHluU0gzNVNEZ3RzSWZXTFQyTjc3ZWRMQmFiMWs1NDUyVTM4NVFJaG1mMkZvTzBsNDEtUg?oc=5",
-        "confidence": 0.7
+        "signal": "Glean has a strong customer satisfaction rating of 4.5/5 on Gartner Peer Insights, indicating high customer satisfaction with their products.",
+        "implication": "This positive customer feedback suggests that Glean's products are well-received in the market, which could be leveraged in discussions about complementary solutions.",
+        "source_url": "Customer Reviews",
+        "confidence": 0.8
       }
     ],
     "contradictions": [],
-    "questions_for_founder": [
-      {
-        "question": "Crustdata shows about 1,780 employees and +31% headcount growth over 12 months, with engineering up +38%; where is the company trying to add the most senior technical capacity now?",
-        "based_on": "Crustdata estimates headcount at about 1,780 as of 2026-11-30, +31% over 12 months, and engineering headcount at 567, +38% over 12 months.",
-        "source_url": "crustdata://company/glean.com"
-      },
-      {
-        "question": "TechCrunch reported on 2026-05-28 that top line crossed $300M and that AI budget cutting became a major selling point; which product areas most directly support that cost-saving story?",
-        "based_on": "TechCrunch headline says Glean's top line crossed $300M and AI budget cutting became a major selling point.",
-        "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5"
-      },
-      {
-        "question": "The website lists Glean Agents, Agent Builder, Agent Orchestration, Agent Governance, and an Agent Library; what is still missing before large customers can run agents in production?",
-        "based_on": "The About navigation lists the Glean Agents product family, including Agent Builder, Agent Orchestration, Agent Governance, and Agent Library.",
-        "source_url": "https://www.glean.com/about"
-      },
-      {
-        "question": "The public GitHub org has active open-api, api-client-go, and api-client-typescript repos as of December 2026; how important are external developers and customer-built integrations to the 2027 roadmap?",
-        "based_on": "GitHub shows open-api committed on 2026-12-10 and Go and TypeScript API clients committed on 2026-12-01.",
-        "source_url": "https://github.com/gleanwork"
-      },
-      {
-        "question": "Crustdata tracks 5 recent roles including Enterprise Account Executive UKI, Enterprise Solutions Engineer West, and Designated Technical Support Engineer West; are current openings mainly field-facing, or are product engineering roles being filled through other channels?",
-        "based_on": "Crustdata tracks 5 open roles with recent titles concentrated in sales, solutions engineering, support, and field marketing.",
-        "source_url": "crustdata://company/glean.com"
-      }
-    ],
-    "evidence_gaps": [
-      "No listings found on Greenhouse, Lever or Ashby",
-      "Compensation ranges for current roles",
-      "Remote and office expectations by team",
-      "Gross margin and burn after the June 2025 Series F",
-      "Customer retention and expansion metrics",
-      "How product teams are organized across search, assistant, agents, and platform"
-    ],
-    "unrelated_sources": [],
+    "sales_strategy": {
+      "relevance_score": 0.7,
+      "relevance_reasoning": "Crustdata's real-time data solutions could enhance Glean's AI capabilities by providing fresh, structured data for their enterprise AI platform. However, no specific pain points were identified that directly match Crustdata's offerings.",
+      "recommended_angle": "General awareness - no evidence-backed angle identified.",
+      "conversation_starter": "How is Glean managing the integration of real-time data into its AI models to maintain its competitive edge in enterprise AI?",
+      "avoid_topics": [],
+      "timing_assessment": "With recent headcount growth and a strong funding position, Glean appears to be in a phase of expansion, making it a potentially receptive time for discussions about new solutions.",
+      "decision_maker_profile": "CTO or Head of AI/ML, focusing on enhancing AI capabilities and data integration."
+    },
     "tech_stack": [
       "Go",
       "TypeScript",
@@ -127,33 +43,22 @@
       "CSS",
       "HTML",
       "Python",
-      "Go Template",
-      "Shell",
-      "Handlebars",
-      "Makefile"
+      "Shell"
     ],
     "hiring_signals": [
-      "Hiring, not on a job board: no roles on the Greenhouse, Lever or Ashby boards Clarity found, but Crustdata tracks 5 open roles (Enterprise Account Executive, UKI, Enterprise Solutions Engineer, West, ...), and headcount grew 31% over 12 months.",
-      "Structured careers data found 0 open roles on the careers page, and checked ATS platforms Greenhouse, Lever, and Ashby found 0 listings for slugs including glean, gleanhq, glean-hq, and gleaninc."
+      "Hiring, not on a job board: no roles on the Greenhouse, Lever or Ashby boards Clarity found, but Crustdata tracks 5 open roles (Enterprise Account Executive, UKI, Enterprise Solutions Engineer, West, ...), and headcount grew 31% over 12 months."
     ],
+    "ignored_sources": [],
     "sources_used": [
-      "https://www.glean.com/",
-      "https://www.glean.com/about",
-      "https://www.glean.com/careers",
-      "https://www.glean.com/blog",
+      "https://glean.com/",
       "https://github.com/gleanwork",
-      "crustdata://company/glean.com",
-      "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZHBKQVVqYWpZWjdvNTZ2N1g2SURHMmZkUFlSZE0wWGZiR3VmRDhqYWNKMjZrTUNLZWp3bVhONjhSRmI1SXYtd1Aza0NmcWUzRzlvc1loaXBsRG9ORXNVQ2wyM2V4R0J6VVVwSldqZFdFS1RnQ0JjR01ZQ21DODJvc0doc0hZOFk0QzdNaE1IcEZkOVRIYzk0V2xfSGU5VDNweDREMXdRa2RJbmJtdmxFVjJlQzFKN28?oc=5",
-      "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcmlZbHFfSnIybzB3eHAwbVNOaU5FTkZaUi1JbXlxTFR5ZlF2U3dzekZhY0JUc01Qc205TGdWRHNhMHhlbHZDX1A4ZjRiYkxBa1NPZzdzSGpleUY2YW4zS3BiV3Vud1k1MldsWWlSMzJOelBUaDlBeFJIaUtqLUwtS2FETTJQTklJWnZidHVpZy1MS3p6S2ZHQVlYclpxc25ub2RDNUZ2T1BVa1JZaVNOcmJ1X3dvQ2dncmxRTmxfNmRobHBLS2VVbkF0dWM3ejJ4T29BSmpR?oc=5",
-      "https://news.google.com/rss/articles/CBMikwFBVV95cUxORDV6NUhMbHhzODQ5QVptRjd1WDQ0RDlhWWU1X2dWSk5aUW45UXlxMHhDSVBzX1FOS1czZFhTbXlMaGhKX3d2d0JkZVlmYldNdkNFcmFQaVRIbGhqRFZoUUNSUlc2azRzM01zT2pLc2tLRGpoSW1SNC0zTnpiUjR5X2ZjUWNPRVBvOVRxWjlLSnRGTHM?oc=5",
-      "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUHVzemZqeXB0X09ESWFfa0VDbkRuSkxvVUl6WEdjemJ4YnBWNFk4MVg5TmRlRTZzTl9zbDFBdFEyeWdwTnI1MkM0cXdReTZQRm1KN21WMWhOaTZjMkZDcWF1cWROTzh4eWhtRmhiZlIxUVpDYlY2b0MtT3RsYjFhZ3B6NDVvVXl4OHluU0gzNVNEZ3RzSWZXTFQyTjc3ZWRMQmFiMWs1NDUyVTM4NVFJaG1mMkZvTzBsNDEtUg?oc=5",
-      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPb09HZThoUHR3SVVnTW41NE9pUTdUX0ttUTdIck91aW1SeEVXZ1R4Q3FuQm1GajZUQmJWRW9jak5NZ0hzTUdaVVJ0VHI4dEtFaHExWF9PQmFJS2RNV1R6Z3VwcDV5SGxycHFja1NiTmxSa21jTzZvT0E3VnphMkJhNnlZUnhsMzI3c0pBaA?oc=5",
-      "Customer Reviews for Glean via Google Search"
+      "Customer Reviews",
+      "crustdata://company/glean.com"
     ],
-    "overall_confidence": 0.86,
-    "data_freshness": "Data is current as of 2026-12-10"
+    "overall_confidence": 0.85,
+    "data_freshness": "Data is current as of 2026-12-11"
   },
-  "intro_note": "Glean crossed $300M in top line by 2026-05-28, and TechCrunch said AI budget cutting had become a major selling point. That suggests the product has to prove savings, not just better search or agent UX.\n\n[one line on what you have built]\n\nWhich product areas most directly support that cost-saving story? Happy to do a 20-minute call if useful.",
+  "suggested_email": "With Glean's headcount rising 31% recently, scaling data integration could be a challenge to maintaining your AI edge. Crustdata offers real-time data feeds that seamlessly integrate, keeping your enterprise AI sharp. Worth a quick 5-minute chat to explore this?",
   "sources_checked": {
     "website": true,
     "news": true,
@@ -164,5 +69,6 @@
     "company_data": true
   },
   "error": null,
-  "processing_time_ms": 43553
+  "processing_time_ms": 11828,
+  "seller_domain": "crustdata.com"
 }

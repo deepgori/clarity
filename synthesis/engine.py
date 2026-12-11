@@ -10,11 +10,13 @@ can't do since they process each source independently.
 """
 
 import os
+import re
 import json
 import logging
 from openai import AsyncOpenAI
 from models.schemas import SourceResult, CompanyIntelligence
 from costs import cost_tracker
+from sources.crustdata import hiring_status_line, board_listing_count, board_wrong_company, usd
 
 logger = logging.getLogger(__name__)
 
@@ -279,6 +281,28 @@ SOURCE ATTRIBUTION (CRITICAL):
   - For each signal, mentally tag which source it came from (website, news, GitHub, careers).
     If you can't identify the source, drop the signal.
 
+COMPANY RECORD (Crustdata):
+  A record matched on the company's domain, not by name: headcount and its change over time,
+  headcount by role and which roles grew, dated funding rounds with amounts and investors, and
+  the open roles Crustdata tracks. It does not come from the company's own site, so it is
+  independent evidence. When there is no COMPANY RECORD section, ignore this block.
+  - stage: build it from the record's "latest round of new equity" line (type, amount, month and
+    year). Never use a secondary sale or debt as the stage. Example: "Series B, $55M in Mar 2025".
+  - If the record has a WARNING line, follow it.
+  - It covers team size, growth, funding and investors only. Never cite it for the product,
+    customers, revenue or profitability.
+  - signals: a change over a stated period (headcount up or down, which functions grew, a recent
+    round). A static count is a fact, not a signal. Its headcount is an estimate: write "about
+    420 people" and name the period of any change. The implication should say what the change
+    means for selling to them (new budget after a round, a function that is scaling and will
+    need tooling, a shrinking team that will be cost-conscious).
+  - contradictions: a website claim about size, growth or funding ("fast-growing", "500+
+    people", "backed by X") that the record undercuts is a valid contradiction. Cite the record
+    as source_b, and never when it has a WARNING line about headcount.
+  - timing_assessment: a round in the last 6 months or headcount growth is a timing signal.
+  - Cite it as source_url / source_b using the exact citation URL at the top of the record.
+  - Do not say from it whether the company is or isn't hiring. Code writes the hiring status.
+
 CONFIDENCE: Rate 0-1 based on source richness. Multiple sources with fresh data = high.
 Thin data with gaps = low. Be honest.
 
@@ -312,7 +336,7 @@ COMPANY DOMAIN: {domain}
 
 --- CUSTOMER REVIEWS (G2, Capterra, Gartner, Reddit) ---
 {reviews_content}
-
+{company_record_section}
 === END SOURCE DATA ===
 
 Generate the CompanyIntelligence JSON object. Pay special attention to:
@@ -352,7 +376,9 @@ Generate the CompanyIntelligence JSON object. Pay special attention to:
     f) Use review data to inform outreach angles in sales_strategy. A low Trustpilot
        score or common complaint is an excellent conversation opener.
     g) When ratings diverge across platforms (e.g. G2 4.5/5 but Trustpilot 1.8/5),
-       note the discrepancy and what it implies about different user segments."""
+       note the discrepancy and what it implies about different user segments.
+11. When a COMPANY RECORD is present, use it for stage, team size, growth and funding, and
+    check the website's claims about those against it. Follow the COMPANY RECORD rules."""
 
 
 # JSON schema for structured output, matches CompanyIntelligence Pydantic model
@@ -488,6 +514,7 @@ async def synthesize_intelligence(
     seller_content: str | None = None,
     context: str | None = None,
     careers_data: str | None = None,
+    company_data_result: SourceResult | None = None,
 ) -> CompanyIntelligence:
     """
     Synthesize raw source data into structured company intelligence.
@@ -495,10 +522,24 @@ async def synthesize_intelligence(
     """
     client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
+    # Company record (Crustdata), matched on the domain. Decided before the prompt:
+    # a job board that can't be this company's live board is dropped, so the model
+    # never reasons from it.
+    facts = company_data_result.data if _usable(company_data_result) and company_data_result.data else None
+    record_url = company_data_result.url if facts else ""
+    ignored_sources: list[str] = []
+    if board_wrong_company(board_listing_count(jobs_result), facts):
+        logger.info(f"Record gate: job board for {domain} doesn't look like its live board "
+                    f"({board_listing_count(jobs_result)} listings vs {facts.get('openings_count')} tracked)")
+        jobs_result = None
+        ignored_sources.append("jobs")
+    board_has_listings = _usable(jobs_result) and not (jobs_result.content or "").lstrip().startswith("ZERO job listings")
+
     # Build the user prompt with available data
     sections = format_source_sections(
         website_result, news_result, github_result,
         jobs_result, community_result, reviews_result, careers_data,
+        company_data_result=company_data_result if facts else None,
     )
 
     selling_context = ""
@@ -524,10 +565,15 @@ async def synthesize_intelligence(
     from datetime import datetime, timezone
     fetch_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
+    company_record_section = (
+        "\n--- COMPANY RECORD (Crustdata: headcount, funding, tracked roles) ---\n"
+        f"{sections['company_data_content']}\n"
+    ) if facts else ""
     user_prompt = SYNTHESIS_USER_PROMPT.format(
         domain=domain,
         fetch_date=fetch_date,
         selling_context=selling_context,
+        company_record_section=company_record_section,
         **sections,
     )
 
@@ -561,11 +607,20 @@ async def synthesize_intelligence(
 
     # If no contradictions found, run a focused re-check pass
     if len(parsed.get("contradictions", [])) == 0:
+        # The re-check sees only the target's data: given the seller's site too, it
+        # sometimes reports contradictions in the seller's claims.
+        target_only_prompt = SYNTHESIS_USER_PROMPT.format(
+            domain=domain, fetch_date=fetch_date, selling_context="",
+            company_record_section=company_record_section, **sections,
+        )
         recheck_contradictions = await _recheck_contradictions(
-            client, domain, user_prompt, parsed.get("company_name", domain)
+            client, domain, target_only_prompt, parsed.get("company_name", domain)
         )
         if recheck_contradictions:
             parsed["contradictions"] = recheck_contradictions
+
+    # DETERMINISTIC: drop contradictions copied from the prompts' own examples
+    _drop_prompt_example_contradictions(parsed)
 
     # Post-process: scrub banned phrases from text fields
     _scrub_synthesis_output(parsed)
@@ -579,6 +634,29 @@ async def synthesize_intelligence(
     # and scrub any job-posting inferences that leaked into other fields.
     _fix_enterprise_hiring_inference(parsed)
 
+    # DETERMINISTIC: a board with listings means hiring data exists. Lines saying it
+    # is unavailable or empty are wrong (enterprise companies are handled above).
+    if board_has_listings and (parsed.get("stage") or "").lower() not in ("public", "fortune 500", "enterprise"):
+        hs = [h for h in parsed.get("hiring_signals", [])
+              if "unavailable" not in h.lower() and "no listings found" not in h.lower()]
+        if not hs:
+            n = board_listing_count(jobs_result)
+            platform = (jobs_result.content.split("\n", 1)[0].replace("Source:", "").strip()
+                        if jobs_result and jobs_result.content.startswith("Source:") else "job board")
+            hs = [f"{n} open role{'s' if n != 1 else ''} on the {platform}" if n else "Open roles listed on the job board"]
+        parsed["hiring_signals"] = hs
+
+    # DETERMINISTIC: company record gates (hiring status, citations, headcount
+    # claims from a record that disagrees with itself)
+    if facts:
+        apply_company_record_gates(
+            parsed, facts=facts, record_url=record_url,
+            board_has_listings=board_has_listings, careers_available=bool(careers_data),
+        )
+    parsed["ignored_sources"] = ignored_sources
+    if "company record" in (parsed.get("stage") or "").lower():
+        parsed["stage"] = "Not stated in sources"
+
     # DETERMINISTIC FIX: if no contradictions survived, strip strategy text
     # that still references one (the LLM writes strategy before filters run).
     _strip_orphan_contradiction_refs(parsed)
@@ -590,6 +668,144 @@ async def synthesize_intelligence(
     )
 
     return CompanyIntelligence(**parsed)
+
+
+_HEADCOUNT_RE = re.compile(r"headcount|employee|people|team size|staff|workforce|grew|growth|shr[ai]nk", re.I)
+_NO_HIRING_RE = re.compile(
+    r"no (?:open |active |current )?(?:job|role|listing|position|posting)s?\b|zero (?:job|listing|open|role|posting)"
+    r"|not (?:actively )?hiring|isn't hiring|hiring freeze|lack of (?:job|hiring|open)|few(?:er)? (?:open )?(?:job|role|listing|posting)s?",
+    re.I,
+)
+
+
+def _month_year(iso_date: str) -> str:
+    from datetime import date
+    try:
+        return date.fromisoformat(iso_date[:10]).strftime("%b %Y")
+    except ValueError:
+        return iso_date
+
+
+def _cites_record(value: str) -> bool:
+    v = (value or "").lower()
+    return "crustdata" in v or "company record" in v
+
+
+def apply_company_record_gates(
+    parsed: dict,
+    *,
+    facts: dict,
+    record_url: str,
+    board_has_listings: bool,
+    careers_available: bool,
+) -> dict:
+    """Code-level rules for the Crustdata company record in sales mode.
+
+    1. Citations: anything the model attributes to the record points at the record URL.
+    2. A record whose headcount figures disagree with each other can't back a headcount
+       signal or contradiction.
+    3. With no listings on a job board, hiring status is decided here from the record,
+       and "they have no job postings" reasoning is removed when the record says otherwise.
+    """
+    # 0. Stage: the latest typed round of new equity, when the model didn't use it
+    lp = facts.get("latest_primary_round")
+    public = "public" in (facts.get("company_type") or "").lower()
+    if lp and lp.get("type") and not public and lp["type"].lower() not in (parsed.get("stage") or "").lower():
+        stage = lp["type"]
+        if lp.get("amount_usd"):
+            stage += f", {usd(lp['amount_usd'])}"
+        if lp.get("date"):
+            stage += f" in {_month_year(lp['date'])}"
+        logger.info(f"Record gate: stage {parsed.get('stage')!r} -> {stage!r}")
+        parsed["stage"] = stage
+
+    # 1. Citations
+    for s in parsed.get("signals", []):
+        if _cites_record(s.get("source_url", "")):
+            s["source_url"] = record_url
+    for c in parsed.get("contradictions", []):
+        for k in ("source_a", "source_b"):
+            if _cites_record(c.get(k, "")):
+                c[k] = record_url
+
+    # 2. Inconsistent record: no headcount claims from it
+    if not facts.get("headcount_consistent", True):
+        before = (len(parsed.get("signals", [])), len(parsed.get("contradictions", [])))
+        parsed["signals"] = [
+            s for s in parsed.get("signals", [])
+            if not (s.get("source_url") == record_url and _HEADCOUNT_RE.search(s.get("signal", "")))
+        ]
+        parsed["contradictions"] = [
+            c for c in parsed.get("contradictions", [])
+            if not (record_url in (c.get("source_a"), c.get("source_b"))
+                    and _HEADCOUNT_RE.search(f"{c.get('claim_a', '')} {c.get('claim_b', '')}"))
+        ]
+        after = (len(parsed["signals"]), len(parsed["contradictions"]))
+        if after != before:
+            logger.info(f"Record gate: dropped headcount claims from an inconsistent record {before} -> {after}")
+
+    # 3. Hiring status
+    status = hiring_status_line(facts, board_has_listings=board_has_listings)
+    if status:
+        existing = [
+            h for h in parsed.get("hiring_signals", [])
+            if "unavailable" not in h.lower() and "enterprise ats" not in h.lower()
+            and not _cites_record(h) and not _NO_HIRING_RE.search(h)
+        ]
+        parsed["hiring_signals"] = [status] + (existing if careers_available else [])
+        if not status.startswith("Probably not"):
+            # An empty board is not evidence of anything the record contradicts
+            before = len(parsed.get("contradictions", []))
+            parsed["contradictions"] = [
+                c for c in parsed.get("contradictions", [])
+                if not _NO_HIRING_RE.search(f"{c.get('claim_b', '')} {c.get('source_b', '')}")
+                and not any(k in f"{c.get('claim_b', '')} {c.get('source_b', '')}".lower()
+                            for k in ("job board", "job posting", "job listing", "greenhouse", "lever", "ashby"))
+            ]
+            if len(parsed["contradictions"]) < before:
+                logger.info(f"Record gate: dropped {before - len(parsed['contradictions'])} empty-board contradiction(s)")
+            parsed["signals"] = [
+                s for s in parsed.get("signals", [])
+                if not _NO_HIRING_RE.search(f"{s.get('signal', '')} {s.get('implication', '')}")
+            ]
+            strat = parsed.get("sales_strategy") or {}
+            for field in ("relevance_reasoning", "recommended_angle", "conversation_starter", "timing_assessment"):
+                text = strat.get(field)
+                if isinstance(text, str) and _NO_HIRING_RE.search(text):
+                    kept = [x for x in re.split(r"(?<=[.!?])\s+", text) if not _NO_HIRING_RE.search(x)]
+                    strat[field] = " ".join(kept) if kept else text
+            strat["avoid_topics"] = [t for t in strat.get("avoid_topics", []) if not _NO_HIRING_RE.search(t)]
+
+    # The record counts as a source when anything cites it
+    cited = any(s.get("source_url") == record_url for s in parsed.get("signals", [])) or any(
+        record_url in (c.get("source_a"), c.get("source_b")) for c in parsed.get("contradictions", []))
+    used = parsed.setdefault("sources_used", [])
+    if (cited or status) and record_url not in used:
+        used.append(record_url)
+    return parsed
+
+
+def _drop_prompt_example_contradictions(parsed: dict) -> None:
+    """The prompts teach with example contradictions ("zero AI/ML roles across 25+
+    listings", "no customer testimonials, case studies, or press exist"). The model
+    sometimes returns one nearly word for word as a finding. A claim_b that is mostly
+    a copy of a prompt line is not evidence, so it is dropped."""
+    from difflib import SequenceMatcher
+    lines = [ln.strip().lower() for ln in
+             (SYNTHESIS_SYSTEM_PROMPT + "\n" + CONTRADICTION_RECHECK_PROMPT).splitlines() if len(ln.strip()) > 20]
+    kept = []
+    for c in parsed.get("contradictions", []):
+        claim = (c.get("claim_b") or "").strip().lower().rstrip(".")
+        copied = len(claim) >= 20 and any(
+            SequenceMatcher(None, claim, ln, autojunk=False).find_longest_match(0, len(claim), 0, len(ln)).size
+            >= 0.75 * len(claim)
+            for ln in lines
+        )
+        if copied:
+            logger.info(f"FILTERED contradiction copied from a prompt example: {c.get('claim_b', '')[:80]!r}")
+            continue
+        kept.append(c)
+    parsed["contradictions"] = kept
 
 
 def _filter_enterprise_ats_contradictions(parsed: dict) -> None:
@@ -795,7 +1011,7 @@ def _scrub_synthesis_output(parsed: dict) -> None:
     def scrub(text: str) -> str:
         for pattern, replacement in banned_patterns:
             text = re.sub(pattern, replacement, text, flags=re.IGNORECASE)
-        text = text.replace('\u2014', ',').replace('\u2013', '-')
+        text = re.sub(r'\s*\u2014\s*', ', ', text).replace('\u2013', '-')
         return text
 
     # Scrub key text fields in sales_strategy

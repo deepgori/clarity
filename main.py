@@ -197,10 +197,11 @@ async def submit_feedback(feedback: FeedbackRequest, http_request: Request):
 
 class AnalysisResult:
     """Internal result from the shared analysis pipeline."""
-    def __init__(self, intelligence=None, seller_content=None, error=None):
+    def __init__(self, intelligence=None, seller_content=None, error=None, sources_checked=None):
         self.intelligence = intelligence
         self.seller_content = seller_content
         self.error = error
+        self.sources_checked = sources_checked or {}
         self.success = intelligence is not None
 
 
@@ -250,13 +251,19 @@ async def _run_analysis(
                 seller_content=fetched.seller_content,
                 context=context,
                 careers_data=fetched.careers_formatted,
+                company_data_result=fetched.company_data,
             ),
             timeout=30.0,
         )
     except asyncio.TimeoutError:
         return AnalysisResult(error="AI synthesis timed out. OpenAI may be experiencing delays.")
 
-    return AnalysisResult(intelligence=intelligence, seller_content=fetched.seller_content)
+    return AnalysisResult(
+        intelligence=intelligence,
+        seller_content=fetched.seller_content,
+        sources_checked=sources_checked_map(fetched.news, fetched.github, fetched.jobs, fetched.community,
+                                            fetched.reviews, fetched.company_data),
+    )
 
 
 async def _fetch_sources(domain: str, seller_domain_str: str | None = None) -> FetchedSources:
@@ -482,6 +489,7 @@ async def analyze_company(
             success=True,
             intelligence=result.intelligence,
             suggested_email=suggested_email,
+            sources_checked=result.sources_checked,
             processing_time_ms=elapsed,
         )
 

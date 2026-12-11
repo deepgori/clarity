@@ -143,7 +143,7 @@ def days_ago(n: int, today: date | None = None) -> str:
 # --- Company record for candidate mode ----------------------------------------------
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "crustdata_cache"
-CACHE_TTL_SECONDS = 7 * 24 * 3600   # firmographics move slowly; 2 credits per enrich
+CACHE_TTL_SECONDS = 7 * 24 * 3600   # firmographics move slowly; an enrich with ENRICH_FIELDS cost 6 credits (Dec 2026)
 MIN_MATCH_CONFIDENCE = 0.8
 
 # Live traffic guard: at most this many paid enrich calls per day (cache hits are free).
@@ -271,7 +271,7 @@ def short_titles(csv: str | None, limit: int = 110) -> str | None:
 
 
 def company_facts(company_data: dict) -> dict:
-    """Everything candidate mode uses from one enrich match."""
+    """Everything Clarity (company and candidate mode) uses from one enrich match."""
     facts = normalize_company(company_data)
     h = company_data.get("headcount") or {}
     f = company_data.get("funding") or {}
@@ -408,6 +408,27 @@ async def fetch_company_data(domain: str) -> SourceResult:
         fetched=True,
         data=facts,
     )
+
+
+import re as _re
+
+_TOTAL_RE = _re.compile(r"Total open positions: (\d+)")
+
+
+def board_listing_count(jobs_result) -> int | None:
+    """Listings on the job board Clarity found, or None when it found none."""
+    if not jobs_result or isinstance(jobs_result, Exception) or not jobs_result.fetched:
+        return None
+    m = _TOTAL_RE.search(jobs_result.content or "")
+    return int(m.group(1)) if m else None
+
+
+def board_wrong_company(listings: int | None, facts: dict | None) -> bool:
+    """Job boards are found by guessing a slug from the name, the record by domain. A board
+    with a listing or two, for a company the record says has many open roles, is almost
+    always another company's board (or a dead one)."""
+    tracked = (facts or {}).get("openings_count") or 0
+    return listings is not None and listings <= 2 and tracked >= 10
 
 
 def hiring_status_line(facts: dict | None, board_has_listings: bool) -> str | None:

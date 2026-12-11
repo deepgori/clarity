@@ -1,14 +1,17 @@
 [
   {
-    "domain": "crustdata.com",
-    "company_name": "Crustdata"
-  },
-  {
     "domain": "ramp.com",
-    "company_name": "Ramp"
+    "company_name": "Ramp",
+    "seller_domain": "crustdata.com"
   },
   {
     "domain": "glean.com",
-    "company_name": "Glean"
+    "company_name": "Glean",
+    "seller_domain": "crustdata.com"
+  },
+  {
+    "domain": "decagon.ai",
+    "company_name": "Decagon",
+    "seller_domain": "crustdata.com"
   }
 ]

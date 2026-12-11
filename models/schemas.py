@@ -99,6 +99,10 @@ class CompanyIntelligence(BaseModel):
     # Tech footprint (when available)
     tech_stack: list[str] = Field(default_factory=list)
     hiring_signals: list[str] = Field(default_factory=list)
+    ignored_sources: list[str] = Field(
+        default_factory=list,
+        description="Sources fetched but set aside in code, e.g. 'jobs' when the job board found can't be this company's live board",
+    )
 
     # Metadata
     sources_used: list[str] = Field(description="URLs of all sources consulted")
@@ -130,6 +134,10 @@ class ClarityResponse(BaseModel):
     success: bool
     intelligence: Optional[CompanyIntelligence] = None
     suggested_email: Optional[str] = None
+    sources_checked: dict[str, bool] = Field(
+        default_factory=dict,
+        description="Which sources returned data (website, news, github, jobs, community, reviews, company_data)",
+    )
     error: Optional[str] = None
     processing_time_ms: int = Field(description="Total processing time in milliseconds")
 

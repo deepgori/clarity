@@ -3,151 +3,66 @@
   "intelligence": {
     "company_name": "Ramp",
     "domain": "ramp.com",
-    "what_they_do": "Ramp provides corporate cards, expense management, accounts payable, procurement, travel, banking, and accounting automation for business finance teams.",
-    "who_they_sell_to": "Startups, mid-market companies, enterprises, nonprofits, and finance teams, as described on Ramp's pricing and homepage pages.",
-    "industry": "Fintech, spend management, corporate cards, accounts payable",
-    "stage": "$60B valuation reported Oct 2026",
-    "bottom_line": "Ramp is a large fintech with reported $2B+ annualized revenue, a $60B valuation, and multiple 2026 launches, partnerships, and an acquisition. The biggest unknown for a candidate is where hiring and ownership actually sit now, because the available job data is thin and oddly labeled.",
-    "claims_checked": [
-      {
-        "claim": "“Join 85,000” companies using Ramp.",
-        "claim_url": "https://ramp.com/",
-        "verdict": "partly",
-        "evidence": "Ramp’s pricing page separately says “85,000+ finance teams have saved millions of hours with Ramp,” which supports the same scale but does not independently prove active customers or usage.",
-        "evidence_url": "https://ramp.com/pricing"
-      },
-      {
-        "claim": "Ramp offers Accounts Receivable with invoice creation, payment acceptance, automated follow-up, and cash application.",
-        "claim_url": "https://ramp.com/pricing",
-        "verdict": "verified",
-        "evidence": "PR Newswire reported on Sept. 22, 2026 that Ramp launched Ramp Accounts Receivable to help businesses get paid faster.",
-        "evidence_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5"
-      },
-      {
-        "claim": "Ramp is designed for startups, global enterprises, and companies in between.",
-        "claim_url": "https://ramp.com/pricing",
-        "verdict": "partly",
-        "evidence": "Recent outside headlines show Ramp selling into several segments, including CrossFit, Stanford Athletics, the San Francisco 49ers, and nonprofits, but they do not prove full global-enterprise coverage.",
-        "evidence_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSjZEUl9kRUVQUTU5alJRaXJ6Tks2R2VxT1h3aE5ZdWhRX3JKazVrdEw1RlR3QlJMcnExV3dTYlRBTmI5UUhYNmxiUmRkamdQT1g5MDl2Mm9WdDBCckxrdXBSR1djdTRXOVRIMGg0LXJsdlVLZFZZcDVLaXJMd0dVaXNzX25hWE4wSXNBaTlzUXVkVXVWLTBuRGhHQWtMWDFXbVBSMUFNRUJmbUNqckVYNkJHUHpYY1Q1eFdrNnJQZzkyZ1lwWnJERzZSekwzUXRiYTRvVF8taw?oc=5"
-      },
-      {
-        "claim": "Ramp has “200+ Integrations” with business tools.",
-        "claim_url": "https://ramp.com/",
-        "verdict": "unverified",
-        "evidence": "No independent source in the data confirms the integration count; a live integrations directory or third-party marketplace listings would settle it.",
-        "evidence_url": ""
-      },
-      {
-        "claim": "Ramp’s Enterprise plan supports local currency card issuing in 30+ countries.",
-        "claim_url": "https://ramp.com/pricing",
-        "verdict": "unverified",
-        "evidence": "No independent source in the data confirms the 30+ country card-issuing coverage; card network, banking partner, or customer deployment evidence would settle it.",
-        "evidence_url": ""
-      }
-    ],
+    "what_they_do": "Ramp provides spend management solutions, including corporate cards, expense management, accounts payable, and business banking services, aimed at automating and optimizing financial operations for businesses.",
+    "industry": "Financial Technology",
+    "stage": "Late-stage, $60 Billion Valuation as of Oct 2026",
     "signals": [
       {
-        "signal": "PR Newswire reported on Oct. 15, 2026 that Ramp reached a $60B valuation and annualized revenue topped $2B.",
-        "why_it_matters": "This points to a large, fast-scaling company rather than an early-stage startup, so candidates should expect scale-company process as well as growth pressure.",
-        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQVY0MXNZVkRfMC0xLTdIZzJ6QzkwSDFaVG1CSnd2WmZjdi1mRXdPUGhaLUh1ZU8tVTZuemd3Wi16enJjZ0VBd1dLczM3VFJtUW9OaGl5Tjg4R2VsOXFhSm95MWp4Nl9VX1pqcVFKZHM2RDRnRHFDcTM1Y2hMZmZxYUdwdldnWWZnME80aEs3b1pZdVJ6N3dvcG1XZmpueDNqdFVvSzFpQ3BoWWpvMXd4enBKNTJWWWJhWXhpWjY1SEpHTnBW?oc=5",
+        "signal": "Ramp has recently launched Ramp Accounts Receivable to help businesses get paid faster.",
+        "implication": "This indicates a focus on expanding their product offerings to cover more aspects of financial operations, potentially increasing their market share and customer base.",
+        "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5",
         "confidence": 0.9
       },
       {
-        "signal": "Ramp launched Ramp Accounts Receivable on Sept. 22, 2026, according to PR Newswire.",
-        "why_it_matters": "The product surface is expanding from spend management into collections and cash application, which could create new product, risk, support, and go-to-market work.",
-        "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5",
-        "confidence": 0.85
-      },
-      {
-        "signal": "Ramp launched Ramp for Nonprofits on Oct. 21, 2026, according to PR Newswire.",
-        "why_it_matters": "Ramp appears to be segmenting its platform for specific verticals, so candidates should ask whether the work is platform-wide or tied to vertical packaging and compliance needs.",
-        "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSjZEUl9kRUVQUTU5alJRaXJ6Tks2R2VxT1h3aE5ZdWhRX3JKazVrdEw1RlR3QlJMcnExV3dTYlRBTmI5UUhYNmxiUmRkamdQT1g5MDl2Mm9WdDBCckxrdXBSR1djdTRXOVRIMGg0LXJsdlVLZFZZcDVLaXJMd0dVaXNzX25hWE4wSXNBaTlzUXVkVXVWLTBuRGhHQWtMWDFXbVBSMUFNRUJmbUNqckVYNkJHUHpYY1Q1eFdrNnJQZzkyZ1lwWnJERzZSekwzUXRiYTRvVF8taw?oc=5",
-        "confidence": 0.85
-      },
-      {
-        "signal": "Ramp acquired Billhop, reported by citybiz on Mar. 13, 2026.",
-        "why_it_matters": "An acquisition usually means integration work, operating complexity, and possible expansion in payments capabilities.",
-        "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oWE0zNnQ5NHR4OGhpbUxOZ1F1REs2NzJjVzltM2FjQy1mc1NVQUdjckZGRUtDSWJha3RkalhJU3JPeFduWlB3MDZHOTRzemZwMVdrRk9weFB5SWpYSk9Hb29LdlJuTHJLOXhmeQ?oc=5",
+        "signal": "Ramp has formed a multi-year partnership with Stanford Athletics to modernize financial operations.",
+        "implication": "This partnership suggests a strategic move to align with prestigious institutions, enhancing Ramp's credibility and visibility in the market.",
+        "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWW1NcUprZVA0R05xbU1xMm4xSTZRdnN6WTh4d3NRNTFjZ1Nab1FWSkhyVkhYNHFPWHNIdE5hZVpKTk1WQTB0MmRDSW1TNTZqOGFlQTV4UDdVaXAyLXhFSFRSMHk1T3dYS25aQmZ4QWNibkprNHJTaEFTdHRsSEg2X2h2b3lsSlpmSDdZQ0ZVOGE3NXU0S3FhcjhnclVIRFpPSEpnN0s2bzA2M3NuRGhWNW55ZEQ3b1lxRkx3MmVCSkp1MWNFZHVNS2Fn?oc=5",
         "confidence": 0.8
       },
       {
-        "signal": "In 2026, Ramp announced sports and institutional partnerships with CrossFit on Jun. 19, Stanford Athletics on May 26, and the San Francisco 49ers on Oct. 8.",
-        "why_it_matters": "These deals suggest active brand and customer expansion beyond software startups, which may affect sales motion, implementation, and support expectations.",
-        "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRUppbWVwMExvVEJ1OHVidUp4RVRVa1lDdDF0NTFOcmc5Z21xenpLbG9tdXFDZmN3dHB4M1p5bVBVVzNmVUVfMEJUYVZ5ZFU5TkRCYmlFd25ZeE9IbzRfa29hb01PQ0VPZlg4eG9hLTdtVkZDTTBQMFFqUndfOWJUazU0NE51NFNmT1k1TVdmaTJoY0pXNHc?oc=5",
-        "confidence": 0.75
-      },
-      {
-        "signal": "The external Greenhouse feed shows 1 open role: “Copy of Chief Legal Officer” in Operations, located in Dublin, with Go mentioned in the job data.",
-        "why_it_matters": "The hiring feed is thin and oddly titled, so a candidate should verify whether this is a real current opening and where the team is actually growing.",
-        "source_url": "https://boards.greenhouse.io/ramp",
-        "confidence": 0.55
+        "signal": "Ramp's Trustpilot rating is 2.5/5, indicating mixed customer satisfaction.",
+        "implication": "This suggests potential areas for improvement in customer experience or service delivery, which could be leveraged by competitors or addressed internally to enhance customer retention.",
+        "source_url": "Customer Reviews",
+        "confidence": 0.8
       }
     ],
-    "contradictions": [],
-    "questions_for_founder": [
+    "contradictions": [
       {
-        "question": "The Oct. 15, 2026 PR Newswire headline says annualized revenue topped $2B at a $60B valuation. What operating metric matters most internally now: revenue growth, payment volume, gross margin, or product attach rate?",
-        "based_on": "PR Newswire reported Ramp reached a $60B valuation and annualized revenue above $2B on Oct. 15, 2026.",
-        "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQVY0MXNZVkRfMC0xLTdIZzJ6QzkwSDFaVG1CSnd2WmZjdi1mRXdPUGhaLUh1ZU8tVTZuemd3Wi16enJjZ0VBd1dLczM3VFJtUW9OaGl5Tjg4R2VsOXFhSm95MWp4Nl9VX1pqcVFKZHM2RDRnRHFDcTM1Y2hMZmZxYUdwdldnWWZnME80aEs3b1pZdVJ6N3dvcG1XZmpueDNqdFVvSzFpQ3BoWWpvMXd4enBKNTJWWWJhWXhpWjY1SEpHTnBW?oc=5"
-      },
-      {
-        "question": "Ramp launched Accounts Receivable on Sept. 22, 2026. Is AR being built as a full cash-flow platform with AP and banking, or is it mainly an add-on for existing card and expense customers?",
-        "based_on": "PR Newswire reported the Ramp Accounts Receivable launch on Sept. 22, 2026, and the pricing page lists invoice creation, payment acceptance, automated follow-up, and cash application.",
-        "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5"
-      },
-      {
-        "question": "Ramp acquired Billhop in March 2026. What has been integrated so far, and what work remains for the next two quarters?",
-        "based_on": "citybiz reported “Ramp Acquires Billhop” on Mar. 13, 2026.",
-        "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oWE0zNnQ5NHR4OGhpbUxOZ1F1REs2NzJjVzltM2FjQy1mc1NVQUdjckZGRUtDSWJha3RkalhJU3JPeFduWlB3MDZHOTRzemZwMVdrRk9weFB5SWpYSk9Hb29LdlJuTHJLOXhmeQ?oc=5"
-      },
-      {
-        "question": "The homepage says Ramp serves 85,000 companies, while the pricing page spans Free, Plus, and Enterprise. Which customer segment is the highest priority for 2027 hiring and product investment?",
-        "based_on": "Ramp’s homepage says 85,000 companies use Ramp, and the pricing page separates Free, Plus, and Enterprise plans.",
-        "source_url": "https://ramp.com/"
-      },
-      {
-        "question": "The external Greenhouse feed only shows one Dublin role titled “Copy of Chief Legal Officer.” Is that a real current opening, and what teams are actually hiring now?",
-        "based_on": "The external job board data shows 1 open role, “Copy of Chief Legal Officer,” in Operations in Dublin.",
-        "source_url": "https://boards.greenhouse.io/ramp"
+        "claim_a": "Join 85,000 of the world\u2019s most ambitious companies growing 3.2x faster than the average American business.",
+        "source_a": "website",
+        "claim_b": "Trustpilot rating is 2.5/5, indicating potential customer dissatisfaction.",
+        "source_b": "cross-reference",
+        "resolution": "The claim of rapid growth and high customer satisfaction is contradicted by the low Trustpilot rating, suggesting that while the company may be growing, customer experience may not be universally positive.",
+        "sales_implication": "Sales teams should address potential customer concerns proactively by highlighting positive aspects from other review platforms like G2, where Ramp has a 4.8/5 rating, and offering reassurance about customer support and satisfaction."
       }
     ],
-    "evidence_gaps": [
-      "Hacker News results were about something else with the same name, so they were ignored",
-      "Current team size by function",
-      "Runway and profitability",
-      "Compensation bands for current roles",
-      "Remote or office policy by team",
-      "Product traction by module beyond company-wide customer count"
-    ],
-    "unrelated_sources": [
-      "community"
-    ],
+    "sales_strategy": {
+      "relevance_score": 0.7,
+      "relevance_reasoning": "Crustdata's real-time data solutions could enhance Ramp's financial automation tools by providing up-to-date business intelligence and insights, aligning with Ramp's focus on AI-driven financial operations.",
+      "recommended_angle": "Highlight Crustdata's ability to provide real-time data enrichment that could enhance Ramp's AI-driven financial automation capabilities, potentially improving their customer satisfaction and operational efficiency.",
+      "conversation_starter": "How are you currently leveraging real-time data to enhance your AI-driven financial operations?",
+      "avoid_topics": [
+        "Customer satisfaction ratings"
+      ],
+      "timing_assessment": "Ramp's recent product launches and partnerships indicate a period of active growth and innovation, making it an opportune time for strategic collaborations.",
+      "decision_maker_profile": "Chief Financial Officer or Head of Product, focusing on financial automation and data integration."
+    },
     "tech_stack": [
-      "Go"
+      "AWS CloudFront"
     ],
     "hiring_signals": [
-      "External Greenhouse data shows 1 open position: “Copy of Chief Legal Officer” in Operations, located in Dublin.",
-      "Structured careers data found 0 open roles on Ramp’s careers page, while the external Greenhouse feed found 1 role."
+      "1 open role on the Greenhouse job board"
     ],
+    "ignored_sources": [],
     "sources_used": [
-      "https://ramp.com/",
-      "https://ramp.com/pricing",
-      "https://ramp.com/careers",
-      "https://ramp.com/products",
-      "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQVY0MXNZVkRfMC0xLTdIZzJ6QzkwSDFaVG1CSnd2WmZjdi1mRXdPUGhaLUh1ZU8tVTZuemd3Wi16enJjZ0VBd1dLczM3VFJtUW9OaGl5Tjg4R2VsOXFhSm95MWp4Nl9VX1pqcVFKZHM2RDRnRHFDcTM1Y2hMZmZxYUdwdldnWWZnME80aEs3b1pZdVJ6N3dvcG1XZmpueDNqdFVvSzFpQ3BoWWpvMXd4enBKNTJWWWJhWXhpWjY1SEpHTnBW?oc=5",
-      "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdi1aVXRjUGJ2ZlIxYjlqTzkyeWxZRjU0YWtRZWg4cVRsbDNyLWY0SWdQc2xqUm9DaGpqNWcwSVVGeUhPWmFYZlBsN3hIYU1jMDR5NWVWejFoV2l1Qnktdk5zOEdvdi1ad2JCZTRyQWpwdnR2Tm00dE1qenVKOWc5dFZCOTBlMU5GZ1VGd0RZa0t5Q3NSWnRIOWtIZXhOUWtNQTdJUHl3RnVTZER6T1pvWVJESnN1UXBVQ093NDVXRjZmS183ODh5bw?oc=5",
-      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPSjZEUl9kRUVQUTU5alJRaXJ6Tks2R2VxT1h3aE5ZdWhRX3JKazVrdEw1RlR3QlJMcnExV3dTYlRBTmI5UUhYNmxiUmRkamdQT1g5MDl2Mm9WdDBCckxrdXBSR1djdTRXOVRIMGg0LXJsdlVLZFZZcDVLaXJMd0dVaXNzX25hWE4wSXNBaTlzUXVkVXVWLTBuRGhHQWtMWDFXbVBSMUFNRUJmbUNqckVYNkJHUHpYY1Q1eFdrNnJQZzkyZ1lwWnJERzZSekwzUXRiYTRvVF8taw?oc=5",
-      "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oWE0zNnQ5NHR4OGhpbUxOZ1F1REs2NzJjVzltM2FjQy1mc1NVQUdjckZGRUtDSWJha3RkalhJU3JPeFduWlB3MDZHOTRzemZwMVdrRk9weFB5SWpYSk9Hb29LdlJuTHJLOXhmeQ?oc=5",
-      "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTThHRzRfUmlSNEFMazFjSUtUVk9CUnczTE5nX2dtNGRtR0tfWDZpekZ6THozWW1jQlY3dkpyWV9PLTllZllLNkNCSjVwWUx0NlNhbWxraTNwc2dGV1NzLWY5Y2tKcVMwUDVfZzVwcVhxRUMyTkVoVWVLbllmdXhpN1ZWcGtQamdNTHRRNjI2QVFyUVg1Rmo5Zm84dW1HcmNSamxfWEVaTU1YNGF4TmFV?oc=5",
-      "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWW1NcUprZVA0R05xbU1xMm4xSTZRdnN6WTh4d3NRNTFjZ1Nab1FWSkhyVkhYNHFPWHNIdE5hZVpKTk1WQTB0MmRDSW1TNTZqOGFlQTV4UDdVaXAyLXhFSFRSMHk1T3dYS25aQmZ4QWNibkprNHJTaEFTdHRsSEg2X2h2b3lsSlpmSDdZQ0ZVOGE3NXU0S3FhcjhnclVIRFpPSEpnN0s2bzA2M3NuRGhWNW55ZEQ3b1lxRkx3MmVCSkp1MWNFZHVNS2Fn?oc=5",
-      "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRUppbWVwMExvVEJ1OHVidUp4RVRVa1lDdDF0NTFOcmc5Z21xenpLbG9tdXFDZmN3dHB4M1p5bVBVVzNmVUVfMEJUYVZ5ZFU5TkRCYmlFd25ZeE9IbzRfa29hb01PQ0VPZlg4eG9hLTdtVkZDTTBQMFFqUndfOWJUazU0NE51NFNmT1k1TVdmaTJoY0pXNHc?oc=5",
-      "Greenhouse job board",
-      "Customer Reviews for Ramp via Google Search"
+      "Website Content",
+      "Recent News",
+      "Customer Reviews"
     ],
-    "overall_confidence": 0.78,
-    "data_freshness": "Data is current as of 2026-12-10"
+    "overall_confidence": 0.85,
+    "data_freshness": "Data is current as of 2026-12-11"
   },
-  "intro_note": "On Oct. 15, 2026, PR Newswire reported Ramp at a $60B valuation with annualized revenue above $2B. Combined with Accounts Receivable launching on Sept. 22, it reads like Ramp is moving from spend management into a broader finance operating system.\n\n[one line on what you have built]\n\nIs AR being built as a full cash-flow platform with AP and banking, or mainly as an add-on for existing card and expense customers? Open to a 20-minute call if useful.",
+  "suggested_email": "Your Trustpilot rating is 2.5/5, yet your G2 rating is 4.8/5, indicating a gap in customer satisfaction perception. This discrepancy might hint at underlying data integration challenges affecting user experiences. Crustdata can enhance your AI-driven financial tools with real-time data insights to close this gap. Worth a 5-minute chat?",
   "sources_checked": {
     "website": true,
     "news": true,
@@ -157,5 +72,6 @@
     "reviews": true
   },
   "error": null,
-  "processing_time_ms": 50916
+  "processing_time_ms": 10546,
+  "seller_domain": "crustdata.com"
 }

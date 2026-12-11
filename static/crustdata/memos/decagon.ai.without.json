@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "intelligence": {
+    "company_name": "Decagon",
+    "domain": "decagon.ai",
+    "what_they_do": "Decagon provides AI-powered customer service solutions, focusing on building, optimizing, and scaling AI agents to enhance customer experiences.",
+    "industry": "AI Customer Service",
+    "stage": "Late-stage, $250M in Jan 2026",
+    "signals": [
+      {
+        "signal": "Decagon has raised $250M at a $4.5B valuation to scale its AI concierge platform.",
+        "implication": "This significant funding round suggests that Decagon is in a strong financial position to invest in growth and innovation, making it a potentially lucrative partner for companies looking to enhance their AI capabilities.",
+        "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNHRmdjAwcDlaai1nbzNaQmxLSWo2U1NETnY4S1dNc3VlRUMyQ2dnb1M5akVOQVliZTJ3MVM3MVUzOWV5QlRMMUVuS0NwTG9CYk8yM051WkxydnFpSHNSY1EtS3BuMEhqMnc3WnkxZ0oxbmFDYnhfS29aa0hkTUdFMXBCMnI2ZUprSXRLN1JBWDFSNGpqNk1NRV9pTHkzZlg3RE5MYQ?oc=5",
+        "confidence": 0.9
+      },
+      {
+        "signal": "Decagon is testing investor interest at a $6 billion valuation, indicating potential acquisition interest.",
+        "implication": "This suggests that Decagon is seen as a valuable asset in the AI customer service space, which could lead to strategic partnerships or acquisitions that might enhance its market position.",
+        "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeVJjTHNMLV9YMFY2Sm5xdnBmOGx6bUhxQnJpdXR0YnRWLUFCX252ejd6MVpXYWFxQWxpdERmRjY0azhFYUtaNWJPeDdkbW0wbktzQlYxYWFPajREMnZIVGt3NnJESDFTVUVnM3c0RERNdlN5dUtSdFNBOFlTTnI4SWtOQjJjZWx6WjFiV3BhclhOQi1aTEtnSnNSV3RsSmJjUUFPaTZyNnp2bDVMWXJyR0Rib01LcGRqSGRXSTB4c0RiakFndVVfUTA2ZU9XcWxJdFVxaS1yc0wzeW4xMUEyNGFwT3pjX0JN?oc=5",
+        "confidence": 0.8
+      },
+      {
+        "signal": "Decagon has a Glassdoor rating of 3.9/5 based on 262 reviews.",
+        "implication": "This indicates a generally positive employee sentiment, which can be a sign of a healthy company culture and a stable work environment, potentially making it an attractive partner or employer.",
+        "source_url": "Customer Reviews",
+        "confidence": 0.7
+      }
+    ],
+    "contradictions": [],
+    "sales_strategy": {
+      "relevance_score": 0.7,
+      "relevance_reasoning": "Crustdata's real-time data solutions could enhance Decagon's AI agents by providing up-to-date customer and company data, which is crucial for personalized customer interactions. However, there is no specific pain point identified that Crustdata directly addresses.",
+      "recommended_angle": "Highlight Crustdata's ability to provide real-time, enriched data that can enhance the personalization and effectiveness of Decagon's AI customer service agents.",
+      "conversation_starter": "How are you currently ensuring your AI agents have access to the most up-to-date customer data for personalized interactions?",
+      "avoid_topics": [
+        "Discussing any potential acquisition interest or financial valuations unless Decagon brings it up first."
+      ],
+      "timing_assessment": "With recent funding and ongoing investor interest, Decagon is likely in a growth phase, making it an opportune time to discuss partnerships that can enhance their AI capabilities.",
+      "decision_maker_profile": "CTO or Head of AI Development, focusing on enhancing AI capabilities and data integration."
+    },
+    "tech_stack": [
+      "Vercel",
+      "Cloudflare",
+      "HubSpot",
+      "Segment",
+      "Google Tag Manager"
+    ],
+    "hiring_signals": [
+      "25 open roles on the Ashby job board"
+    ],
+    "ignored_sources": [],
+    "sources_used": [
+      "Website Content",
+      "Recent News",
+      "Customer Reviews"
+    ],
+    "overall_confidence": 0.8,
+    "data_freshness": "Data is current as of 2026-12-11"
+  },
+  "suggested_email": "Your Glassdoor rating of 3.9 suggests a stable culture, yet scaling AI agents often challenges data freshness. Crustdata delivers real-time customer insights, enhancing your AI's personalization capabilities. Worth a quick chat?",
+  "sources_checked": {
+    "website": true,
+    "news": true,
+    "github": false,
+    "jobs": true,
+    "community": true,
+    "reviews": true
+  },
+  "error": null,
+  "processing_time_ms": 10700,
+  "seller_domain": "crustdata.com"
+}

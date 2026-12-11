@@ -1,0 +1,76 @@
+{
+  "success": true,
+  "intelligence": {
+    "company_name": "Decagon",
+    "domain": "decagon.ai",
+    "what_they_do": "Decagon provides AI-powered customer service solutions, focusing on building, optimizing, and scaling AI agents to enhance customer experiences.",
+    "industry": "AI Customer Service",
+    "stage": "Series D, $250M in Jan 2026",
+    "signals": [
+      {
+        "signal": "Decagon's headcount increased by 156% over the past 12 months, indicating rapid growth.",
+        "implication": "The company is likely expanding its operations and may have increased budget for new solutions.",
+        "source_url": "crustdata://company/decagon.ai",
+        "confidence": 0.9
+      },
+      {
+        "signal": "Decagon has recently introduced new AI models like Arcus and Alto, indicating ongoing innovation in AI capabilities.",
+        "implication": "The company is actively developing its AI technology, which may require advanced data solutions to support these innovations.",
+        "source_url": "https://decagon.ai/blog",
+        "confidence": 0.8
+      },
+      {
+        "signal": "Decagon's external job postings show a focus on AI-related roles, with 5 out of 25 positions related to AI.",
+        "implication": "The company is prioritizing AI development, which aligns with its core business focus on AI-powered customer service.",
+        "source_url": "External Job Postings (Ashby)",
+        "confidence": 0.85
+      }
+    ],
+    "contradictions": [],
+    "sales_strategy": {
+      "relevance_score": 0.7,
+      "relevance_reasoning": "Crustdata's real-time data solutions could enhance Decagon's AI agents by providing up-to-date customer and company data, which is crucial for personalized customer interactions.",
+      "recommended_angle": "Position Crustdata's real-time data capabilities as a way to enhance Decagon's AI agents' personalization and responsiveness, leveraging their focus on AI-driven customer service.",
+      "conversation_starter": "How are you currently ensuring your AI agents have access to the most up-to-date customer data for personalized interactions?",
+      "avoid_topics": [
+        "Discussing GitHub presence, as there is no GitHub activity found."
+      ],
+      "timing_assessment": "With recent funding and rapid headcount growth, Decagon is likely in a strong position to invest in enhancing its AI capabilities.",
+      "decision_maker_profile": "CTO or Head of AI Development, focusing on enhancing AI capabilities and data integration."
+    },
+    "tech_stack": [
+      "Vercel",
+      "Cloudflare",
+      "HubSpot",
+      "Segment",
+      "Google Tag Manager"
+    ],
+    "hiring_signals": [
+      "25 open roles on the Ashby job board"
+    ],
+    "ignored_sources": [],
+    "sources_used": [
+      "Website Content",
+      "External Job Postings",
+      "Company Record",
+      "Customer Reviews",
+      "Recent News",
+      "crustdata://company/decagon.ai"
+    ],
+    "overall_confidence": 0.85,
+    "data_freshness": "Data is current as of 2026-12-11"
+  },
+  "suggested_email": "Your 156% headcount growth suggests Decagon is scaling rapidly, which likely strains your AI models' access to real-time, accurate customer data. Crustdata's solutions provide real-time insights, enhancing your AI agents' personalization and responsiveness. Worth a 5-min look?",
+  "sources_checked": {
+    "website": true,
+    "news": true,
+    "github": false,
+    "jobs": true,
+    "community": true,
+    "reviews": true,
+    "company_data": true
+  },
+  "error": null,
+  "processing_time_ms": 7682,
+  "seller_domain": "crustdata.com"
+}

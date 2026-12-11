@@ -17,6 +17,13 @@ import re
 from urllib.parse import urlparse
 from models.schemas import SourceResult, SourceType
 
+
+# Titles or teams that are clearly AI work, even when the board returns no descriptions
+_AI_ROLE_RE = re.compile(
+    r"\b(?:ai|ml|llms?|agents?|machine learning|deep learning|research (?:engineer|scientist)|"
+    r"applied scientist|data scien\w*|nlp|computer vision)\b",
+    re.I,
+)
 logger = logging.getLogger(__name__)
 
 REQUEST_TIMEOUT = 10.0
@@ -231,10 +238,10 @@ def _analyze_jobs(jobs: list[dict], source_platform: str) -> str:
         else:
             seniority_counts["mid"] += 1
 
-        # Extract tech from description content
+        # Extract tech from description content (whole words: "go" must not match "good")
         content_lower = (job.get("content", "") + " " + job.get("title", "")).lower()
         for tech in tech_keywords:
-            if tech in content_lower:
+            if re.search(r"(?<![a-z0-9])" + re.escape(tech) + r"(?![a-z0-9])", content_lower):
                 tech_mentioned.add(tech)
 
     # Build output text
@@ -277,10 +284,17 @@ def _analyze_jobs(jobs: list[dict], source_platform: str) -> str:
 
     # AI/ML signal
     ai_tech = tech_mentioned & {"pytorch", "tensorflow", "machine learning", "deep learning", "llm", "nlp", "computer vision"}
+    ai_roles = [j for j in jobs if _AI_ROLE_RE.search(f"{j.get('title', '')} {j.get('department', '')}")]
+    with_descriptions = sum(1 for j in jobs if len(j.get("content") or "") >= 200)
     if ai_tech:
         patterns.append(f"Active AI/ML hiring: job descriptions mention {', '.join(sorted(ai_tech))}")
-    elif total > 5:
+    elif ai_roles:
+        examples = "; ".join(dict.fromkeys(j["title"].strip() for j in ai_roles[:3]))
+        patterns.append(f"AI-related roles or teams: {len(ai_roles)} of {total} (e.g. {examples})")
+    elif total > 5 and with_descriptions >= total / 2:
         patterns.append("No AI/ML technologies mentioned across any job descriptions")
+    elif total > 5:
+        patterns.append("Job descriptions were not available from this board, so the tech stack can't be read from them")
 
     # Remote vs on-site
     remote_count = sum(1 for j in jobs if "remote" in j.get("location", "").lower())

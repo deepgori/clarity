@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clarity × Crustdata · a memo with a company record</title>
-    <meta name="description" content="Clarity's candidate memo with Crustdata as a source: claims checked against a company record, plus three checks in code.">
+    <title>Clarity × Crustdata · an account brief with a company record</title>
+    <meta name="description" content="Clarity's account brief with Crustdata as a source: stage, growth and hiring from a company record, plus three checks in code.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -237,6 +237,13 @@
         .changes .lbl { display: inline-block; width: 66px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
         .changes .before { color: var(--ink-3); }
         .changes .after { color: var(--ink); margin-top: 3px; }
+        .contra { list-style: none; }
+        .contra li { padding: 16px 0; border-top: 1px solid var(--rule); }
+        .contra li:first-child { border-top: none; padding-top: 4px; }
+        .contra .vs { font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin: 8px 0 2px; }
+        .contra .claim { font-size: 17.5px; }
+        .contra .impl { font-family: var(--sans); font-size: 14.5px; color: var(--ink-2); margin-top: 8px; }
+        .none { font-family: var(--sans); font-size: 15px; color: var(--ink-3); }
         .changes .note2 { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin-top: 4px; padding-left: 66px; }
         ul.hiring { list-style: none; font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
         ul.hiring li { padding: 6px 0; border-top: 1px solid var(--rule); }
@@ -260,32 +267,32 @@
     <div class="wrap">
         <header class="masthead">
             <a class="wordmark" href="/">Clarity<span>× Crustdata</span></a>
-            <nav><a href="#memo-sec">Memo</a><a href="#code">In code</a><a href="#notes">Developer notes</a></nav>
+            <nav><a href="#memo-sec">Brief</a><a href="#code">In code</a><a href="#notes">Developer notes</a></nav>
         </header>
 
         <section class="hero">
             <div class="kicker">Clarity × Crustdata · <span id="asof"></span></div>
-            <h1>A Clarity memo, <em>with a company record</em>.</h1>
+            <h1>An account brief, <em>with a company record</em>.</h1>
             <div class="cols">
-                <p><a href="/">Clarity</a> is my company research API for AI agents. Its memo reads a startup the way a careful candidate would: it checks <b>what the company says about itself</b> against independent sources, shows <b>what's moving</b>, lists <b>what isn't public</b>, and turns all of it into <b>questions for the founder</b>.</p>
-                <p>Most of its sources are either the company's own words or searches by name, and name searches pick up the wrong company. Crustdata adds the first source matched on the domain: <b>headcount over time, funding rounds, and the roles it tracks</b>. Same sources, same model, one memo with the record and one without.</p>
+                <p><a href="/">Clarity</a> is my company research API for AI sales agents. Give it a target company and your own domain, and it returns an account brief: <b>what's moving</b> at the company, <b>where its claims don't hold up</b>, <b>an angle and timing</b>, and <b>a first email</b>, each tied to a source.</p>
+                <p>Most of its sources are the company's own words or searches by name, and name searches pick up the wrong company. Crustdata adds the first source matched on the domain: <b>headcount over time, funding rounds, and the roles it tracks</b>. Here Clarity briefs a Crustdata seller on three accounts. Same sources, same model, one brief with the record and one without.</p>
             </div>
         </section>
 
         <section class="sec">
-            <div class="rail">Company<small>Pre-run on <span id="asof2"></span>.</small></div>
+            <div class="rail">Account<small>Seller: crustdata.com. Pre-run on <span id="asof2"></span>.</small></div>
             <div>
                 <div class="picker" id="picker"></div>
                 <div class="picker toggle" id="toggle">
                     <button type="button" data-side="with" aria-pressed="true">With Crustdata</button>
                     <button type="button" data-side="without" aria-pressed="false">Without</button>
                 </div>
-                <p class="tryit">These three are pre-run. <a href="/speedrun">Run a memo on any company</a>; it uses Crustdata live.</p>
+                <p class="tryit">These three are pre-run. <a href="/">Run a brief on any company</a>; it uses Crustdata live.</p>
             </div>
         </section>
 
         <section class="sec diff" id="diff-sec">
-            <div class="rail">What the record changed<small>Compared with the memo built from the same sources without it.</small></div>
+            <div class="rail">What the record changed<small>Compared with the brief built from the same sources without it.</small></div>
             <div id="diff"></div>
         </section>
 
@@ -293,21 +300,21 @@
         <div class="status" id="status"></div>
 
         <section class="sec" id="code">
-            <div class="rail">Decided in code<small>The model writes the memo. These three checks run after it, so no prompt can override them.</small></div>
+            <div class="rail">Decided in code<small>The model writes the brief. These checks run after it, so no prompt can override them.</small></div>
             <div class="codes">
                 <h3>1. Is the record consistent with itself?</h3>
-                <p>Before any growth number reaches the memo, role-level headcounts are summed and compared with the total, and the 12-month change they imply is compared with the stated one. If they disagree, the model is told the figures are unreliable and the hiring rule ignores them.</p>
+                <p>Before any growth number reaches the brief, role-level headcounts are summed and compared with the total, and the 12-month change they imply is compared with the stated one. If they disagree, the model is told the figures are unreliable and the hiring rule ignores them.</p>
 <pre>if total and role_sum &gt; 1.15 * total:
     problems.append(f"role-level headcounts add up to {role_sum:,}, more than the total of {total:,}")
 if (implied &gt; 0) != (yoy &gt; 0) and abs(implied - yoy) &gt; 20:
     problems.append(f"the 12-month total change is {yoy:+.0f}% but role-level changes imply {implied:+.0f}%")</pre>
                 <h3>2. Is this job board the right company?</h3>
-                <p>Clarity finds job boards by guessing a slug from the name. The record is matched on the domain. A board with one or two listings, for a company the record says has many open roles, can't be its live board, so it is dropped.</p>
+                <p>Clarity finds job boards by guessing a slug from the name. The record is matched on the domain. A board with one or two listings, for a company the record says has many open roles, can't be its live board, so it is dropped before the model sees it.</p>
 <pre>def board_wrong_company(listings, facts):
     tracked = (facts or {}).get("openings_count") or 0
     return listings is not None and listings &lt;= 2 and tracked &gt;= 10</pre>
                 <h3>3. Is the company hiring?</h3>
-                <p>Clarity used to read an empty job board as "not hiring". Prompt rules didn't hold, so this is code. A board with listings answers it. Without one, roles Crustdata tracks come next, then headcount change, and only if check 1 passed.</p>
+                <p>Clarity used to read an empty job board as "not hiring", and the brief and email followed it. Prompt rules didn't hold, so this is code. A board with listings answers it. Without one, roles Crustdata tracks come next, then headcount change, and only if check 1 passed. When the record says the company is hiring, contradictions and strategy lines built on the empty board are removed.</p>
 <pre>if tracked &gt;= 3:
     return f"Hiring, not on a job board: ... Crustdata tracks {tracked} open roles"
 if not reliable:
@@ -323,35 +330,29 @@ if y &lt;= -10:
             <div class="rail">Developer notes<small>What I ran into building this as a new Crustdata user.</small></div>
             <div>
                 <ol class="notes">
-                    <li><b>Ramp's record disagrees with itself.</b> Role-level headcounts add up to 8,110 against a total of 5,663. Total headcount reads 7,511 in November 2025 and 5,800 now, a 26% drop, while role-level growth implies +406% and the one-month change is +95%. The largest country is listed as Brazil for a company based in New York. It looks like profiles from another company named Ramp mixed into this one, though I can't confirm that from outside. Check 1 above catches it. The other four records I pulled passed.</li>
+                    <li><b>Ramp's record disagrees with itself.</b> Role-level headcounts add up to 8,110 against a total of 5,663. Total headcount reads 7,511 in November 2025 and 5,800 now, a 26% drop, while role-level growth implies +406% and the one-month change is +95%. The largest country is listed as Brazil for a company based in New York. It looks like profiles from another company named Ramp mixed into this one, though I can't confirm that from outside. Check 1 above catches it. The other five records I pulled passed.</li>
                     <li><b><code>hiring.openings_count</code> doesn't say what it counts.</b> It ran well below the live boards: Ramp 69 vs 189 on Ashby, Glean 5 vs 109 on Greenhouse, Decagon 5 vs 89. Is it one channel, a time window, or a lag? Clarity uses it as a floor ("tracks at least this many"), never as a total.</li>
                     <li><b>Job search has no "open right now" filter.</b> <code>total_count</code> covers every listing ever indexed (Ramp: 2,012). Filtering <code>metadata.date_updated</code> to 30 days gave 412 for Ramp, above its live board of 189, and 3 for Merge, below its 18. An <code>is_open</code> or <code>date_closed</code> field would answer "is this company hiring" from Crustdata alone.</li>
                     <li><b>The most useful fields aren't in the enrich reference:</b> <code>funding.milestones</code> with lead investors, <code>headcount.by_role_growth_yoy_pct</code>, <code>hiring.recent_titles_csv</code>. And the job search reference redirects to a login, so I read it after signing in.</li>
                 </ol>
                 <p class="label">What worked well</p>
                 <ol class="notes good">
-                    <li><b>Domain matching was exact.</b> All five domains matched with confidence 1.0, including ramp.com, where Clarity's own name-based slug guess found a stale board with one listing instead of Ramp's live one.</li>
-                    <li><b>Dated rounds with lead investors made claims checkable.</b> The Crustdata memo could check four of the five investors the site names.</li>
-                    <li><b>Cheap to run.</b> One enrich call is 2 credits per company, cached for a week. Batching five domains in one call fit the Starter tier's 5 requests per minute, and job search counts via <code>group_by</code> with <code>limit: 0</code> cost nothing.</li>
+                    <li><b>Domain matching was exact.</b> All six domains I tried matched with confidence 1.0, including ramp.com, where Clarity's own name-based slug guess found a stale board with one listing instead of Ramp's live one.</li>
+                    <li><b>Dated rounds with lead investors made stage and timing precise.</b> Decagon's brief went from "Late-stage" to a Series D of $250M in January 2026 led by Coatue and Index Ventures, after skipping a later secondary sale.</li>
+                    <li><b>Cheap to run.</b> One enrich call with the four field groups Clarity uses (basic info, headcount, funding, hiring) cost 6 credits per company, cached for a week. Batching domains in one call fit the Starter tier's 5 requests per minute, and job search counts via <code>group_by</code> with <code>limit: 0</code> cost nothing.</li>
                 </ol>
             </div>
         </section>
 
         <footer>
-            <span>Built by <a href="https://github.com/deepgori" target="_blank" rel="noopener">Deep Gori</a> on Clarity, a company-research engine I built. <a href="/speedrun">Try a memo on any company</a>.</span>
-            <span>Memos are generated from public sources and may be incomplete.</span>
+            <span>Built by <a href="https://github.com/deepgori" target="_blank" rel="noopener">Deep Gori</a> on Clarity, a company-research engine I built. <a href="/">Try a brief on any company</a>.</span>
+            <span>Briefs are generated from public sources and may be incomplete.</span>
         </footer>
     </div>
     <script>
     (function () {
         var SOURCE_LABELS = { website: "Website", news: "News", github: "GitHub", jobs: "Job boards", community: "Hacker News", reviews: "Reviews", company_data: "Company data (Crustdata)" };
-        var VERDICTS = { verified: ["✓", "Verified"], partly: ["◐", "Partly"], contradicted: ["✕", "Contradicted"], unverified: ["?", "Can't verify"] };
-        var ORDER = { contradicted: 0, partly: 1, verified: 2, unverified: 3 };
         var RECORD_RE = /^crustdata:\/\/company\/(.+)$/;
-        // Questions cite a URL less reliably, so also match wording about the record.
-        // Not the bare word "Crustdata": that's also a company name in this demo.
-        var FROM_RECORD_RE = /company record|crustdata (estimates|records|tracks|shows|lists)|according to crustdata/i;
-        var GAP_RE = /team size|headcount|employee count|how many people|funding history|funding and runway/i;
         var memoEl = document.getElementById("memo"), diffEl = document.getElementById("diff"), statusEl = document.getElementById("status");
         var pairs = {}, current = null, side = "with";
 
@@ -370,12 +371,12 @@ if y &lt;= -10:
         }
         function isRecord(u) { return RECORD_RE.test(u || ""); }
         function tag(on) { return on ? el("span", { class: "cdtag", text: "Crustdata" }) : null; }
-        function mark(v) { var m = VERDICTS[v] || ["", v]; return el("span", { class: "mark " + v }, [el("i", { text: m[0] }), m[1]]); }
         function sec(label, sub, body) {
             return el("section", { class: "sec" }, [el("div", { class: "rail" }, [label, sub ? el("small", { text: sub }) : null]), el("div", {}, [body])]);
         }
         function evidenceWord(c) { return c >= 0.75 ? "Strong" : c >= 0.5 ? "Moderate" : "Thin"; }
         function sourceKeys(checked) { return Object.keys(SOURCE_LABELS).filter(function (k) { return k !== "company_data" || k in checked; }); }
+        function fromRecord(h) { return /\(Crustdata\)|Crustdata tracks|Crustdata record/.test(h || ""); }
 
         // --- What changed -----------------------------------------------------------
         function renderDiff(pair) {
@@ -390,34 +391,26 @@ if y &lt;= -10:
                     note ? el("div", { class: "note2", text: note }) : null
                 ]));
             }
-            if (a.stage !== b.stage) row("Stage", a.stage, b.stage);
+            if (a.stage !== b.stage) row("Stage", a.stage, b.stage, "From the latest round of new equity in the record.");
             var ha = (a.hiring_signals || [])[0] || "", hb = (b.hiring_signals || [])[0] || "";
-            if (ha !== hb) row("Hiring", ha, hb, "Written by code, not the model.");
-
-            var dropped = (b.unrelated_sources || []).filter(function (k) { return (a.unrelated_sources || []).indexOf(k) === -1; });
-            if (dropped.indexOf("jobs") !== -1) {
-                row("Job board", null, "Dropped: a board this small can't be the company's live job board.",
+            if (ha !== hb) row("Hiring", ha, hb, fromRecord(hb) ? "Written by code, not the model." : null);
+            if ((b.ignored_sources || []).indexOf("jobs") !== -1) {
+                row("Job board", null, "Dropped before the model saw it: a board this small can't be the company's live job board.",
                     "Clarity finds boards by guessing a slug from the name. The record, matched on the domain, tracks far more open roles than this board lists.");
             }
-            var answered = (a.evidence_gaps || []).filter(function (g) { return GAP_RE.test(g); })
-                .filter(function () { return !(b.evidence_gaps || []).some(function (x) { return GAP_RE.test(x); }); });
-            if (answered.length) row("No longer a gap", null, answered.join("; "));
-
-            var claims = (b.claims_checked || []).filter(function (c) { return isRecord(c.evidence_url); });
             var sigs = (b.signals || []).filter(function (s) { return isRecord(s.source_url); });
-            var qs = (b.questions_for_founder || []).filter(function (q) { return isRecord(q.source_url) || FROM_RECORD_RE.test(q.based_on + " " + q.question); });
+            var cons = (b.contradictions || []).filter(function (c) { return isRecord(c.source_a) || isRecord(c.source_b); });
             var counts = [];
-            if (claims.length) counts.push(claims.length + " claim" + (claims.length > 1 ? "s" : "") + " checked against it");
             if (sigs.length) counts.push(sigs.length + " signal" + (sigs.length > 1 ? "s" : ""));
-            if (qs.length) counts.push(qs.length + " founder question" + (qs.length > 1 ? "s" : ""));
-            if (counts.length) row("Cited from the record", null, counts.join(", ") + ". Marked Crustdata in the memo below.");
+            if (cons.length) counts.push(cons.length + " contradiction" + (cons.length > 1 ? "s" : ""));
+            if (counts.length) row("Cited from the record", null, counts.join(", ") + ": " + sigs.concat(cons).map(function (x) { return x.signal || x.claim_b; }).join("; "));
             diffEl.appendChild(rows);
         }
 
-        // --- Memo (same layout as /speedrun) -------------------------------------------
+        // --- Brief ---------------------------------------------------------------------
         function renderMemo(data) {
             memoEl.textContent = "";
-            var intel = data.intelligence;
+            var intel = data.intelligence, strat = intel.sales_strategy || {};
             var cites = [];
             function fn(url) {
                 if (!url || !(/^https?:\/\//i.test(url) || isRecord(url))) return null;
@@ -425,67 +418,72 @@ if y &lt;= -10:
                 if (i === -1) { cites.push(url); i = cites.length - 1; }
                 return el("sup", { class: "fn" }, [el("a", { href: "#src-" + (i + 1), title: isRecord(url) ? "Crustdata company record" : url, text: String(i + 1) })]);
             }
-            var checked = data.sources_checked || {}, unrelated = intel.unrelated_sources || [];
+            var checked = data.sources_checked || {}, ignored = intel.ignored_sources || [];
             var keys = sourceKeys(checked);
-            var usable = keys.filter(function (k) { return checked[k] && unrelated.indexOf(k) === -1; }).length;
+            var usable = keys.filter(function (k) { return checked[k] && ignored.indexOf(k) === -1; }).length;
             var facts = el("dl", { class: "facts" });
-            [["Sells to", intel.who_they_sell_to], ["Stage", intel.stage],
+            [["Industry", intel.industry], ["Stage", intel.stage],
+             ["Fit", Math.round((strat.relevance_score || 0) * 100) + "% for " + (data.seller_domain || "the seller")],
              ["Evidence", evidenceWord(intel.overall_confidence || 0) + ", " + usable + " of " + keys.length + " sources usable"],
              ["As of", (intel.data_freshness || "").replace(/^Data is current as of /, "")]].forEach(function (f) {
                 facts.appendChild(el("dt", { text: f[0] })); facts.appendChild(el("dd", { text: f[1] || "Not found" }));
             });
             memoEl.appendChild(el("div", { class: "memo-top" }, [
-                el("div", { class: "kicker", text: "Candidate memo · " + intel.domain + " · " + (side === "with" ? "with Crustdata" : "without Crustdata") }),
+                el("div", { class: "kicker", text: "Account brief · " + intel.domain + " · " + (side === "with" ? "with Crustdata" : "without Crustdata") }),
                 el("h2", { text: intel.company_name }), el("p", { class: "what", text: intel.what_they_do }), facts
             ]));
-            if (intel.bottom_line) memoEl.appendChild(sec("Bottom line", null, el("p", { class: "bottom-line", text: intel.bottom_line })));
 
-            var claims = (intel.claims_checked || []).slice().sort(function (x, y) { return (ORDER[x.verdict] || 9) - (ORDER[y.verdict] || 9); });
-            if (claims.length) {
-                var ul = el("ul", { class: "claims" });
-                claims.forEach(function (c) {
-                    var cd = isRecord(c.evidence_url);
-                    ul.appendChild(el("li", { class: cd ? "cd" : "" }, [mark(c.verdict), el("div", {}, [
-                        el("div", { class: "says" }, [el("q", { text: c.claim }), fn(c.claim_url)]),
-                        el("div", { class: "ev" }, [c.evidence, fn(c.evidence_url), tag(cd)])
-                    ])]));
+            if (strat.recommended_angle) {
+                var plan = el("dl", { class: "facts" });
+                [["Why", strat.relevance_reasoning], ["Timing", strat.timing_assessment], ["Buyer", strat.decision_maker_profile],
+                 ["Avoid", (strat.avoid_topics || []).join("; ")]].forEach(function (f) {
+                    if (!f[1]) return;
+                    plan.appendChild(el("dt", { text: f[0] })); plan.appendChild(el("dd", { text: f[1] }));
                 });
-                memoEl.appendChild(sec("What they say vs. what's true", "Their own claims, checked against independent sources.", ul));
+                memoEl.appendChild(sec("The angle", "How to pitch " + (data.seller_domain || "the seller") + " here.",
+                    el("div", {}, [el("p", { class: "bottom-line", text: strat.recommended_angle }), plan])));
             }
+
             var signals = intel.signals || [];
             if (signals.length) {
                 var ol = el("ul", { class: "moves" });
                 signals.forEach(function (s) {
                     var cd = isRecord(s.source_url);
-                    ol.appendChild(el("li", { class: cd ? "cd" : "" }, [el("div", {}, [s.signal, fn(s.source_url), tag(cd)]), el("div", { class: "why", text: s.why_it_matters })]));
+                    ol.appendChild(el("li", { class: cd ? "cd" : "" }, [el("div", {}, [s.signal, fn(s.source_url), tag(cd)]), el("div", { class: "why", text: s.implication })]));
                 });
-                memoEl.appendChild(sec("What's moving", "Recent changes, and what they mean if you join.", ol));
+                memoEl.appendChild(sec("What's moving", "Recent changes, and what they mean for the pitch.", ol));
             }
-            var gaps = intel.evidence_gaps || [];
-            var qs = intel.questions_for_founder || [];
-            if (gaps.length || qs.length) {
-                var two = el("div", { class: "two" });
-                if (gaps.length) {
-                    var g = el("ul", { class: "gaps" });
-                    gaps.forEach(function (x) { g.appendChild(el("li", { text: x })); });
-                    two.appendChild(el("div", {}, [el("h4", { text: "Not public" }), g]));
-                }
-                if (qs.length) {
-                    var a = el("ol", { class: "asks" });
-                    qs.forEach(function (q) {
-                        var cd = isRecord(q.source_url) || FROM_RECORD_RE.test(q.based_on + " " + q.question);
-                        a.appendChild(el("li", { class: cd ? "cd" : "" }, [q.question, tag(cd), q.based_on ? el("span", { class: "why", text: "Because: " + q.based_on }) : null]));
-                    });
-                    two.appendChild(el("div", {}, [el("h4", { text: "So ask the founder" }), a]));
-                }
-                memoEl.appendChild(sec("Before the call", null, two));
+
+            var cons = intel.contradictions || [];
+            var body;
+            if (cons.length) {
+                body = el("ul", { class: "contra" });
+                cons.forEach(function (c) {
+                    var cd = isRecord(c.source_a) || isRecord(c.source_b);
+                    body.appendChild(el("li", { class: cd ? "cd" : "" }, [
+                        el("div", { class: "claim" }, [el("q", { text: c.claim_a }), fn(c.source_a)]),
+                        el("div", { class: "vs", text: "But" }),
+                        el("div", { class: "claim" }, [c.claim_b, fn(c.source_b), tag(cd)]),
+                        el("div", { class: "impl", text: c.sales_implication })
+                    ]));
+                });
+            } else {
+                body = el("p", { class: "none", text: "None survived the checks. Clarity reports a contradiction only when evidence points the other way." });
             }
+            memoEl.appendChild(sec("Where the story doesn't hold", "Their claims against independent sources.", body));
+
             var hiring = intel.hiring_signals || [];
             if (hiring.length) {
                 var hl = el("ul", { class: "hiring" });
-                hiring.forEach(function (h, i) { hl.appendChild(el("li", { class: i === 0 && /\(Crustdata\)|Crustdata tracks/.test(h) ? "cd" : "" }, [h, tag(i === 0 && /\(Crustdata\)|Crustdata tracks/.test(h))])); });
-                memoEl.appendChild(sec("Hiring", "The first line is written by code.", hl));
+                hiring.forEach(function (h) { hl.appendChild(el("li", { class: fromRecord(h) ? "cd" : "" }, [h, tag(fromRecord(h))])); });
+                memoEl.appendChild(sec("Hiring", "Lines marked Crustdata are written by code.", hl));
             }
+
+            if (data.suggested_email) {
+                memoEl.appendChild(sec("First email", "Written from the brief above, for " + (data.seller_domain || "the seller") + ".",
+                    el("div", { class: "letter" }, [el("div", { class: "note", text: data.suggested_email })])));
+            }
+
             var srcList = el("ol");
             cites.forEach(function (u, i) {
                 var rec = u.match(RECORD_RE);
@@ -499,8 +497,8 @@ if y &lt;= -10:
             });
             var cov = el("div", { class: "coverage" }, ["Checked: "]);
             keys.forEach(function (k) {
-                var ok = checked[k], off = ok && unrelated.indexOf(k) !== -1;
-                cov.appendChild(el("span", { class: off ? "off" : ok ? "ok" : "no", text: SOURCE_LABELS[k] + (off ? " (other company)" : "") }));
+                var ok = checked[k], off = ok && ignored.indexOf(k) !== -1;
+                cov.appendChild(el("span", { class: off ? "off" : ok ? "ok" : "no", text: SOURCE_LABELS[k] + (off ? " (not this company's live board)" : "") }));
             });
             memoEl.appendChild(el("section", { class: "sec sources" }, [el("div", { class: "rail", text: "Sources" }), el("div", {}, [cites.length ? srcList : null, cov])]));
             memoEl.style.display = "block";
@@ -520,7 +518,7 @@ if y &lt;= -10:
             Promise.all(["without", "with"].map(function (s) {
                 return fetch("/static/crustdata/memos/" + encodeURIComponent(domain) + "." + s + ".json").then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
             })).then(function (res) { pairs[domain] = { without: res[0], "with": res[1] }; if (current === domain) show(); })
-              .catch(function () { statusEl.textContent = "Could not load that memo."; statusEl.className = "status error"; });
+              .catch(function () { statusEl.textContent = "Could not load that brief."; statusEl.className = "status error"; });
         }
         document.getElementById("toggle").addEventListener("click", function (e) {
             var b = e.target.closest("button"); if (!b) return; side = b.dataset.side; show();

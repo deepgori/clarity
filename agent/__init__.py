@@ -231,7 +231,7 @@ def _scrub_banned_phrases(text: str) -> str:
         text = re.sub(pattern, '', text, flags=re.IGNORECASE)
 
     # Clean up em dashes
-    text = text.replace('\u2014', ',')  # em dash to comma
+    text = re.sub(r'\s*\u2014\s*', ', ', text)  # em dash to comma, keeping a space after it
     text = text.replace('\u2013', '-')  # en dash to hyphen
 
     return text.strip()

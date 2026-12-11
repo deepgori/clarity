@@ -31,7 +31,9 @@ from synthesis.engine import (
     _usable,
 )
 from costs import cost_tracker
-from sources.crustdata import hiring_status_line, configured as crustdata_configured
+from sources.crustdata import (  # noqa: F401  (board helpers are re-exported for tests)
+    hiring_status_line, board_listing_count, board_wrong_company, configured as crustdata_configured,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -454,22 +456,6 @@ _SOURCE_HOSTS = {
     "community": "news.ycombinator.com",
     "reviews": "google.com",
 }
-
-
-_TOTAL_RE = re.compile(r"Total open positions: (\d+)")
-
-
-def board_listing_count(jobs_result) -> int | None:
-    """Listings on the job board Clarity found, or None when it found none."""
-    if not _usable(jobs_result):
-        return None
-    m = _TOTAL_RE.search(jobs_result.content or "")
-    return int(m.group(1)) if m else None
-
-
-def board_wrong_company(listings: int | None, facts: dict | None) -> bool:
-    tracked = (facts or {}).get("openings_count") or 0
-    return listings is not None and listings <= 2 and tracked >= 10
 
 
 def apply_candidate_gates(
