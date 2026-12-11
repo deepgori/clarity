@@ -3,1408 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clarity - Company Intelligence for AI Agents</title>
-    <meta name="description" content="Real-time company research with contradiction detection. Intelligence that AI sales agents can actually use.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Clarity · company research for AI sales agents</title>
+    <meta name="description" content="Real-time company research with contradiction detection. Account briefs that AI sales agents can act on, each point tied to a source.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/clarity.css">
     <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #06060b;
-            --surface: rgba(255, 255, 255, 0.025);
-            --surface-hover: rgba(255, 255, 255, 0.045);
-            --border: rgba(255, 255, 255, 0.06);
-            --border-accent: rgba(99, 102, 241, 0.3);
-            --text: #e4e4eb;
-            --text-secondary: #7a7a8e;
-            --text-muted: #4a4a5e;
-            --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.15);
-            --green: #22c55e;
-            --amber: #f59e0b;
-            --red: #ef4444;
-            --radius: 14px;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Animated gradient background */
-        .bg-glow {
-            position: fixed;
-            top: -40%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            height: 600px;
-            background: radial-gradient(ellipse, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 40%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-            animation: pulse-glow 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulse-glow {
-            0% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-            100% { opacity: 1; transform: translateX(-50%) scale(1.15); }
-        }
-
-        /* Nav */
-        nav {
-            position: relative;
-            z-index: 10;
-            padding: 20px 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(12px);
-            background: rgba(6, 6, 11, 0.6);
-        }
-
-        .logo {
-            font-size: 21px;
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: -0.7px;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-        }
-
-        .logo .dot {
-            color: var(--accent);
-            font-size: 28px;
-            line-height: 1;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-            padding: 7px 14px;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: var(--surface-hover);
-        }
-
-        .nav-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 5px 10px;
-            background: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(34, 197, 94, 0.15);
-            border-radius: 20px;
-            font-size: 11px;
-            color: var(--green);
-            font-weight: 500;
-        }
-
-        .nav-badge .pulse-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--green);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        /* Hero */
-        .hero {
-            position: relative;
-            z-index: 1;
-            max-width: 720px;
-            margin: 80px auto 0;
-            text-align: center;
-            padding: 0 24px;
-        }
-
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px 6px 8px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 100px;
-            font-size: 12px;
-            color: var(--text-secondary);
-            font-weight: 500;
-            margin-bottom: 24px;
-        }
-
-        .hero-eyebrow .icon {
-            width: 20px;
-            height: 20px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            font-weight: 800;
-            line-height: 1.08;
-            letter-spacing: -1.5px;
-            margin-bottom: 20px;
-            background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 50%, #6366f1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
-        /* Input area */
-        .input-area {
-            position: relative;
-            z-index: 1;
-            max-width: 580px;
-            margin: 48px auto 64px;
-            padding: 0 24px;
-        }
-
-        .input-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            transition: border-color 0.3s;
-        }
-
-        .input-card:focus-within {
-            border-color: var(--border-accent);
-        }
-
-        .input-card .row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        .input-card .row:last-child {
-            margin-bottom: 0;
-        }
-
-        .input-card input {
-            flex: 1;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 10px;
-            color: #fff;
-            font-size: 14px;
-            font-family: inherit;
-            font-weight: 400;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        .input-card input:focus {
-            border-color: rgba(99, 102, 241, 0.4);
-            background: rgba(99, 102, 241, 0.04);
-        }
-
-        .input-card input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .input-card .label {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            padding-left: 4px;
-        }
-
-        .btn-go {
-            padding: 12px 28px;
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-go::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .btn-go:hover::before { opacity: 1; }
-        .btn-go:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35); }
-        .btn-go:active { transform: translateY(0); }
-        .btn-go:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        .btn-go.loading { color: transparent; }
-        .btn-go.loading::after {
-            content: '';
-            position: absolute;
-            width: 18px; height: 18px;
-            top: 50%; left: 50%;
-            margin: -9px 0 0 -9px;
-            border: 2px solid rgba(255,255,255,0.25);
-            border-top-color: #fff;
-            border-radius: 50%;
-            animation: spin 0.6s linear infinite;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* Status */
-        .status-msg {
-            text-align: center;
-            font-size: 14px;
-            color: var(--text-secondary);
-            padding: 16px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .status-msg.error { color: var(--red); }
-
-        .status-msg .loading-dots::after {
-            content: '';
-            animation: dots 1.5s steps(3) infinite;
-        }
-
-        @keyframes dots {
-            0% { content: ''; }
-            33% { content: '.'; }
-            66% { content: '..'; }
-            100% { content: '...'; }
-        }
-
-        /* Progress Tracker */
-        .progress-tracker {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 24px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .progress-tracker .timer {
-            text-align: center;
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .progress-step {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 8px 0;
-            font-size: 13px;
-            color: var(--text-secondary);
-            opacity: 0.4;
-            transition: opacity 0.3s ease, color 0.3s ease;
-        }
-
-        .progress-step.active {
-            opacity: 1;
-            color: var(--text-primary);
-        }
-
-        .progress-step.done {
-            opacity: 0.7;
-            color: var(--green);
-        }
-
-        .progress-step .step-icon {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            flex-shrink: 0;
-        }
-
-        .progress-step .step-icon .spinner-sm {
-            width: 14px;
-            height: 14px;
-            border: 2px solid rgba(139, 92, 246, 0.2);
-            border-top: 2px solid var(--accent);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .progress-step .step-label {
-            flex: 1;
-        }
-
-        .progress-step .step-time {
-            font-size: 11px;
-            color: var(--text-secondary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .progress-bar-track {
-            width: 100%;
-            height: 3px;
-            background: var(--border);
-            border-radius: 2px;
-            margin-top: 16px;
-            overflow: hidden;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
-            border-radius: 2px;
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        /* Results */
-        .results {
-            max-width: 940px;
-            margin: 0 auto;
-            padding: 0 24px 100px;
-            display: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .results.visible {
-            display: block;
-            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Company header */
-        .company-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            padding: 28px;
-            background: linear-gradient(135deg, var(--surface) 0%, rgba(99, 102, 241, 0.03) 100%);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            margin-bottom: 16px;
-        }
-
-        .company-header .name {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .company-header .desc {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-top: 6px;
-            line-height: 1.5;
-            max-width: 500px;
-        }
-
-        .company-header .meta {
-            text-align: right;
-            flex-shrink: 0;
-            margin-left: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 6px;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 4px 10px;
-            background: rgba(99, 102, 241, 0.1);
-            color: #a5b4fc;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-        }
-
-        .time-tag {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        /* Relevance banner */
-        .relevance-banner {
-            padding: 18px 22px;
-            border-radius: var(--radius);
-            margin-bottom: 16px;
-            display: none;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .relevance-banner .score-ring {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 800;
-            flex-shrink: 0;
-            letter-spacing: -0.5px;
-        }
-
-        .relevance-banner .reasoning {
-            font-size: 14px;
-            line-height: 1.6;
-            color: var(--text);
-        }
-
-        .relevance-banner.high {
-            background: rgba(34, 197, 94, 0.04);
-            border: 1px solid rgba(34, 197, 94, 0.15);
-        }
-        .relevance-banner.high .score-ring { background: rgba(34, 197, 94, 0.1); color: var(--green); }
-
-        .relevance-banner.mid {
-            background: rgba(245, 158, 11, 0.04);
-            border: 1px solid rgba(245, 158, 11, 0.15);
-        }
-        .relevance-banner.mid .score-ring { background: rgba(245, 158, 11, 0.1); color: var(--amber); }
-
-        .relevance-banner.low {
-            background: rgba(239, 68, 68, 0.04);
-            border: 1px solid rgba(239, 68, 68, 0.15);
-        }
-        .relevance-banner.low .score-ring { background: rgba(239, 68, 68, 0.1); color: var(--red); }
-
-        /* Intel grid */
-        .intel-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .intel-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 22px;
-            transition: border-color 0.2s;
-        }
-
-        .intel-card:hover {
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .intel-card.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .intel-card h3 {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--accent);
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .intel-card h3::before {
-            content: '';
-            width: 3px;
-            height: 12px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-
-        .intel-card p {
-            font-size: 13.5px;
-            line-height: 1.65;
-            color: #b0b0c0;
-        }
-
-        .intel-card ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .intel-card li {
-            font-size: 13.5px;
-            line-height: 1.5;
-            color: #b0b0c0;
-            padding: 8px 0 8px 16px;
-            position: relative;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        .intel-card li:last-child { border-bottom: none; }
-
-        .intel-card li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 15px;
-            width: 5px;
-            height: 5px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-
-        .signal-implication {
-            display: block;
-            font-size: 12px;
-            color: #818cf8;
-            margin-top: 3px;
-            font-weight: 500;
-        }
-
-        /* Contradictions */
-        .contradiction {
-            background: rgba(245, 158, 11, 0.03);
-            border: 1px solid rgba(245, 158, 11, 0.1);
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 10px;
-        }
-
-        .contradiction:last-child { margin-bottom: 0; }
-
-        .contradiction .label {
-            font-size: 10px;
-            font-weight: 800;
-            color: var(--amber);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .contradiction .label::before {
-            content: '\26A0';
-            font-size: 12px;
-        }
-
-        .contradiction p {
-            font-size: 13px;
-            line-height: 1.55;
-            color: #c0c0cc;
-            margin-bottom: 4px;
-        }
-
-        /* Tech tags */
-        .tech-tag {
-            display: inline-block;
-            padding: 5px 10px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 6px;
-            font-size: 12px;
-            color: #999;
-            margin: 3px 4px 3px 0;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .tech-tag:hover {
-            background: rgba(99, 102, 241, 0.08);
-            border-color: rgba(99, 102, 241, 0.2);
-            color: #a5b4fc;
-        }
-
-        /* Confidence bar */
-        .confidence-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .confidence-bar {
-            flex: 1;
-            height: 5px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
-        .confidence-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), #818cf8);
-            border-radius: 3px;
-            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .confidence-label {
-            font-size: 13px;
-            color: var(--text-secondary);
-            flex-shrink: 0;
-            font-weight: 600;
-        }
-
-        /* Email section */
-        .email-section {
-            margin-top: 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 24px;
-            display: none;
-        }
-
-        .email-section.visible { display: block; }
-
-        .email-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .email-header h3 {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .email-header h3::before {
-            content: '';
-            width: 3px;
-            height: 12px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-
-        .btn-copy {
-            padding: 6px 14px;
-            background: rgba(99, 102, 241, 0.08);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-radius: 8px;
-            color: #a5b4fc;
-            font-size: 12px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-copy:hover { background: rgba(99, 102, 241, 0.15); }
-        .btn-copy.copied { background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.2); color: var(--green); }
-
-        .email-body {
-            font-size: 13.5px;
-            line-height: 1.75;
-            color: #b0b0c0;
-            white-space: pre-wrap;
-            padding: 16px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        /* Feedback */
-        .feedback-section {
-            margin-top: 16px;
-            padding: 24px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            display: none;
-            text-align: center;
-        }
-
-        .feedback-section.visible { display: block; }
-
-        .feedback-section p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 14px;
-            font-weight: 500;
-        }
-
-        .feedback-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .feedback-btn {
-            padding: 10px 24px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.03);
-            color: var(--text-secondary);
-            font-size: 14px;
-            font-weight: 500;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.25s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .feedback-btn:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.15);
-            color: #fff;
-            transform: translateY(-1px);
-        }
-
-        .feedback-btn.selected-up {
-            background: rgba(34, 197, 94, 0.1);
-            border-color: rgba(34, 197, 94, 0.25);
-            color: var(--green);
-        }
-
-        .feedback-btn.selected-down {
-            background: rgba(239, 68, 68, 0.1);
-            border-color: rgba(239, 68, 68, 0.25);
-            color: var(--red);
-        }
-
-        .feedback-thanks {
-            display: none;
-            font-size: 14px;
-            color: var(--green);
-            font-weight: 500;
-        }
-
-        /* Features row */
-        .features {
-            position: relative;
-            z-index: 1;
-            max-width: 760px;
-            margin: 0 auto 80px;
-            padding: 0 24px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .feature {
-            text-align: center;
-            padding: 20px 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: border-color 0.2s;
-        }
-
-        .feature:hover {
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .feature .icon {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .feature h3 {
-            font-size: 13px;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .feature p {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Footer */
-        footer {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 24px;
-            border-top: 1px solid var(--border);
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #fff;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 34px; }
-            .intel-grid { grid-template-columns: 1fr; }
-            .features { grid-template-columns: 1fr; }
-            .input-card .row { flex-direction: column; }
-            .company-header { flex-direction: column; }
-            .company-header .meta { text-align: left; margin: 12px 0 0 0; align-items: flex-start; }
-            nav { padding: 16px 20px; }
-        }
+        .live { font-family: var(--mono); font-size: 12px; color: var(--verified); }
+        .live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
+        .check .field { margin-bottom: 18px; }
+        .check .field:last-of-type { margin-bottom: 0; }
+        .check input { width: 100%; }
+        .check .row input { flex: 1; }
+        .check label span { color: var(--ink-3); font-weight: 400; }
+        .progress { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-top: 18px; min-height: 18px; }
+        .progress b { color: var(--accent); font-weight: 500; margin-right: 10px; }
+        .letter { padding-right: 92px; }
+        .letter button { position: absolute; top: 14px; right: 14px; }
+        .fb { display: flex; gap: 12px; align-items: center; font-family: var(--sans); font-size: 14px; color: var(--ink-2); }
+        .fb button { font: inherit; font-size: 13.5px; color: var(--ink-2); background: none; border: 1px solid var(--rule); border-radius: 2px; padding: 6px 12px; cursor: pointer; }
+        .fb button:hover { color: var(--ink); border-color: var(--ink-3); }
+        .how { list-style: none; counter-reset: h; }
+        .how li { counter-increment: h; padding: 12px 0 12px 34px; border-top: 1px solid var(--rule); position: relative; font-size: 17px; color: var(--ink-2); }
+        .how li:first-child { border-top: none; padding-top: 2px; }
+        .how li::before { content: "0" counter(h); position: absolute; left: 0; font-family: var(--mono); font-size: 12.5px; color: var(--accent); top: 15px; }
+        .how li:first-child::before { top: 5px; }
+        .how b { color: var(--ink); font-weight: 600; }
+        footer .badge { display: inline-block; margin-bottom: 10px; }
     </style>
 </head>
 <body>
-    <div class="bg-glow"></div>
+    <div class="wrap">
+        <header class="masthead">
+            <a class="wordmark" href="/">Clarity</a>
+            <nav><span class="live">Live</span><a href="/crustdata">Crustdata demo</a><a href="/docs" target="_blank" rel="noopener">API docs</a><a href="https://github.com/deepgori/clarity" target="_blank" rel="noopener">GitHub</a></nav>
+        </header>
 
-    <nav>
-        <div class="logo">clarity<span class="dot">.</span></div>
-        <div class="nav-links">
-            <div class="nav-badge"><span class="pulse-dot"></span> Live</div>
-            <a href="/docs" target="_blank">API Docs</a>
-            <a href="https://github.com/deepgori/clarity" target="_blank">GitHub</a>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <div class="hero-eyebrow">
-            <span class="icon">&#9889;</span>
-            Real-time company intelligence API
-        </div>
-        <h1>Research any company<br>in seconds, not hours</h1>
-        <p>Clarity scrapes websites, news, and GitHub in parallel, detects contradictions between sources, and returns structured intelligence that AI sales agents can act on.</p>
-    </section>
-
-    <section class="input-area">
-        <div class="input-card">
-            <div class="label">Target company</div>
-            <div class="row">
-                <input type="text" id="domain-input" placeholder="e.g. datadog.com or Stripe">
-                <button class="btn-go" id="analyze-btn" onclick="runAnalysis()">Analyze</button>
+        <section class="hero">
+            <div class="kicker">Company research API for AI sales agents</div>
+            <h1>Research any company, <em>in seconds</em>.</h1>
+            <div class="cols">
+                <p>Give Clarity a target company and your own domain. It reads the company's <b>website, news, GitHub, job boards, Hacker News, reviews</b> and a <b>Crustdata company record</b> in parallel, and returns an account brief your agent can act on.</p>
+                <p>The brief shows <b>what's moving</b>, <b>where the company's claims don't hold up</b>, <b>an angle and timing</b>, and <b>a first email</b>. A contradiction is reported only when evidence points the other way, and hiring status is decided in code.</p>
             </div>
-            <div class="label" style="margin-top: 12px;">Your company</div>
-            <div class="row">
-                <input type="text" id="seller-input" placeholder="e.g. sentry.io">
+        </section>
+
+        <section class="sec">
+            <div class="rail">Run a brief<small>Takes about 20 to 30 seconds.</small></div>
+            <form class="check" id="form" autocomplete="off">
+                <div class="field">
+                    <label for="domain-input">Target company</label>
+                    <input type="text" id="domain-input" placeholder="e.g. datadog.com or Stripe" required>
+                </div>
+                <div class="field">
+                    <label for="seller-input">Your company</label>
+                    <input type="text" id="seller-input" placeholder="e.g. sentry.io" required>
+                </div>
+                <div class="field">
+                    <label for="context-input">Context <span>(optional)</span></label>
+                    <div class="row">
+                        <input type="text" id="context-input" placeholder="What you're selling or the angle you want to take">
+                        <button type="submit" id="analyze-btn">Analyze</button>
+                    </div>
+                </div>
+                <div class="progress" id="progress" aria-live="polite"></div>
+                <div class="status" id="status" role="alert"></div>
+            </form>
+        </section>
+
+        <section class="sec" id="how">
+            <div class="rail">How it works<small>Every point in the brief cites where it came from.</small></div>
+            <ol class="how">
+                <li><b>Fetch.</b> Seven sources in parallel. Search-based sources are checked for name collisions, and a job board that can't be the company's live board is dropped.</li>
+                <li><b>Synthesize.</b> One pass across all sources, so a website claim can be checked against reviews, hiring and the company record.</li>
+                <li><b>Gate in code.</b> Contradictions copied from examples, claims from missing data, and "not hiring" read off an empty board are removed after the model runs.</li>
+                <li><b>Write.</b> A short first email built from the brief, with no generic openers.</li>
+            </ol>
+        </section>
+
+        <div id="memo-sec"><div id="memo"></div></div>
+
+        <section class="sec" id="feedback" style="display:none">
+            <div class="rail">Useful?</div>
+            <div class="fb" id="fb">
+                <button type="button" data-rating="up">Useful</button>
+                <button type="button" data-rating="down">Not useful</button>
             </div>
-            <div class="label" style="margin-top: 12px;">Context <span style="color: var(--text-muted); font-weight: 400;">(optional)</span></div>
-            <div class="row">
-                <input type="text" id="context-input" placeholder="What you're selling or the angle you want to take">
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="features" id="features">
-        <div class="feature">
-            <div class="icon">&#128269;</div>
-            <h3>Multi-source research</h3>
-            <p>Website, news, GitHub scraped in parallel</p>
-        </div>
-        <div class="feature">
-            <div class="icon">&#9888;&#65039;</div>
-            <h3>Contradiction detection</h3>
-            <p>Catches mismatches between what companies say and do</p>
-        </div>
-        <div class="feature">
-            <div class="icon">&#128236;</div>
-            <h3>Outreach generation</h3>
-            <p>Intelligence-driven emails that reference real signals</p>
-        </div>
-    </section>
-
-    <div id="status" class="status-msg" style="display:none;"></div>
-
-    <div id="progress-tracker" class="progress-tracker" style="display:none;">
-        <div class="timer" id="progress-timer">0.0s</div>
-        <div class="progress-step" id="step-website">
-            <div class="step-icon" id="icon-website"></div>
-            <div class="step-label">Scraping target website + seller site</div>
-            <div class="step-time" id="time-website"></div>
-        </div>
-        <div class="progress-step" id="step-news">
-            <div class="step-icon" id="icon-news"></div>
-            <div class="step-label">Searching Google News for recent coverage</div>
-            <div class="step-time" id="time-news"></div>
-        </div>
-        <div class="progress-step" id="step-github">
-            <div class="step-icon" id="icon-github"></div>
-            <div class="step-label">Scanning GitHub for open-source activity</div>
-            <div class="step-time" id="time-github"></div>
-        </div>
-        <div class="progress-step" id="step-careers">
-            <div class="step-icon" id="icon-careers"></div>
-            <div class="step-label">Extracting careers and hiring patterns</div>
-            <div class="step-time" id="time-careers"></div>
-        </div>
-        <div class="progress-step" id="step-synthesis">
-            <div class="step-icon" id="icon-synthesis"></div>
-            <div class="step-label">AI synthesis with contradiction detection</div>
-            <div class="step-time" id="time-synthesis"></div>
-        </div>
-        <div class="progress-step" id="step-email">
-            <div class="step-icon" id="icon-email"></div>
-            <div class="step-label">Generating intelligence-driven outreach</div>
-            <div class="step-time" id="time-email"></div>
-        </div>
-        <div class="progress-bar-track">
-            <div class="progress-bar-fill" id="progress-bar"></div>
-        </div>
+        <footer>
+            <span>
+                <a class="badge" href="https://orynth.dev/projects/clarity-4412" target="_blank" rel="noopener"><img src="https://orynth.dev/api/badge/clarity-4412?theme=dark&style=default" alt="Featured on Orynth" width="200" height="62"></a><br>
+                Built by <a href="https://github.com/deepgori" target="_blank" rel="noopener">Deep Gori</a>. <a href="/crustdata">See it with a Crustdata record</a>.
+            </span>
+            <span>Briefs are generated from public sources and may be incomplete.</span>
+        </footer>
     </div>
 
-    <section class="results" id="results">
-        <div class="company-header" id="company-header"></div>
-        <div id="relevance-banner" class="relevance-banner"></div>
-        <div class="intel-grid" id="intel-grid"></div>
-        <div class="email-section" id="email-section">
-            <div class="email-header">
-                <h3>Suggested Outreach</h3>
-                <button class="btn-copy" id="copy-btn" onclick="copyEmail()">Copy</button>
-            </div>
-            <div class="email-body" id="email-body"></div>
-        </div>
-        <div class="feedback-section" id="feedback-section">
-            <p>Was this analysis useful?</p>
-            <div class="feedback-buttons" id="feedback-buttons">
-                <button class="feedback-btn" onclick="sendFeedback('up')">&#128077; Useful</button>
-                <button class="feedback-btn" onclick="sendFeedback('down')">&#128078; Not useful</button>
-            </div>
-            <div class="feedback-thanks" id="feedback-thanks">Thanks for your feedback!</div>
-        </div>
-    </section>
-
-    <footer>
-        <a href="https://orynth.dev/projects/clarity-4412" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:12px;">
-            <img src="https://orynth.dev/api/badge/clarity-4412?theme=dark&style=default" alt="Featured on Orynth" width="260" height="80" />
-        </a>
-        <br>
-        Built by <a href="https://github.com/deepgori" target="_blank">Deep Gori</a>
-    </footer>
-
+    <script src="/static/brief.js"></script>
     <script>
-        const domainInput = document.getElementById('domain-input');
-        const sellerInput = document.getElementById('seller-input');
-        const contextInput = document.getElementById('context-input');
-        const analyzeBtn = document.getElementById('analyze-btn');
-        const statusEl = document.getElementById('status');
-        const resultsEl = document.getElementById('results');
-        const featuresEl = document.getElementById('features');
+    (function () {
+        var form = document.getElementById("form"), btn = document.getElementById("analyze-btn");
+        var domainInput = document.getElementById("domain-input"), sellerInput = document.getElementById("seller-input"),
+            contextInput = document.getElementById("context-input");
+        var progressEl = document.getElementById("progress"), statusEl = document.getElementById("status");
+        var memoEl = document.getElementById("memo"), howEl = document.getElementById("how"), fbSec = document.getElementById("feedback");
+        var lastDomain = "", timer = null;
 
-        [domainInput, sellerInput, contextInput].forEach(el => {
-            el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') runAnalysis();
-            });
+        // Calibrated to typical backend timings
+        var STEPS = [
+            [0, "Reading the website and your site"],
+            [2500, "Searching news, GitHub, job boards, Hacker News and reviews"],
+            [6000, "Pulling the Crustdata company record"],
+            [9000, "Extracting careers data"],
+            [11000, "Synthesizing and checking for contradictions"],
+            [21000, "Writing the first email"]
+        ];
+
+        function startProgress() {
+            var t0 = Date.now();
+            function tick() {
+                var ms = Date.now() - t0, label = STEPS[0][1];
+                STEPS.forEach(function (s) { if (ms >= s[0]) label = s[1]; });
+                progressEl.textContent = "";
+                progressEl.appendChild(ClarityBrief.el("b", { text: (ms / 1000).toFixed(1) + "s" }));
+                progressEl.appendChild(document.createTextNode(label + "…"));
+            }
+            tick();
+            timer = setInterval(tick, 100);
+        }
+        function stopProgress() { clearInterval(timer); timer = null; progressEl.textContent = ""; }
+        function fail(msg) { statusEl.textContent = msg; statusEl.className = "status error"; }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var domain = domainInput.value.trim(), seller = sellerInput.value.trim(), context = contextInput.value.trim();
+            if (!domain) return domainInput.focus();
+            if (!seller) return sellerInput.focus();
+            btn.disabled = true;
+            statusEl.textContent = ""; statusEl.className = "status";
+            memoEl.style.display = "none"; fbSec.style.display = "none";
+            startProgress();
+            var body = { domain: domain, seller_domain: seller };
+            if (context) body.context = context;
+            fetch(window.location.origin + "/api/company", {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+            }).then(function (r) {
+                if (r.status === 429) throw new Error("Rate limit reached. Please wait a minute and try again.");
+                return r.json();
+            }).then(function (data) {
+                if (!data.success) throw new Error(data.error || "Analysis failed.");
+                data.seller_domain = data.seller_domain || seller.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+                ClarityBrief.render(memoEl, data, { label: "for " + data.seller_domain });
+                addCopyButton();
+                howEl.style.display = "none";
+                lastDomain = data.intelligence.domain;
+                resetFeedback();
+                memoEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }).catch(function (err) {
+                if (err.name === "TypeError") fail("Could not reach the server. It may be starting up; wait 30 seconds and try again.");
+                else fail(err.message);
+            }).then(function () { stopProgress(); btn.disabled = false; });
         });
 
-        async function runAnalysis() {
-            const domain = domainInput.value.trim();
-            const sellerDomain = sellerInput.value.trim();
-            const context = contextInput.value.trim();
-
-            if (!domain) { domainInput.focus(); return; }
-            if (!sellerDomain) { sellerInput.focus(); return; }
-
-            analyzeBtn.disabled = true;
-            analyzeBtn.classList.add('loading');
-            resultsEl.classList.remove('visible');
-            featuresEl.style.display = 'none';
-            statusEl.style.display = 'none';
-
-            // Start the progress tracker
-            const progressTracker = document.getElementById('progress-tracker');
-            progressTracker.style.display = 'block';
-            startProgressTracker();
-
-            try {
-                const body = { domain, seller_domain: sellerDomain };
-                if (context) body.context = context;
-
-                // Construct the API URL explicitly to avoid browser URL parsing errors
-                const apiUrl = window.location.origin + '/api/company';
-
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(body),
+        function addCopyButton() {
+            var letter = memoEl.querySelector(".letter");
+            if (!letter) return;
+            var b = ClarityBrief.el("button", { type: "button", text: "Copy" });
+            b.addEventListener("click", function () {
+                navigator.clipboard.writeText(letter.querySelector(".note").textContent).then(function () {
+                    b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 2000);
                 });
-
-                const data = await response.json();
-
-                if (response.status === 429) {
-                    statusEl.className = 'status-msg error';
-                    statusEl.textContent = 'Rate limit reached. Please wait a minute and try again.';
-                    return;
-                }
-
-                if (!data.success) {
-                    statusEl.className = 'status-msg error';
-                    statusEl.textContent = data.error || 'Analysis failed';
-                    return;
-                }
-
-                statusEl.style.display = 'none';
-                stopProgressTracker();
-                document.getElementById('progress-tracker').style.display = 'none';
-                renderResults(data);
-                resultsEl.classList.add('visible');
-
-            } catch (err) {
-                stopProgressTracker();
-                document.getElementById('progress-tracker').style.display = 'none';
-                statusEl.style.display = 'block';
-                statusEl.className = 'status-msg error';
-                if (err.name === 'TypeError' && err.message.includes('pattern')) {
-                    statusEl.textContent = 'Connection error. Please refresh the page and try again.';
-                } else if (err.name === 'TypeError') {
-                    statusEl.textContent = 'Could not connect to the server. The service may be starting up. Please wait 30 seconds and try again.';
-                } else {
-                    statusEl.textContent = 'Error: ' + err.message;
-                }
-            } finally {
-                analyzeBtn.disabled = false;
-                analyzeBtn.classList.remove('loading');
-                stopProgressTracker();
-                document.getElementById('progress-tracker').style.display = 'none';
-            }
-        }
-
-        // Progress tracker - shows what the system is doing during the ~25s analysis
-        let _progressInterval = null;
-        let _progressStart = 0;
-        let _progressTimeouts = [];
-
-        const STEPS = ['website', 'news', 'github', 'careers', 'synthesis', 'email'];
-
-        // Calibrated to actual backend timings:
-        // 0-2s: website/news/github (parallel fetch)
-        // 2-4s: careers extraction
-        // 4-8s: sources finished
-        // 8-20s: synthesis + contradiction detection
-        // 20-25s: email generation
-        const PHASE_SCHEDULE = [
-            { step: 'website', action: 'active', at: 0 },
-            { step: 'news', action: 'active', at: 200 },
-            { step: 'github', action: 'active', at: 400 },
-            { step: 'news', action: 'done', at: 3000 },
-            { step: 'github', action: 'done', at: 4000 },
-            { step: 'website', action: 'done', at: 6000 },
-            { step: 'careers', action: 'active', at: 7000 },
-            { step: 'careers', action: 'done', at: 10000 },
-            { step: 'synthesis', action: 'active', at: 10500 },
-            { step: 'synthesis', action: 'done', at: 22000 },
-            { step: 'email', action: 'active', at: 22500 },
-        ];
-
-        const PROGRESS_TARGETS = [
-            { at: 0, pct: 5 },
-            { at: 3000, pct: 20 },
-            { at: 6000, pct: 35 },
-            { at: 10000, pct: 50 },
-            { at: 15000, pct: 65 },
-            { at: 20000, pct: 80 },
-            { at: 25000, pct: 90 },
-            { at: 30000, pct: 95 },
-        ];
-
-        function setStepState(stepId, state) {
-            const stepEl = document.getElementById('step-' + stepId);
-            const iconEl = document.getElementById('icon-' + stepId);
-            if (!stepEl || !iconEl) return;
-
-            stepEl.className = 'progress-step ' + state;
-
-            if (state === 'active') {
-                iconEl.innerHTML = '<div class="spinner-sm"></div>';
-            } else if (state === 'done') {
-                iconEl.innerHTML = '&#10003;';
-                const timeEl = document.getElementById('time-' + stepId);
-                if (timeEl) {
-                    const elapsed = ((Date.now() - _progressStart) / 1000).toFixed(1);
-                    timeEl.textContent = elapsed + 's';
-                }
-            } else {
-                iconEl.innerHTML = '';
-            }
-        }
-
-        function startProgressTracker() {
-            _progressStart = Date.now();
-
-            // Reset all steps
-            STEPS.forEach(s => setStepState(s, ''));
-            document.getElementById('progress-bar').style.width = '0%';
-            document.getElementById('progress-timer').textContent = '0.0s';
-
-            // Schedule phase transitions
-            _progressTimeouts = PHASE_SCHEDULE.map(phase =>
-                setTimeout(() => setStepState(phase.step, phase.action), phase.at)
-            );
-
-            // Schedule progress bar updates
-            PROGRESS_TARGETS.forEach(target => {
-                _progressTimeouts.push(
-                    setTimeout(() => {
-                        document.getElementById('progress-bar').style.width = target.pct + '%';
-                    }, target.at)
-                );
             });
-
-            // Update timer every 100ms
-            _progressInterval = setInterval(() => {
-                const elapsed = ((Date.now() - _progressStart) / 1000).toFixed(1);
-                document.getElementById('progress-timer').textContent = elapsed + 's';
-            }, 100);
+            letter.appendChild(b);
         }
 
-        function stopProgressTracker() {
-            if (_progressInterval) {
-                clearInterval(_progressInterval);
-                _progressInterval = null;
-            }
-            _progressTimeouts.forEach(t => clearTimeout(t));
-            _progressTimeouts = [];
-
-            // Mark all as done and fill bar
-            STEPS.forEach(s => setStepState(s, 'done'));
-            document.getElementById('progress-bar').style.width = '100%';
-        }
-
-        function renderResults(data) {
-            const intel = data.intelligence;
-            const strat = intel.sales_strategy;
-
-            // Company header
-            const header = document.getElementById('company-header');
-            header.innerHTML = `
-                <div>
-                    <div class="name">${intel.company_name}</div>
-                    <div class="desc">${intel.what_they_do}</div>
-                </div>
-                <div class="meta">
-                    <span class="tag">${intel.industry}</span>
-                    <span class="tag">${intel.stage}</span>
-                    <span class="time-tag">${(data.processing_time_ms / 1000).toFixed(1)}s</span>
-                </div>
-            `;
-
-            // Relevance banner
-            const banner = document.getElementById('relevance-banner');
-            if (strat.relevance_score !== undefined) {
-                const score = strat.relevance_score;
-                const pct = (score * 100).toFixed(0);
-                let cls = 'high';
-                if (score < 0.3) cls = 'low';
-                else if (score < 0.6) cls = 'mid';
-                banner.className = `relevance-banner ${cls}`;
-                banner.innerHTML = `
-                    <div class="score-ring">${pct}%</div>
-                    <div class="reasoning">${strat.relevance_reasoning}</div>
-                `;
-                banner.style.display = 'flex';
-            } else {
-                banner.style.display = 'none';
-            }
-
-            // Intelligence grid
-            const grid = document.getElementById('intel-grid');
-            grid.innerHTML = '';
-
-            // Sales strategy
-            grid.innerHTML += `
-                <div class="intel-card full-width">
-                    <h3>Sales Strategy</h3>
-                    <p><strong>Angle:</strong> ${strat.recommended_angle}</p>
-                    <p style="margin-top:8px;"><strong>Opener:</strong> ${strat.conversation_starter}</p>
-                    <p style="margin-top:8px;"><strong>Timing:</strong> ${strat.timing_assessment}</p>
-                    <p style="margin-top:8px;"><strong>Decision Maker:</strong> ${strat.decision_maker_profile}</p>
-                    <p style="margin-top:8px;color:var(--red);"><strong>Avoid:</strong> ${strat.avoid_topics.join(', ')}</p>
-                </div>
-            `;
-
-            // Signals
-            if (intel.signals.length > 0) {
-                let signalsHtml = intel.signals.map(s =>
-                    `<li>${s.signal}<span class="signal-implication">${s.implication}</span></li>`
-                ).join('');
-                grid.innerHTML += `
-                    <div class="intel-card">
-                        <h3>Signals (${intel.signals.length})</h3>
-                        <ul>${signalsHtml}</ul>
-                    </div>
-                `;
-            }
-
-            // Contradictions
-            if (intel.contradictions.length > 0) {
-                let contradictionsHtml = intel.contradictions.map(c => `
-                    <div class="contradiction">
-                        <div class="label">Contradiction</div>
-                        <p><strong>A:</strong> ${c.claim_a}</p>
-                        <p><strong>B:</strong> ${c.claim_b}</p>
-                        <p style="color:var(--amber);margin-top:6px;font-weight:500;">${c.sales_implication}</p>
-                    </div>
-                `).join('');
-                grid.innerHTML += `
-                    <div class="intel-card">
-                        <h3>Contradictions (${intel.contradictions.length})</h3>
-                        ${contradictionsHtml}
-                    </div>
-                `;
-            } else {
-                grid.innerHTML += `
-                    <div class="intel-card">
-                        <h3>Contradictions</h3>
-                        <p style="color:var(--text-muted);">None detected. Sources are consistent.</p>
-                    </div>
-                `;
-            }
-
-            // Tech stack
-            if (intel.tech_stack.length > 0) {
-                let techHtml = intel.tech_stack.map(t =>
-                    `<span class="tech-tag">${t}</span>`
-                ).join('');
-                grid.innerHTML += `
-                    <div class="intel-card">
-                        <h3>Tech Stack</h3>
-                        <div>${techHtml}</div>
-                    </div>
-                `;
-            }
-
-            // Hiring signals
-            if (intel.hiring_signals.length > 0 && intel.hiring_signals[0] !== '') {
-                let hiringHtml = intel.hiring_signals.map(h => `<li>${h}</li>`).join('');
-                grid.innerHTML += `
-                    <div class="intel-card">
-                        <h3>Hiring Signals</h3>
-                        <ul>${hiringHtml}</ul>
-                    </div>
-                `;
-            }
-
-            // Confidence
-            const conf = intel.overall_confidence;
-            grid.innerHTML += `
-                <div class="intel-card">
-                    <h3>Data Quality</h3>
-                    <div class="confidence-row">
-                        <div class="confidence-bar"><div class="confidence-fill" style="width:${conf*100}%"></div></div>
-                        <span class="confidence-label">${(conf*100).toFixed(0)}%</span>
-                    </div>
-                    <p style="margin-top:10px;font-size:12px;color:var(--text-muted);">Sources: ${intel.sources_used.length} pages | Freshness: ${intel.data_freshness}</p>
-                </div>
-            `;
-
-            // Suggested outreach email
-            const emailSection = document.getElementById('email-section');
-            const emailBody = document.getElementById('email-body');
-            if (data.suggested_email) {
-                emailBody.textContent = data.suggested_email;
-                emailSection.classList.add('visible');
-            } else {
-                emailSection.classList.remove('visible');
-            }
-
-            // Show feedback section
-            const feedbackSection = document.getElementById('feedback-section');
-            const feedbackButtons = document.getElementById('feedback-buttons');
-            const feedbackThanks = document.getElementById('feedback-thanks');
-            feedbackSection.classList.add('visible');
-            feedbackButtons.style.display = 'flex';
-            feedbackThanks.style.display = 'none';
-            feedbackSection.querySelectorAll('.feedback-btn').forEach(btn => {
-                btn.className = 'feedback-btn';
+        function resetFeedback() {
+            var fb = document.getElementById("fb");
+            fb.textContent = "";
+            [["up", "Useful"], ["down", "Not useful"]].forEach(function (x) {
+                var b = ClarityBrief.el("button", { type: "button", text: x[1] });
+                b.addEventListener("click", function () {
+                    fetch(window.location.origin + "/api/feedback", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ domain: lastDomain, rating: x[0] })
+                    });
+                    fb.textContent = "Thanks for the feedback.";
+                });
+                fb.appendChild(b);
             });
-            window._lastAnalyzedDomain = intel.domain;
+            fbSec.style.display = "";
         }
-
-        function copyEmail() {
-            const emailBody = document.getElementById('email-body');
-            const copyBtn = document.getElementById('copy-btn');
-            navigator.clipboard.writeText(emailBody.textContent).then(() => {
-                copyBtn.textContent = 'Copied!';
-                copyBtn.classList.add('copied');
-                setTimeout(() => {
-                    copyBtn.textContent = 'Copy';
-                    copyBtn.classList.remove('copied');
-                }, 2000);
-            });
-        }
-
-        function sendFeedback(rating) {
-            const domain = window._lastAnalyzedDomain || '';
-            if (!domain) return;
-
-            fetch(window.location.origin + '/api/feedback', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ domain, rating }),
-            });
-
-            const buttons = document.querySelectorAll('.feedback-btn');
-            buttons.forEach(btn => { btn.className = 'feedback-btn'; });
-            if (rating === 'up') {
-                buttons[0].classList.add('selected-up');
-            } else {
-                buttons[1].classList.add('selected-down');
-            }
-
-            setTimeout(() => {
-                document.getElementById('feedback-buttons').style.display = 'none';
-                document.getElementById('feedback-thanks').style.display = 'block';
-            }, 600);
-        }
+    })();
     </script>
 </body>
 </html>

@@ -32,9 +32,7 @@
       "relevance_reasoning": "Crustdata's real-time data solutions could enhance Decagon's AI agents by providing up-to-date customer and company data, which is crucial for personalized customer interactions.",
       "recommended_angle": "Position Crustdata's real-time data capabilities as a way to enhance Decagon's AI agents' personalization and responsiveness, leveraging their focus on AI-driven customer service.",
       "conversation_starter": "How are you currently ensuring your AI agents have access to the most up-to-date customer data for personalized interactions?",
-      "avoid_topics": [
-        "Discussing GitHub presence, as there is no GitHub activity found."
-      ],
+      "avoid_topics": [],
       "timing_assessment": "With recent funding and rapid headcount growth, Decagon is likely in a strong position to invest in enhancing its AI capabilities.",
       "decision_maker_profile": "CTO or Head of AI Development, focusing on enhancing AI capabilities and data integration."
     },
