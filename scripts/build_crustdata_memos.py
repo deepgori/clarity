@@ -4,7 +4,7 @@ target on the same fetched sources, without and with the Crustdata company
 record, and save both briefs for the /crustdata page.
 
 Usage (from the repo root):
-    python scripts/build_crustdata_memos.py ramp.com glean.com gem.com
+    python scripts/build_crustdata_memos.py glean.com ramp.com decagon.ai
     python scripts/build_crustdata_memos.py --seller crustdata.com ramp.com
     python scripts/build_crustdata_memos.py --with-only ramp.com   # rerun one side
 

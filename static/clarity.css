@@ -245,3 +245,10 @@ body { background-image: radial-gradient(ellipse 900px 520px at 50% -120px, rgba
 .check button[type="submit"], .btn { background: var(--accent-strong); color: #fff; border: none; }
 .check button[type="submit"]:hover, .btn:hover { background: #4f46e5; }
 ::selection { background: var(--accent-strong); color: #fff; }
+
+/* Phones: wordmark on its own line, nav on one line below it */
+@media (max-width: 760px) {
+    .masthead { flex-wrap: wrap; row-gap: 10px; }
+    .masthead nav { width: 100%; gap: 16px; font-size: 13px; white-space: nowrap; overflow-x: auto; }
+    .wordmark { white-space: nowrap; }
+}

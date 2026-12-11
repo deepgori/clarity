@@ -43,9 +43,10 @@
         var usable = keys.filter(function (k) { return checked[k] && ignored.indexOf(k) === -1; }).length;
         var facts = el("dl", { class: "facts" });
         [["Industry", intel.industry], ["Stage", intel.stage],
-         ["Fit", Math.round((strat.relevance_score || 0) * 100) + "% for " + (data.seller_domain || "the seller")],
+         opts.hideFit ? null : ["Fit", Math.round((strat.relevance_score || 0) * 100) + "% for " + (data.seller_domain || "the seller")],
          ["Evidence", evidenceWord(intel.overall_confidence || 0) + ", " + usable + " of " + keys.length + " sources usable"],
          ["As of", (intel.data_freshness || "").replace(/^Data is current as of /, "")]].forEach(function (f) {
+            if (!f) return;
             facts.appendChild(el("dt", { text: f[0] })); facts.appendChild(el("dd", { text: f[1] || "Not found" }));
         });
         memoEl.appendChild(el("div", { class: "memo-top" }, [

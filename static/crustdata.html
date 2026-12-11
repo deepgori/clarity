@@ -136,7 +136,7 @@ if y &lt;= -10:
             var pair = pairs[current];
             if (!pair) return;
             renderDiff(pair);
-            B.render(memoEl, pair[side], { label: side === "with" ? "with Crustdata" : "without Crustdata" });
+            B.render(memoEl, pair[side], { label: side === "with" ? "with Crustdata" : "without Crustdata", hideFit: true });
             Array.prototype.forEach.call(document.querySelectorAll("#toggle button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.side === side)); });
         }
         function load(domain) {
