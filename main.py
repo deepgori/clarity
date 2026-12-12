@@ -6,6 +6,8 @@ One API call, parallel source fetching, structured JSON output.
 """
 
 import asyncio
+import hmac
+import json
 import re
 import os
 import time
@@ -129,6 +131,18 @@ async def verify_api_key(
         raise HTTPException(status_code=401, detail="Invalid API key")
     return credentials.credentials
 
+async def require_admin_key(
+    credentials: HTTPAuthorizationCredentials = Security(security),
+) -> None:
+    """Guard for admin endpoints. Fails closed: hidden unless CLARITY_ADMIN_KEY is set,
+    and no same-origin shortcut, since a Referer header is easy to fake."""
+    expected = os.getenv("CLARITY_ADMIN_KEY", "").strip()
+    if not expected:
+        raise HTTPException(status_code=404, detail="Not Found")
+    if not credentials or not hmac.compare_digest(credentials.credentials, expected):
+        raise HTTPException(status_code=401, detail="Invalid admin key")
+
+
 # Serve static files
 STATIC_DIR = Path(__file__).parent / "static"
 WELL_KNOWN_DIR = STATIC_DIR / ".well-known"
@@ -137,16 +151,50 @@ if WELL_KNOWN_DIR.exists():
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
+_POSTHOG_KEY_RE = re.compile(r"^phc_[A-Za-z0-9]+$")
+
+
+@lru_cache(maxsize=1)
+def _analytics_snippet() -> str:
+    """Cookie-free PostHog pageview tracking, only when POSTHOG_KEY is set.
+    persistence=memory means no cookies or local storage; autocapture and
+    session recording are off, so only pageviews are sent."""
+    key = os.getenv("POSTHOG_KEY", "").strip()
+    if not _POSTHOG_KEY_RE.match(key):
+        return ""
+    host = os.getenv("POSTHOG_HOST", "https://us.i.posthog.com").strip().rstrip("/")
+    if not re.match(r"^https://[a-z0-9.-]+$", host):
+        return ""
+    assets = host.replace(".i.posthog.com", "-assets.i.posthog.com")
+    config = json.dumps({"key": key, "host": host})
+    return (
+        f"<script>window.__clarityAnalytics = {config};</script>\n"
+        f'<script async src="{assets}/static/array.js" onload="posthog.init('
+        "__clarityAnalytics.key, {api_host: __clarityAnalytics.host, persistence: 'memory', "
+        "autocapture: false, disable_session_recording: true})\"></script>\n"
+    )
+
+
+def _with_analytics(html: str) -> str:
+    snippet = _analytics_snippet()
+    return html.replace("</head>", snippet + "</head>", 1) if snippet else html
+
+
+@lru_cache(maxsize=8)
+def _page(name: str) -> str:
+    return _with_analytics((STATIC_DIR / name).read_text(encoding="utf-8"))
+
+
 @app.get("/")
 async def serve_frontend():
     """Serve the demo frontend."""
-    return FileResponse(str(STATIC_DIR / "index.html"))
+    return HTMLResponse(_page("index.html"))
 
 
 @app.get("/speedrun")
 async def serve_speedrun():
     """Candidate mode page."""
-    return FileResponse(str(STATIC_DIR / "speedrun.html"))
+    return HTMLResponse(_page("speedrun.html"))
 
 
 _SPEEDRUN_ONLY_RE = re.compile(r"\s*<!-- speedrun-only -->.*?<!-- /speedrun-only -->", re.S)
@@ -158,7 +206,8 @@ def _candidates_html() -> str:
     html = (STATIC_DIR / "speedrun.html").read_text(encoding="utf-8")
     html = _SPEEDRUN_ONLY_RE.sub("", html)
     html = html.replace('class="wordmark" href="/speedrun"', 'class="wordmark" href="/candidates"')
-    return html.replace("Speedrun SR007 companies, checked in advance.", "Example startups, checked in advance.")
+    html = html.replace("Speedrun SR007 companies, checked in advance.", "Example startups, checked in advance.")
+    return _with_analytics(html)
 
 
 @app.get("/candidates")
@@ -170,7 +219,7 @@ async def serve_candidates():
 @app.get("/crustdata")
 async def serve_crustdata():
     """Crustdata API demo page."""
-    return FileResponse(str(STATIC_DIR / "crustdata.html"))
+    return HTMLResponse(_page("crustdata.html"))
 
 
 @app.get("/health")
@@ -180,22 +229,22 @@ async def health_check():
 
 
 @app.post("/admin/clear-cache")
-async def admin_clear_cache(_key: str | None = Depends(verify_api_key)):
-    """Clear the response cache. Requires API key."""
+async def admin_clear_cache(_admin: None = Depends(require_admin_key)):
+    """Clear the response cache. Requires the admin key."""
     from cache import clear_cache
     clear_cache()
     return {"status": "cache_cleared"}
 
 @app.get("/costs")
-async def get_costs(_key: str | None = Depends(verify_api_key)):
-    """Get cumulative OpenAI spend stats. Requires API key."""
+async def get_costs(_admin: None = Depends(require_admin_key)):
+    """Get cumulative OpenAI spend stats. Requires the admin key."""
     from costs import cost_tracker
     return cost_tracker.get_summary()
 
 
 @app.get("/stats")
-async def get_stats():
-    """Get public usage and feedback stats."""
+async def get_stats(_admin: None = Depends(require_admin_key)):
+    """Get usage and feedback stats. Requires the admin key."""
     return get_analytics_summary()
 
 

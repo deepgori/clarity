@@ -5,6 +5,10 @@ Stores every API request and user feedback in SQLite.
 Provides summary stats for the pitch dashboard.
 """
 
+import hashlib
+import hmac
+import os
+import secrets
 import sqlite3
 import time
 import logging
@@ -14,6 +18,17 @@ logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).parent / "data"
 ANALYTICS_DB = DATA_DIR / "analytics.db"
+
+# Raw IP addresses are never stored. Each IP is replaced by a keyed hash, which
+# still counts unique visitors but cannot be reversed without the salt. Without
+# ANALYTICS_SALT the salt is random per process, so hashes reset on restart.
+_IP_SALT = (os.getenv("ANALYTICS_SALT", "").strip() or secrets.token_hex(32)).encode()
+
+
+def _hash_ip(ip: str) -> str:
+    if not ip:
+        return ""
+    return hmac.new(_IP_SALT, ip.encode(), hashlib.sha256).hexdigest()[:16]
 
 
 def _get_db() -> sqlite3.Connection:
@@ -61,7 +76,7 @@ def log_request(
             """INSERT INTO requests
                (timestamp, domain, seller_domain, success, processing_time_ms, client_ip, has_email)
                VALUES (?, ?, ?, ?, ?, ?, ?)""",
-            (time.time(), domain, seller_domain, int(success), processing_time_ms, client_ip, int(has_email)),
+            (time.time(), domain, seller_domain, int(success), processing_time_ms, _hash_ip(client_ip), int(has_email)),
         )
         conn.commit()
         conn.close()
@@ -75,7 +90,7 @@ def log_feedback(domain: str, rating: str, client_ip: str = ""):
         conn = _get_db()
         conn.execute(
             "INSERT INTO feedback (timestamp, domain, rating, client_ip) VALUES (?, ?, ?, ?)",
-            (time.time(), domain, rating, client_ip),
+            (time.time(), domain, rating, _hash_ip(client_ip)),
         )
         conn.commit()
         conn.close()
